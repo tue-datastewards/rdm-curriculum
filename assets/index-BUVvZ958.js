@@ -149,7 +149,7 @@ milos:
 
       ## Who can help
 
-      Your **data steward**, the **privacy officer**, the **ethics committee**, **legal and IP support**, and the **library's RDM support**. Asking early is normal; asking after collection is expensive.
+      Start with your **data steward**—they are your first line of support, including for privacy questions, and can put you in touch with the **privacy officer**. The **ethics committee**, **legal and IP support**, and the **library's RDM support** can help with the rest. Asking early is normal; asking after collection is expensive.
     teaching:
       teacher: >
         Module: what funders and TU/e expect from you — presented along the
@@ -171,8 +171,10 @@ milos:
         note: Research Data Management Framework Policy, adopted by the Executive Board in 2025.
       - label: Publisher requirements
         note: Check the data availability policy of the journal you are targeting.
-      - label: Privacy officer (DPO)
-        note: Contact through your department or the TU/e privacy office.
+      - label: Data steward
+        note: Your first line of support for research data and privacy questions.
+      - label: Privacy officer
+        note: Advises on privacy-related questions; your data steward can put you in touch.
     assessment: |
       Formative quiz (true or false), for example "Does TU/e have a data policy?" and "Can you opt out of funder requirements?".
 
