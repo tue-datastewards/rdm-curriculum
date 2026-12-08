@@ -159,7 +159,7 @@ function SectionPageContent({
                 <SectionOutcome milo={milo} />
                 <SectionIntro milo={milo} />
 
-                <details className="group mt-8 border border-rule">
+                <details open className="group mt-8 border border-rule lg:hidden">
                   <summary className="flex cursor-pointer list-none items-center gap-3 border-b border-rule bg-wash px-5 py-3 [&::-webkit-details-marker]:hidden">
                     <span
                       aria-hidden="true"
