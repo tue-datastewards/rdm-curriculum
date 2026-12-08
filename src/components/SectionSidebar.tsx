@@ -92,7 +92,7 @@ export function SectionSidebar({
                     aria-label={`${open ? 'Collapse' : 'Expand'} pages for ${
                       milo.learnerTitle || milo.statement
                     }`}
-                    className="flex w-6 shrink-0 justify-center py-1 text-muted transition hover:text-brand"
+                    className="flex w-6 shrink-0 cursor-pointer justify-center py-1 text-muted transition hover:text-brand"
                   >
                     <span
                       aria-hidden="true"
