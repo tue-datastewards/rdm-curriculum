@@ -269,7 +269,9 @@ function SectionPageContent({
                 to={sectionHref(module.id, previous.id)}
                 className="border border-rule p-5 transition hover:border-brand hover:bg-wash"
               >
-                <span className="rdm-label text-muted">Previous section</span>
+                <span className="rdm-label text-muted">
+                  <span aria-hidden="true">←</span> Previous section
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {previous.learnerTitle || previous.statement}
                 </span>
@@ -279,7 +281,9 @@ function SectionPageContent({
                 to={`/modules/${module.id}`}
                 className="border border-rule p-5 transition hover:border-brand hover:bg-wash"
               >
-                <span className="rdm-label text-muted">Back to</span>
+                <span className="rdm-label text-muted">
+                  <span aria-hidden="true">←</span> Back to
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   Module {moduleNumber(module.id)} overview
                 </span>
@@ -291,7 +295,9 @@ function SectionPageContent({
                 to={pageHref(module.id, milo.id, firstPage.slug)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">Next page</span>
+                <span className="rdm-label text-muted">
+                  Next page <span aria-hidden="true">→</span>
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {firstPage.title}
                 </span>
@@ -301,7 +307,9 @@ function SectionPageContent({
                 to={activityHref(module.id, milo.id)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">Next</span>
+                <span className="rdm-label text-muted">
+                  Next <span aria-hidden="true">→</span>
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   Activity: {milo.activity.title || 'Activity'}
                 </span>
@@ -311,7 +319,9 @@ function SectionPageContent({
                 to={sectionHref(module.id, next.id)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">Next section</span>
+                <span className="rdm-label text-muted">
+                  Next section <span aria-hidden="true">→</span>
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {next.learnerTitle || next.statement}
                 </span>
@@ -321,7 +331,9 @@ function SectionPageContent({
                 to={`/modules/${nextModule.id}`}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">Next module</span>
+                <span className="rdm-label text-muted">
+                  Next module <span aria-hidden="true">→</span>
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {nextModule.title}
                 </span>
@@ -331,7 +343,9 @@ function SectionPageContent({
                 to="/modules"
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">Done</span>
+                <span className="rdm-label text-muted">
+                  Done <span aria-hidden="true">→</span>
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   All modules
                 </span>

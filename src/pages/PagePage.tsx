@@ -216,7 +216,9 @@ function PagePageContent({
                 to={pageHref(module.id, milo.id, previous.slug)}
                 className="border border-rule p-5 transition hover:border-brand hover:bg-wash"
               >
-                <span className="rdm-label text-muted">Previous page</span>
+                <span className="rdm-label text-muted">
+                  <span aria-hidden="true">←</span> Previous page
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {previous.title}
                 </span>
@@ -226,7 +228,9 @@ function PagePageContent({
                 to={sectionHref(module.id, milo.id)}
                 className="border border-rule p-5 transition hover:border-brand hover:bg-wash"
               >
-                <span className="rdm-label text-muted">Back to</span>
+                <span className="rdm-label text-muted">
+                  <span aria-hidden="true">←</span> Back to
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   Section overview
                 </span>
@@ -238,7 +242,9 @@ function PagePageContent({
                 to={pageHref(module.id, milo.id, next.slug)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">Next page</span>
+                <span className="rdm-label text-muted">
+                  Next page <span aria-hidden="true">→</span>
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {next.title}
                 </span>
@@ -248,7 +254,9 @@ function PagePageContent({
                 to={activityHref(module.id, milo.id)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">Next</span>
+                <span className="rdm-label text-muted">
+                  Next <span aria-hidden="true">→</span>
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   Activity: {milo.activity.title || 'Activity'}
                 </span>
@@ -258,7 +266,9 @@ function PagePageContent({
                 to={sectionHref(module.id, nextSection.id)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">Next section</span>
+                <span className="rdm-label text-muted">
+                  Next section <span aria-hidden="true">→</span>
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {nextSection.learnerTitle || nextSection.statement}
                 </span>
@@ -268,7 +278,9 @@ function PagePageContent({
                 to={`/modules/${nextModule.id}`}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">Next module</span>
+                <span className="rdm-label text-muted">
+                  Next module <span aria-hidden="true">→</span>
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {nextModule.title}
                 </span>
@@ -278,7 +290,9 @@ function PagePageContent({
                 to="/modules"
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">Done</span>
+                <span className="rdm-label text-muted">
+                  Done <span aria-hidden="true">→</span>
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   All modules
                 </span>

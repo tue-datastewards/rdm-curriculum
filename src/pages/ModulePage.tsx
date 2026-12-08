@@ -203,7 +203,9 @@ export function ModulePage() {
                 to={`/modules/${previous.id}`}
                 className="border border-rule p-5 transition hover:border-brand hover:bg-wash"
               >
-                <span className="rdm-label text-muted">Previous</span>
+                <span className="rdm-label text-muted">
+                  <span aria-hidden="true">←</span> Previous
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {previous.title}
                 </span>
@@ -216,7 +218,9 @@ export function ModulePage() {
                 to={`/modules/${next.id}`}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">Next</span>
+                <span className="rdm-label text-muted">
+                  Next <span aria-hidden="true">→</span>
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">{next.title}</span>
               </Link>
             ) : (
