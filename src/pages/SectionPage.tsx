@@ -83,7 +83,6 @@ function SectionPageContent({
   const next = index < sections.length - 1 ? sections[index + 1] : undefined
   const firstPage = pages[0]
   const { next: nextModule } = moduleNeighbours(curriculum, module.id)
-  const nextModuleFirst = nextModule ? publishedMilos(nextModule)[0] : undefined
 
   useTitle(
     `${milo.learnerTitle || milo.statement} · Module ${moduleNumber(module.id)}`,
@@ -311,9 +310,9 @@ function SectionPageContent({
                   {next.learnerTitle || next.statement}
                 </span>
               </Link>
-            ) : nextModule && nextModuleFirst ? (
+            ) : nextModule ? (
               <Link
-                to={sectionHref(nextModule.id, nextModuleFirst.id)}
+                to={`/modules/${nextModule.id}`}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
                 <span className="rdm-label text-muted">Next module</span>

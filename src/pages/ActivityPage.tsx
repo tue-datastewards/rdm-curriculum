@@ -6,6 +6,7 @@ import { SectionTask } from '../components/SectionView'
 import { SectionSidebar } from '../components/SectionSidebar'
 import { curriculum } from '../data/curriculum'
 import {
+  moduleNeighbours,
   publishedMilos,
   publishedModules,
   publishedPages,
@@ -80,6 +81,8 @@ function ActivityPageContent({
   )
   const done = pageDone(progress, module.id, sectionId, ACTIVITY_SLUG)
   const lastPage = pages[pages.length - 1]
+  const nextSection = sections[sectionIndex + 1]
+  const { next: nextModule } = moduleNeighbours(curriculum, module.id)
 
   useTitle(`${activityTitle} · ${milo.learnerTitle || milo.statement}`)
 
@@ -216,15 +219,37 @@ function ActivityPageContent({
               </Link>
             )}
 
-            <Link
-              to={sectionHref(module.id, milo.id)}
-              className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
-            >
-              <span className="rdm-label text-muted">Finish section</span>
-              <span className="mt-2 block text-sm font-bold text-ink">
-                Back to the section overview
-              </span>
-            </Link>
+            {nextSection ? (
+              <Link
+                to={sectionHref(module.id, nextSection.id)}
+                className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
+              >
+                <span className="rdm-label text-muted">Next section</span>
+                <span className="mt-2 block text-sm font-bold text-ink">
+                  {nextSection.learnerTitle || nextSection.statement}
+                </span>
+              </Link>
+            ) : nextModule ? (
+              <Link
+                to={`/modules/${nextModule.id}`}
+                className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
+              >
+                <span className="rdm-label text-muted">Next module</span>
+                <span className="mt-2 block text-sm font-bold text-ink">
+                  {nextModule.title}
+                </span>
+              </Link>
+            ) : (
+              <Link
+                to="/modules"
+                className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
+              >
+                <span className="rdm-label text-muted">Done</span>
+                <span className="mt-2 block text-sm font-bold text-ink">
+                  All modules
+                </span>
+              </Link>
+            )}
           </nav>
         </div>
 

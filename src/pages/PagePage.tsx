@@ -5,6 +5,7 @@ import { ProgressBar } from '../components/ProgressBar'
 import { SectionSidebar } from '../components/SectionSidebar'
 import { curriculum } from '../data/curriculum'
 import {
+  moduleNeighbours,
   publishedMilos,
   publishedModules,
   publishedPages,
@@ -85,6 +86,8 @@ function PagePageContent({
     : false
   const previous = pageIndex > 0 ? pages[pageIndex - 1] : undefined
   const next = pageIndex < pages.length - 1 ? pages[pageIndex + 1] : undefined
+  const nextSection = sections[sectionIndex + 1]
+  const { next: nextModule } = moduleNeighbours(curriculum, module.id)
 
   useTitle(`${page.title} · ${milo.learnerTitle || milo.statement}`)
 
@@ -250,14 +253,34 @@ function PagePageContent({
                   Activity: {milo.activity.title || 'Activity'}
                 </span>
               </Link>
-            ) : (
+            ) : nextSection ? (
               <Link
-                to={sectionHref(module.id, milo.id)}
+                to={sectionHref(module.id, nextSection.id)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">Finish section</span>
+                <span className="rdm-label text-muted">Next section</span>
                 <span className="mt-2 block text-sm font-bold text-ink">
-                  Back to the section overview
+                  {nextSection.learnerTitle || nextSection.statement}
+                </span>
+              </Link>
+            ) : nextModule ? (
+              <Link
+                to={`/modules/${nextModule.id}`}
+                className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
+              >
+                <span className="rdm-label text-muted">Next module</span>
+                <span className="mt-2 block text-sm font-bold text-ink">
+                  {nextModule.title}
+                </span>
+              </Link>
+            ) : (
+              <Link
+                to="/modules"
+                className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
+              >
+                <span className="rdm-label text-muted">Done</span>
+                <span className="mt-2 block text-sm font-bold text-ink">
+                  All modules
                 </span>
               </Link>
             )}
