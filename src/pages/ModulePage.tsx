@@ -8,6 +8,7 @@ import {
   moduleNeighbours,
   publishedMilos,
   publishedModules,
+  publishedPages,
 } from '../data/derive'
 import { levelLabel, moduleNumber, pathLabel } from '../lib/labels'
 import {
@@ -17,6 +18,8 @@ import {
   useProgress,
 } from '../lib/progress'
 import {
+  activityHref,
+  pageHref,
   sectionHref,
   sectionProgressSlugs,
   sectionSlug,
@@ -46,6 +49,16 @@ export function ModulePage() {
   }))
   const status = moduleProgress(progress, module.id, sectionIds)
   const { previous, next } = moduleNeighbours(curriculum, module.id)
+
+  const firstSection = sections[0]
+  const firstPage = firstSection ? publishedPages(firstSection)[0] : undefined
+  const startHref = firstSection
+    ? firstPage
+      ? pageHref(module.id, firstSection.id, firstPage.slug)
+      : firstSection.activity
+        ? activityHref(module.id, firstSection.id)
+        : sectionHref(module.id, firstSection.id)
+    : '/modules'
 
   // Old section links used `#M01.A`; send them to the standalone page.
   const legacySection = hash
@@ -175,6 +188,14 @@ export function ModulePage() {
               />
             ))}
           </div>
+
+          {sections.length > 0 && (
+            <div className="print-hide mt-8">
+              <Link to={startHref} className="btn btn-primary">
+                Start learning <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          )}
 
           <nav className="print-hide mt-4 grid gap-px border-t border-rule pt-8 sm:grid-cols-2">
             {previous ? (
