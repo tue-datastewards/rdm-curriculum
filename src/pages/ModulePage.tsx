@@ -100,7 +100,7 @@ export function ModulePage() {
         <div className="min-w-0">
           <section className="print-hide border border-rule">
             <div className="border-b border-rule bg-wash px-6 py-5 sm:px-8">
-              <h2 className="rdm-label text-brand">In this module you will</h2>
+              <h2 className="rdm-label text-brand">What you&rsquo;ll learn</h2>
             </div>
             <ol className="divide-y divide-rule">
               {sections.map((milo, sectionIndex) => {
