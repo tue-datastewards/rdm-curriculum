@@ -1,8 +1,9 @@
 import { curriculum } from '../data/curriculum'
-import { publishedMilos, publishedModules } from '../data/derive'
+import { publishedMilos, publishedModules, publishedPages } from '../data/derive'
 import { moduleNumber } from './labels'
+import { pageHref, sectionHref } from './sections'
 
-export type SearchKind = 'Module' | 'Section' | 'Resource'
+export type SearchKind = 'Module' | 'Section' | 'Page' | 'Resource'
 
 export type SearchHit = {
   id: string
@@ -44,19 +45,30 @@ function getIndex(): SearchHit[] {
         id: `section:${milo.id}`,
         title: milo.learnerTitle || milo.statement,
         context: `Module ${number} · Section`,
-        href: `/modules/${module.id}#${milo.id}`,
+        href: sectionHref(module.id, milo.id),
         kind: 'Section',
         text: plain(
           `${milo.learnerStatement} ${milo.statement} ${milo.content} ${milo.teaching.learner}`,
         ).toLowerCase(),
       })
 
+      for (const page of publishedPages(milo)) {
+        index.push({
+          id: `page:${milo.id}:${page.slug}`,
+          title: page.title,
+          context: `Module ${number} · ${milo.learnerTitle || milo.statement}`,
+          href: pageHref(module.id, milo.id, page.slug),
+          kind: 'Page',
+          text: plain(`${page.summary} ${page.content}`).toLowerCase(),
+        })
+      }
+
       for (const resource of milo.resources) {
         index.push({
           id: `resource:${milo.id}:${resource.label}`,
           title: resource.label,
           context: `Module ${number} · ${milo.learnerTitle || milo.statement}`,
-          href: resource.url ?? `/modules/${module.id}#${milo.id}`,
+          href: resource.url ?? sectionHref(module.id, milo.id),
           kind: 'Resource',
           text: plain(`${resource.note ?? ''} ${resource.label}`).toLowerCase(),
         })

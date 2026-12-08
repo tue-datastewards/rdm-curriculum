@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { StatusBadge } from '../components/StatusBadge'
 import { curriculum } from '../data/curriculum'
 import { ciloCoverage, groupByModule } from '../data/derive'
+import { sectionHref } from '../lib/sections'
 import { useTitle } from '../lib/useTitle'
 import { NotFoundPage } from '../pages/NotFoundPage'
 
@@ -53,12 +54,16 @@ export function StaffCiloPage() {
                 <span className="bg-ink px-1.5 py-0.5 font-mono text-[10px] font-bold text-paper">
                   {module.id}
                 </span>
-                <Link
-                  to={`/modules/${module.id}`}
-                  className="text-sm font-bold hover:text-brand hover:underline"
-                >
-                  {module.title}
-                </Link>
+                {module.published ? (
+                  <Link
+                    to={`/modules/${module.id}`}
+                    className="text-sm font-bold hover:text-brand hover:underline"
+                  >
+                    {module.title}
+                  </Link>
+                ) : (
+                  <span className="text-sm font-bold">{module.title}</span>
+                )}
                 {!module.published && (
                   <span className="border border-rule px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-muted">
                     Hidden from learners
@@ -106,9 +111,9 @@ export function StaffCiloPage() {
 
                   return (
                     <li key={milo.id}>
-                      {milo.published ? (
+                      {module.published && milo.published ? (
                         <Link
-                          to={`/modules/${module.id}#${milo.id}`}
+                          to={sectionHref(module.id, milo.id)}
                           className="block px-4 py-3 text-ink transition hover:bg-wash"
                         >
                           {content}

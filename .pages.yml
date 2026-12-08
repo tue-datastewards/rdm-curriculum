@@ -212,9 +212,39 @@ content:
               value: "{fields.id}"
               label: "{fields.id} · {fields.title}"
           - name: content
-            label: Content / essential concepts
+            label: Section introduction
             type: text
-            description: Markdown is supported. Start bullets with "- ".
+            description: Markdown is supported. Shown above the sub page list; for a section without sub pages this is the full content.
+          - name: pages
+            label: Sub pages
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: slug
+                label: URL slug
+                type: string
+                required: true
+                description: Lowercase words separated by hyphens, for example what-counts-as-data.
+              - name: title
+                label: Page title
+                type: string
+                required: true
+              - name: summary
+                label: Summary
+                type: string
+                description: Optional one-line summary shown on the section overview.
+              - name: published
+                label: Published to learners
+                type: boolean
+                default: false
+                description: Only published pages appear under a published section.
+              - name: content
+                label: Page content
+                type: text
+                description: Markdown is supported. Required for a published page.
           - name: teaching
             label: Teaching-learning strategies
             type: object

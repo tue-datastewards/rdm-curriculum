@@ -15,6 +15,7 @@ import {
 import { missingComponents } from '../data/schema'
 import { cn } from '../lib/cn'
 import { downloadText, toCsv } from '../lib/csv'
+import { sectionHref } from '../lib/sections'
 import { useTitle } from '../lib/useTitle'
 
 function heatClass(count: number): string {
@@ -173,14 +174,11 @@ export function CurriculumPage() {
               <p className="mt-2 text-sm text-muted">None — every MILO is published.</p>
             ) : (
               <ul className="mt-3 space-y-2 text-sm">
-                {hidden.map(({ module, milo }) => (
+                {hidden.map(({ milo }) => (
                   <li key={milo.id}>
-                    <Link
-                      to={`/modules/${module.id}#${milo.id}`}
-                      className="font-mono text-xs font-bold text-brand hover:underline"
-                    >
+                    <span className="font-mono text-xs font-bold text-muted">
                       {milo.id}
-                    </Link>
+                    </span>
                     <span className="text-muted">
                       {' '}
                       — {milo.status}
@@ -202,12 +200,18 @@ export function CurriculumPage() {
               <ul className="mt-3 space-y-2 text-sm">
                 {gaps.unalignedMilos.map(({ module, milo }) => (
                   <li key={milo.id}>
-                    <Link
-                      to={`/modules/${module.id}#${milo.id}`}
-                      className="font-mono text-xs font-bold text-brand hover:underline"
-                    >
-                      {milo.id}
-                    </Link>
+                    {module.published && milo.published ? (
+                      <Link
+                        to={sectionHref(module.id, milo.id)}
+                        className="font-mono text-xs font-bold text-brand hover:underline"
+                      >
+                        {milo.id}
+                      </Link>
+                    ) : (
+                      <span className="font-mono text-xs font-bold text-muted">
+                        {milo.id}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -280,12 +284,18 @@ export function CurriculumPage() {
                         <span className="bg-ink px-1.5 py-0.5 font-mono text-[10px] font-bold text-paper">
                           {module.id}
                         </span>
-                        <Link
-                          to={`/modules/${module.id}`}
-                          className="text-sm font-bold text-ink hover:text-brand hover:underline"
-                        >
-                          {module.title}
-                        </Link>
+                        {module.published ? (
+                          <Link
+                            to={`/modules/${module.id}`}
+                            className="text-sm font-bold text-ink hover:text-brand hover:underline"
+                          >
+                            {module.title}
+                          </Link>
+                        ) : (
+                          <span className="text-sm font-bold text-ink">
+                            {module.title}
+                          </span>
+                        )}
                         {!module.published && (
                           <span className="border border-rule px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-muted">
                             Hidden

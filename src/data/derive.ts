@@ -1,5 +1,5 @@
 import { missingComponents } from './schema'
-import type { Curriculum, Cilo, Milo, Module } from './schema'
+import type { Curriculum, Cilo, Milo, MiloPage, Module } from './schema'
 
 export type MiloEntry = { module: Module; milo: Milo }
 
@@ -63,6 +63,10 @@ export function publishedModules(curriculum: Curriculum): Module[] {
 
 export function publishedMilos(module: Module): Milo[] {
   return module.milos.filter((milo) => milo.published)
+}
+
+export function publishedPages(milo: Milo): MiloPage[] {
+  return milo.pages.filter((page) => page.published)
 }
 
 export function publishedEntries(curriculum: Curriculum): MiloEntry[] {

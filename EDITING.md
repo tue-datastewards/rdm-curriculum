@@ -57,7 +57,9 @@ If the learner fields are empty, the learner page falls back to the official tex
 5. Open a MILO and fill in:
    - **Official outcome statement** (required)
    - **Learner section title** and **Learner outcome statement**
-   - **Content** — what the section explains; Markdown is supported
+   - **Section introduction** — Markdown shown above the sub page list; for a
+     section without sub pages this is the full content
+   - **Sub pages** — optional pages within the section; see below
    - **Teaching → Learner's activity** — shown as “Your task”
    - **Matching activity** — optional card game; see below
    - **Resources** — labels and, where possible, URLs
@@ -65,6 +67,25 @@ If the learner fields are empty, the learner page falls back to the official tex
    - **Course outcomes addressed** — tick at least one
    - **Published to learners** — only when the section is ready
 6. Press **Save**.
+
+### Sub pages
+
+A section can be split into sub pages. The section page then shows the
+introduction and a list of pages; learners open each page separately.
+
+For each sub page, fill in:
+
+- **URL slug** — lowercase words separated by hyphens, such as
+  `what-counts-as-data`. The page URL becomes
+  `/modules/M01/a/what-counts-as-data`.
+- **Page title**
+- **Summary** — optional one-line description shown in the section page list
+- **Page content** — Markdown
+- **Published to learners** — only when the page is ready
+
+A section with sub pages is complete when every published page is checked. Its
+own “Mark done” button is replaced by page progress. Sections without sub pages
+keep the manual section checkmark.
 
 ### Matching activities
 
@@ -77,7 +98,9 @@ Add pairs under **Matching activity → Rounds**.
 - Two to six pairs per round works best on a phone.
 - Every pair needs an explanation, and no two problems or practices in one round
   may be identical.
-- Completing all rounds marks the section done automatically.
+- Completing all rounds marks the section done automatically when the section
+  has no sub pages. In a section with sub pages, page checkmarks control
+  completion.
 
 ### What learners do not see
 

@@ -385,10 +385,14 @@ function RoundBoard({
 
 export function MatchActivity({
   activity,
-  miloId,
+  moduleId,
+  sectionId,
+  marksSectionDone = true,
 }: {
   activity: MatchActivityData
-  miloId: string
+  moduleId: string
+  sectionId: string
+  marksSectionDone?: boolean
 }) {
   const [roundIndex, setRoundIndex] = useState(0)
   const [solved, setSolved] = useState<boolean[]>(() => activity.rounds.map(() => false))
@@ -406,9 +410,15 @@ export function MatchActivity({
 
   useEffect(() => {
     if (!allSolved) return
-    progressActions.setSection(miloId, true)
-    setMessage(`Activity complete. All ${pairCount} pairs matched. This section is marked done.`)
-  }, [allSolved, pairCount, miloId])
+    if (marksSectionDone) {
+      progressActions.setSection(moduleId, sectionId, true)
+    }
+    setMessage(
+      marksSectionDone
+        ? `Activity complete. All ${pairCount} pairs matched. This section is marked done.`
+        : `Activity complete. All ${pairCount} pairs matched.`,
+    )
+  }, [allSolved, pairCount, moduleId, sectionId, marksSectionDone])
 
   function goToRound(index: number): void {
     setRoundIndex(index)
@@ -499,7 +509,10 @@ export function MatchActivity({
             <div className="mt-6 border border-brand bg-wash p-5">
               <p className="rdm-label text-brand">Activity complete</p>
               <p className="mt-2 text-sm leading-relaxed">
-                You matched all {pairCount} pairs. This section is marked done.
+                You matched all {pairCount} pairs.{' '}
+                {marksSectionDone
+                  ? 'This section is marked done.'
+                  : 'Nice work.'}
               </p>
               <button type="button" onClick={restart} className="btn btn-outline mt-4">
                 Start over

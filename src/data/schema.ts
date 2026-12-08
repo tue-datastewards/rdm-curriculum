@@ -55,6 +55,19 @@ export const MatchActivitySchema = z.object({
   rounds: z.array(MatchRoundSchema).min(1),
 })
 
+export const MiloPageSchema = z.object({
+  slug: z
+    .string()
+    .regex(
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+      'Page slug must be lowercase words separated by hyphens',
+    ),
+  title: z.string().min(1),
+  summary: z.string().default(''),
+  published: z.boolean().default(false),
+  content: z.string().default(''),
+})
+
 export const MiloSchema = z.object({
   id: z.string().regex(idPatterns.milo, 'MILO id must look like M01.A'),
   statement: z.string().min(1),
@@ -65,6 +78,7 @@ export const MiloSchema = z.object({
   published: z.boolean().default(false),
   cilos: z.array(z.string()).default([]),
   content: z.string().default(''),
+  pages: z.array(MiloPageSchema).default([]),
   teaching: TeachingSchema.default({ teacher: '', learner: '' }),
   resources: z.array(ResourceSchema).default([]),
   assessment: z.string().default(''),
@@ -108,6 +122,7 @@ export type Teaching = z.infer<typeof TeachingSchema>
 export type MatchPair = z.infer<typeof MatchPairSchema>
 export type MatchRound = z.infer<typeof MatchRoundSchema>
 export type MatchActivity = z.infer<typeof MatchActivitySchema>
+export type MiloPage = z.infer<typeof MiloPageSchema>
 export type Milo = z.infer<typeof MiloSchema>
 export type Module = z.infer<typeof ModuleSchema>
 export type Course = z.infer<typeof CourseSchema>
@@ -287,6 +302,26 @@ export function validateCurriculum(curriculum: Curriculum): ValidationIssue[] {
           })
         }
       })
+    }
+
+    for (const slug of duplicates(milo.pages, (page) => page.slug)) {
+      issues.push({
+        severity: 'error',
+        code: 'duplicate-page',
+        message: `MILO "${milo.id}" has more than one page with slug "${slug}".`,
+        where: `${module.id} / ${milo.id}`,
+      })
+    }
+
+    for (const page of milo.pages.filter((item) => item.published)) {
+      if (!page.content.trim()) {
+        issues.push({
+          severity: 'error',
+          code: 'published-page-content',
+          message: `Page "${milo.id}/${page.slug}" is published but has no content.`,
+          where: `${module.id} / ${milo.id}`,
+        })
+      }
     }
   }
 

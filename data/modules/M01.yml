@@ -28,34 +28,45 @@ milos:
       - C5
     content: |
       Research data is the evidence your project is built on: measurements, code, documents, samples, and the files you create along the way. When it is well managed, your work is easier to verify, reuse and build on. When it is not, data gets lost, misunderstood, or becomes impossible to share.
+    pages:
+      - slug: what-counts-as-data
+        title: "What counts as data"
+        summary: "It is tempting to think of data as spreadsheets and measurements."
+        published: true
+        content: |
+          It is tempting to think of data as spreadsheets and measurements. A more useful definition: **data is anything you use as evidence for a claim**. That includes samples and specimens, interview recordings, code, notebooks, images, survey instruments and the files you generate along the way.
 
-      ## What counts as data
+          Data is also *made*, not simply given. Someone chose the instrument, the categories, the time window and the file format. That context is what makes the data interpretable later — and it is exactly what a data management plan captures.
+      - slug: what-data-management-covers
+        title: "What data management covers"
+        summary: "Research data management is how you collect, organise, document, store, share and preserve data during a project and after it ends."
+        published: true
+        content: |
+          Research data management is how you **collect, organise, document, store, share and preserve** data during a project and after it ends. The decisions look different at each stage, but they are the same decisions: before you collect, while you work, and when the project closes.
+      - slug: why-manage-it-well
+        title: "Why manage it well"
+        summary: "Three reasons to manage data well: public good, obligations, and future you."
+        published: true
+        content: |
+          There are three common reasons to manage data well:
 
-      It is tempting to think of data as spreadsheets and measurements. A more useful definition: **data is anything you use as evidence for a claim**. That includes samples and specimens, interview recordings, code, notebooks, images, survey instruments and the files you generate along the way.
+          - **Public good** — well-managed data can be reused by other researchers, and reuse avoids repeating costly data collection.
+          - **Obligations** — the [TU/e RDM Policy](https://doi.org/10.5281/zenodo.15309046), funders, publishers and the Netherlands Code of Conduct for Research Integrity all expect it. Personal data brings legal obligations too.
+          - **Future you** — you will be the first person who needs to understand your files six months from now. The same goes for your successor, your collaborators and reviewers.
 
-      Data is also *made*, not simply given. Someone chose the instrument, the categories, the time window and the file format. That context is what makes the data interpretable later — and it is exactly what a data management plan captures.
-
-      ## What data management covers
-
-      Research data management is how you **collect, organise, document, store, share and preserve** data during a project and after it ends. The decisions look different at each stage, but they are the same decisions: before you collect, while you work, and when the project closes.
-
-      ## Why manage it well
-
-      There are three common reasons to manage data well:
-
-      - **Public good** — well-managed data can be reused by other researchers, and reuse avoids repeating costly data collection.
-      - **Obligations** — the [TU/e RDM Policy](https://doi.org/10.5281/zenodo.15309046), funders, publishers and the Netherlands Code of Conduct for Research Integrity all expect it. Personal data brings legal obligations too.
-      - **Future you** — you will be the first person who needs to understand your files six months from now. The same goes for your successor, your collaborators and reviewers.
-
-      Good management also protects data from loss and corruption, makes verification and reproducibility possible, and gives data the status of a research output in its own right.
-
-      ## What it costs when you don't plan
-
-      Most data problems are ordinary: a lost laptop, a departing PhD candidate, a folder full of `final_v7.xlsx`. Estimates of time lost to clearing up data problems vary widely — some claims that researchers spend 80% of their time on data handling are overstated, but conservative estimates still put it at 40–50%. The exact number matters less than the pattern: unclear file names, undocumented steps and missing context cost time in every project.
-
-      ## Data Management Plan
-
-      A data management plan is how you avoid those problems. It is more than a bureaucratic document — it records the decisions you have made about your data and the ones you still need to make. It is not a prediction: start with what you know and revisit the plan as the project develops.
+          Good management also protects data from loss and corruption, makes verification and reproducibility possible, and gives data the status of a research output in its own right.
+      - slug: what-it-costs-when-you-dont-plan
+        title: "What it costs when you don't plan"
+        summary: "Most data problems are ordinary, and unclear files or missing context cost time in every project."
+        published: true
+        content: |
+          Most data problems are ordinary: a lost laptop, a departing PhD candidate, a folder full of `final_v7.xlsx`. Estimates of time lost to clearing up data problems vary widely — some claims that researchers spend 80% of their time on data handling are overstated, but conservative estimates still put it at 40–50%. The exact number matters less than the pattern: unclear file names, undocumented steps and missing context cost time in every project.
+      - slug: data-management-plan
+        title: "Data Management Plan"
+        summary: "A data management plan is how you avoid those problems."
+        published: true
+        content: |
+          A data management plan is how you avoid those problems. It is more than a bureaucratic document — it records the decisions you have made about your data and the ones you still need to make. It is not a prediction: start with what you know and revisit the plan as the project develops.
     teaching:
       teacher: >
         Prepare learning materials about defining research data and research
@@ -180,29 +191,38 @@ milos:
       - C3
     content: |
       Requirements are easier to handle when you place them on the timeline of your project.
-
-      ## Before you collect
-
-      - **A data management plan** — required by many funders, and part of the TU/e PhD process through Hora Finita. Research Cockpit holds the template and guidance.
-      - **Ethics and privacy review** — if your data involves people, ethics approval and a privacy assessment come before collection starts. Anonymisation and pseudonymisation are design choices, not clean-up steps.
-      - **Agreements and licences** — who owns the data, what you may do with third-party data, and how you will licence your own outputs.
-
-      ## While you work
-
-      - Store data on approved TU/e systems, not on a laptop or a personal cloud account.
-      - Document what you collect and how you process it.
-      - Control access: know who can see which files, and why.
-      - Keep personal and sensitive data separate from the rest of the project.
-
-      ## After the project
-
-      - Deposit outputs in a repository, with a licence and persistent identifiers.
-      - Respect retention periods and agreements: delete what must be deleted, keep what must be kept.
-      - Leave documentation that lets someone else — including your successor — understand the data.
-
-      ## Who can help
-
-      Start with your **data steward**—they are your first line of support, including for privacy questions, and can put you in touch with the **privacy officer**. The **ethics committee**, **legal and IP support**, and the **library's RDM support** can help with the rest. Asking early is normal; asking after collection is expensive.
+    pages:
+      - slug: before-you-collect
+        title: "Before you collect"
+        summary: "A DMP, ethics review and agreements all come before data collection starts."
+        published: true
+        content: |
+          - **A data management plan** — required by many funders, and part of the TU/e PhD process through Hora Finita. Research Cockpit holds the template and guidance.
+          - **Ethics and privacy review** — if your data involves people, ethics approval and a privacy assessment come before collection starts. Anonymisation and pseudonymisation are design choices, not clean-up steps.
+          - **Agreements and licences** — who owns the data, what you may do with third-party data, and how you will licence your own outputs.
+      - slug: while-you-work
+        title: "While you work"
+        summary: "Store data on approved systems, document your work, and control access."
+        published: true
+        content: |
+          - Store data on approved TU/e systems, not on a laptop or a personal cloud account.
+          - Document what you collect and how you process it.
+          - Control access: know who can see which files, and why.
+          - Keep personal and sensitive data separate from the rest of the project.
+      - slug: after-the-project
+        title: "After the project"
+        summary: "Deposit outputs, respect retention periods, and leave usable documentation."
+        published: true
+        content: |
+          - Deposit outputs in a repository, with a licence and persistent identifiers.
+          - Respect retention periods and agreements: delete what must be deleted, keep what must be kept.
+          - Leave documentation that lets someone else — including your successor — understand the data.
+      - slug: who-can-help
+        title: "Who can help"
+        summary: "Your data steward is the first line of support, with privacy, ethics and legal help nearby."
+        published: true
+        content: |
+          Start with your **data steward**—they are your first line of support, including for privacy questions, and can put you in touch with the **privacy officer**. The **ethics committee**, **legal and IP support**, and the **library's RDM support** can help with the rest. Asking early is normal; asking after collection is expensive.
     teaching:
       teacher: >
         Module: what funders and TU/e expect from you — presented along the
@@ -260,21 +280,24 @@ milos:
       - **Does it fit the project?** Are funder, publisher and institutional requirements covered?
 
       You will also use the plan in conversations with supervisors and collaborators, and when submitting it to systems such as Hora Finita, NWO or the European Commission.
+    pages:
+      - slug: review-checklist
+        title: "Review checklist"
+        summary: "Use these questions as evidence for your review."
+        published: true
+        content: |
+          Use these questions as evidence for your review:
 
-      ## Review checklist
+          | Section | What to check |
+          | --- | --- |
+          | Collection and reuse | What data, from where, in which formats? Is existing data reused where possible? |
+          | Documentation | What metadata, README or codebook will make this understandable in two years? |
+          | Storage and backup | Which approved systems, who has access, and what happens if a laptop fails? |
+          | Personal and sensitive data | Is there a legal basis, ethics approval, and a plan for anonymisation or access control? |
+          | Sharing | What can be shared, under which licence, in which repository? |
+          | Preservation | How long, where, and who is responsible after the project ends? |
 
-      Use these questions as evidence for your review:
-
-      | Section | What to check |
-      | --- | --- |
-      | Collection and reuse | What data, from where, in which formats? Is existing data reused where possible? |
-      | Documentation | What metadata, README or codebook will make this understandable in two years? |
-      | Storage and backup | Which approved systems, who has access, and what happens if a laptop fails? |
-      | Personal and sensitive data | Is there a legal basis, ethics approval, and a plan for anonymisation or access control? |
-      | Sharing | What can be shared, under which licence, in which repository? |
-      | Preservation | How long, where, and who is responsible after the project ends? |
-
-      Common red flags are "to be decided later", no named storage system, no retention period, no owner for preservation, and sharing plans that contradict how sensitive the data is.
+          Common red flags are "to be decided later", no named storage system, no retention period, no owner for preservation, and sharing plans that contradict how sensitive the data is.
     teaching:
       teacher: >
         A champion case of a DMP — having a DMP helped the research. (We are
@@ -311,17 +334,20 @@ milos:
       A DMP records the decisions you make about your data: what you will collect, where it will live, how it will be documented, who can access it, how long you will keep it, and what happens to it when the project ends.
 
       You do not need to have every answer on day one. Start with the decisions you know and revisit the plan as the project develops. Research Cockpit contains the TU/e template and guidance. Data stewards can help with specifics such as licences or choosing a repository.
+    pages:
+      - slug: questions-to-answer
+        title: "Questions to answer"
+        summary: "Six questions to answer in your DMP."
+        published: true
+        content: |
+          - **Collection and reuse** — Which data will you create, and which existing data will you reuse? In which formats?
+          - **Documentation** — What will you write down so that the data and the steps that produced it are understandable later?
+          - **Storage and backup** — Where will the data live during the project, who has access, and how are backups made? A common rule of thumb is 3-2-1: three copies, on two media, one off-site.
+          - **Personal and sensitive data** — Does the project involve people? If so, what ethics approval, legal basis and access restrictions apply?
+          - **Sharing** — What can be shared, with whom, under which licence, and in which repository?
+          - **Preservation** — How long will the data be kept, where, and who is responsible after the project ends?
 
-      ## Questions to answer
-
-      - **Collection and reuse** — Which data will you create, and which existing data will you reuse? In which formats?
-      - **Documentation** — What will you write down so that the data and the steps that produced it are understandable later?
-      - **Storage and backup** — Where will the data live during the project, who has access, and how are backups made? A common rule of thumb is 3-2-1: three copies, on two media, one off-site.
-      - **Personal and sensitive data** — Does the project involve people? If so, what ethics approval, legal basis and access restrictions apply?
-      - **Sharing** — What can be shared, with whom, under which licence, and in which repository?
-      - **Preservation** — How long will the data be kept, where, and who is responsible after the project ends?
-
-      Mark what is still open, and bring those questions to your supervisor or data steward.
+          Mark what is still open, and bring those questions to your supervisor or data steward.
     teaching:
       teacher: >
         Video: "DMP supports the research data lifecycle".
