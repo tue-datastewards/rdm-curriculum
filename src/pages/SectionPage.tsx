@@ -80,6 +80,7 @@ function SectionPageContent({
     : false
   const previous = index > 0 ? sections[index - 1] : undefined
   const next = index < sections.length - 1 ? sections[index + 1] : undefined
+  const firstPage = pages[0]
   const { next: nextModule } = moduleNeighbours(curriculum, module.id)
   const nextModuleFirst = nextModule ? publishedMilos(nextModule)[0] : undefined
 
@@ -279,7 +280,27 @@ function SectionPageContent({
               </Link>
             )}
 
-            {next ? (
+            {firstPage ? (
+              <Link
+                to={pageHref(module.id, milo.id, firstPage.slug)}
+                className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
+              >
+                <span className="rdm-label text-muted">Next page</span>
+                <span className="mt-2 block text-sm font-bold text-ink">
+                  {firstPage.title}
+                </span>
+              </Link>
+            ) : milo.activity ? (
+              <Link
+                to={activityHref(module.id, milo.id)}
+                className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
+              >
+                <span className="rdm-label text-muted">Next</span>
+                <span className="mt-2 block text-sm font-bold text-ink">
+                  Activity: {milo.activity.title || 'Activity'}
+                </span>
+              </Link>
+            ) : next ? (
               <Link
                 to={sectionHref(module.id, next.id)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
