@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { curriculum } from '../data/curriculum'
 import { publishedEntries, learnerStats } from '../data/derive'
@@ -125,8 +126,9 @@ export function AboutPage() {
               <img src={asset('brand/qr-rdm.svg')} alt="" width={72} height={72} />
               <span>
                 <span className="rdm-label block text-brand">Read the booklet</span>
-                <span className="mt-1 block text-sm text-ink">
-                  Scan the code or open edu.nl/jyu76 ↗
+                <span className="mt-1 flex items-center gap-1 text-sm text-ink">
+                  Scan the code or open edu.nl/jyu76
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </span>
             </a>

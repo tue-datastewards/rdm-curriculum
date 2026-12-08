@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { ArrowLeft, ArrowRight, Check, ChevronRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { Markdown } from '../components/Markdown'
 import { ProgressBar } from '../components/ProgressBar'
@@ -98,8 +99,12 @@ function PagePageContent({
   return (
     <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
       <div className="print-hide pt-6">
-        <Link to="/modules" className="text-sm text-muted hover:text-brand">
-          ← Modules
+        <Link
+          to="/modules"
+          className="inline-flex items-center gap-1 text-sm text-muted hover:text-brand"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          Modules
         </Link>
         <span aria-hidden="true" className="mx-2 text-rule">
           /
@@ -123,8 +128,12 @@ function PagePageContent({
 
       <div className="mt-2 grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem]">
         <div className="min-w-0">
-          <details className="print-hide mb-6 border border-rule p-4 lg:hidden">
-            <summary className="rdm-label cursor-pointer text-brand">
+          <details className="group print-hide mb-6 border border-rule p-4 lg:hidden">
+            <summary className="rdm-label flex cursor-pointer list-none items-center gap-1 text-brand [&::-webkit-details-marker]:hidden">
+              <ChevronRight
+                className="h-3.5 w-3.5 transition-transform group-open:rotate-90"
+                aria-hidden="true"
+              />
               All pages
             </summary>
             <ol className="mt-3 space-y-2 text-sm">
@@ -149,7 +158,15 @@ function PagePageContent({
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <span>{item.title}</span>
-                      {itemDone && <span className="ml-auto text-brand">✓</span>}
+                      {itemDone && (
+                        <>
+                          <Check
+                            className="ml-auto h-3.5 w-3.5 shrink-0 text-brand"
+                            aria-hidden="true"
+                          />
+                          <span className="sr-only">Complete</span>
+                        </>
+                      )}
                     </Link>
                   </li>
                 )
@@ -165,7 +182,13 @@ function PagePageContent({
                     </span>
                     <span>{milo.activity.title || 'Activity'}</span>
                     {activityDone && (
-                      <span className="ml-auto text-brand">✓</span>
+                      <>
+                        <Check
+                          className="ml-auto h-3.5 w-3.5 shrink-0 text-brand"
+                          aria-hidden="true"
+                        />
+                        <span className="sr-only">Complete</span>
+                      </>
                     )}
                   </Link>
                 </li>
@@ -193,13 +216,20 @@ function PagePageContent({
                     page.slug,
                   )
                 }
-                className={`print-hide shrink-0 border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] transition ${
+                className={`print-hide inline-flex shrink-0 items-center gap-1 border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] transition ${
                   done
                     ? 'border-brand bg-brand text-paper'
                     : 'border-rule text-muted hover:border-brand hover:text-brand'
                 }`}
               >
-                {done ? 'Done ✓' : 'Mark done'}
+                {done ? (
+                  <>
+                    Done
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  </>
+                ) : (
+                  'Mark done'
+                )}
               </button>
             </div>
 
@@ -216,8 +246,9 @@ function PagePageContent({
                 to={pageHref(module.id, milo.id, previous.slug)}
                 className="border border-rule p-5 transition hover:border-brand hover:bg-wash"
               >
-                <span className="rdm-label text-muted">
-                  <span aria-hidden="true">←</span> Previous page
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  Previous page
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {previous.title}
@@ -228,8 +259,9 @@ function PagePageContent({
                 to={sectionHref(module.id, milo.id)}
                 className="border border-rule p-5 transition hover:border-brand hover:bg-wash"
               >
-                <span className="rdm-label text-muted">
-                  <span aria-hidden="true">←</span> Back to
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  Back to
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   Section overview
@@ -242,8 +274,9 @@ function PagePageContent({
                 to={pageHref(module.id, milo.id, next.slug)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">
-                  Next page <span aria-hidden="true">→</span>
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  Next page
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {next.title}
@@ -254,8 +287,9 @@ function PagePageContent({
                 to={activityHref(module.id, milo.id)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">
-                  Next <span aria-hidden="true">→</span>
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  Next
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   Activity: {milo.activity.title || 'Activity'}
@@ -266,8 +300,9 @@ function PagePageContent({
                 to={sectionHref(module.id, nextSection.id)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">
-                  Next section <span aria-hidden="true">→</span>
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  Next section
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {nextSection.learnerTitle || nextSection.statement}
@@ -278,8 +313,9 @@ function PagePageContent({
                 to={`/modules/${nextModule.id}`}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">
-                  Next module <span aria-hidden="true">→</span>
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  Next module
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {nextModule.title}
@@ -290,8 +326,9 @@ function PagePageContent({
                 to="/modules"
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">
-                  Done <span aria-hidden="true">→</span>
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  Done
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   All modules

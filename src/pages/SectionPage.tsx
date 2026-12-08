@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { ArrowLeft, ArrowRight, Check, ChevronRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { ProgressBar } from '../components/ProgressBar'
 import { SectionSidebar } from '../components/SectionSidebar'
@@ -95,8 +96,12 @@ function SectionPageContent({
   return (
     <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
       <div className="print-hide pt-6">
-        <Link to="/modules" className="text-sm text-muted hover:text-brand">
-          ← Modules
+        <Link
+          to="/modules"
+          className="inline-flex items-center gap-1 text-sm text-muted hover:text-brand"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          Modules
         </Link>
         <span aria-hidden="true" className="mx-2 text-rule">
           /
@@ -111,8 +116,12 @@ function SectionPageContent({
 
       <div className="mt-2 grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem]">
         <div className="min-w-0">
-          <details className="print-hide mb-6 border border-rule p-4 lg:hidden">
-            <summary className="rdm-label cursor-pointer text-brand">
+          <details className="group print-hide mb-6 border border-rule p-4 lg:hidden">
+            <summary className="rdm-label flex cursor-pointer list-none items-center gap-1 text-brand [&::-webkit-details-marker]:hidden">
+              <ChevronRight
+                className="h-3.5 w-3.5 transition-transform group-open:rotate-90"
+                aria-hidden="true"
+              />
               All sections
             </summary>
             <ol className="mt-3 space-y-2 text-sm">
@@ -138,7 +147,13 @@ function SectionPageContent({
                       </span>
                       <span>{item.learnerTitle || item.statement}</span>
                       {itemStatus.complete && (
-                        <span className="ml-auto text-brand">✓</span>
+                        <>
+                          <Check
+                            className="ml-auto h-3.5 w-3.5 shrink-0 text-brand"
+                            aria-hidden="true"
+                          />
+                          <span className="sr-only">Complete</span>
+                        </>
                       )}
                     </Link>
                   </li>
@@ -161,12 +176,10 @@ function SectionPageContent({
 
                 <details open className="group mt-8 border border-rule lg:hidden">
                   <summary className="flex cursor-pointer list-none items-center gap-3 border-b border-rule bg-wash px-5 py-3 [&::-webkit-details-marker]:hidden">
-                    <span
+                    <ChevronRight
                       aria-hidden="true"
-                      className="text-[10px] text-brand transition-transform group-open:rotate-90"
-                    >
-                      ▶
-                    </span>
+                      className="h-3.5 w-3.5 text-brand transition-transform group-open:rotate-90"
+                    />
                     <span className="rdm-label text-brand">Pages</span>
                     <span className="ml-auto text-xs text-muted">
                       {pageStatus.done} of {pageStatus.total} done
@@ -200,11 +213,27 @@ function SectionPageContent({
                               )}
                             </span>
                             <span
-                              className={`rdm-label mt-0.5 shrink-0 ${
+                              className={`rdm-label mt-0.5 inline-flex shrink-0 items-center gap-1 ${
                                 pageIsDone ? 'text-brand' : 'text-muted'
                               }`}
                             >
-                              {pageIsDone ? 'Done ✓' : 'Read →'}
+                              {pageIsDone ? (
+                                <>
+                                  Done
+                                  <Check
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                  />
+                                </>
+                              ) : (
+                                <>
+                                  Read
+                                  <ArrowRight
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                  />
+                                </>
+                              )}
                             </span>
                           </Link>
                         </li>
@@ -228,11 +257,27 @@ function SectionPageContent({
                             </span>
                           </span>
                           <span
-                            className={`rdm-label mt-0.5 shrink-0 ${
+                            className={`rdm-label mt-0.5 inline-flex shrink-0 items-center gap-1 ${
                               activityDone ? 'text-brand' : 'text-muted'
                             }`}
                           >
-                            {activityDone ? 'Done ✓' : 'Open →'}
+                            {activityDone ? (
+                              <>
+                                Done
+                                <Check
+                                  className="h-3.5 w-3.5"
+                                  aria-hidden="true"
+                                />
+                              </>
+                            ) : (
+                              <>
+                                Open
+                                <ArrowRight
+                                  className="h-3.5 w-3.5"
+                                  aria-hidden="true"
+                                />
+                              </>
+                            )}
                           </span>
                         </Link>
                       </li>
@@ -269,8 +314,9 @@ function SectionPageContent({
                 to={sectionHref(module.id, previous.id)}
                 className="border border-rule p-5 transition hover:border-brand hover:bg-wash"
               >
-                <span className="rdm-label text-muted">
-                  <span aria-hidden="true">←</span> Previous section
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  Previous section
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {previous.learnerTitle || previous.statement}
@@ -281,8 +327,9 @@ function SectionPageContent({
                 to={`/modules/${module.id}`}
                 className="border border-rule p-5 transition hover:border-brand hover:bg-wash"
               >
-                <span className="rdm-label text-muted">
-                  <span aria-hidden="true">←</span> Back to
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  Back to
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   Module {moduleNumber(module.id)} overview
@@ -295,8 +342,9 @@ function SectionPageContent({
                 to={pageHref(module.id, milo.id, firstPage.slug)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">
-                  Next page <span aria-hidden="true">→</span>
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  Next page
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {firstPage.title}
@@ -307,8 +355,9 @@ function SectionPageContent({
                 to={activityHref(module.id, milo.id)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">
-                  Next <span aria-hidden="true">→</span>
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  Next
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   Activity: {milo.activity.title || 'Activity'}
@@ -319,8 +368,9 @@ function SectionPageContent({
                 to={sectionHref(module.id, next.id)}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">
-                  Next section <span aria-hidden="true">→</span>
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  Next section
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {next.learnerTitle || next.statement}
@@ -331,8 +381,9 @@ function SectionPageContent({
                 to={`/modules/${nextModule.id}`}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">
-                  Next module <span aria-hidden="true">→</span>
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  Next module
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {nextModule.title}
@@ -343,8 +394,9 @@ function SectionPageContent({
                 to="/modules"
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">
-                  Done <span aria-hidden="true">→</span>
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  Done
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   All modules

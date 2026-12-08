@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Check, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { publishedPages } from '../data/derive'
 import type { Milo, Module } from '../data/schema'
@@ -94,14 +95,12 @@ export function SectionSidebar({
                     }`}
                     className="flex w-6 shrink-0 cursor-pointer justify-center py-1 text-muted transition hover:text-brand"
                   >
-                    <span
+                    <ChevronRight
                       aria-hidden="true"
-                      className={`block text-[10px] transition-transform ${
+                      className={`h-3.5 w-3.5 transition-transform ${
                         open ? 'rotate-90' : ''
                       }`}
-                    >
-                      ▶
-                    </span>
+                    />
                   </button>
                 ) : (
                   <span aria-hidden="true" className="w-6 shrink-0" />
@@ -123,7 +122,13 @@ export function SectionSidebar({
                     {milo.learnerTitle || milo.statement}
                   </span>
                   {itemStatus.complete && (
-                    <span className="ml-auto text-brand">✓</span>
+                    <>
+                      <Check
+                        className="ml-auto h-3.5 w-3.5 shrink-0 text-brand"
+                        aria-hidden="true"
+                      />
+                      <span className="sr-only">Complete</span>
+                    </>
                   )}
                 </Link>
               </div>
@@ -157,7 +162,13 @@ export function SectionSidebar({
                           </span>
                           <span className="min-w-0">{page.title}</span>
                           {pageIsDone && (
-                            <span className="ml-auto text-brand">✓</span>
+                            <>
+                              <Check
+                                className="ml-auto h-3.5 w-3.5 shrink-0 text-brand"
+                                aria-hidden="true"
+                              />
+                              <span className="sr-only">Complete</span>
+                            </>
                           )}
                         </Link>
                       </li>
@@ -188,7 +199,15 @@ export function SectionSidebar({
                           module.id,
                           sectionId,
                           ACTIVITY_SLUG,
-                        ) && <span className="ml-auto text-brand">✓</span>}
+                        ) && (
+                          <>
+                            <Check
+                              className="ml-auto h-3.5 w-3.5 shrink-0 text-brand"
+                              aria-hidden="true"
+                            />
+                            <span className="sr-only">Complete</span>
+                          </>
+                        )}
                       </Link>
                     </li>
                   )}

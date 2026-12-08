@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
+import { ArrowUpDown, ArrowUpRight, Search } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { searchCurriculum } from '../lib/search'
 import type { SearchHit } from '../lib/search'
-import { BrandIcon } from './BrandIcon'
 
 export function SearchDialog({
   open,
@@ -79,7 +79,7 @@ export function SearchDialog({
       className="search-dialog w-[min(42rem,calc(100vw-2rem))] border border-rule bg-paper p-0 text-ink"
     >
       <div className="flex items-center gap-3 border-b border-rule px-4 py-3">
-        <BrandIcon name="icon-magnifier-chart" className="h-5 w-5 text-muted" />
+        <Search className="h-5 w-5 text-muted" aria-hidden="true" />
         <input
           ref={inputRef}
           id="course-search"
@@ -141,8 +141,11 @@ export function SearchDialog({
             >
               <span className="flex items-baseline justify-between gap-3">
                 <span className="text-sm font-semibold text-ink">{hit.title}</span>
-                <span className="rdm-label shrink-0 text-muted">
-                  {hit.kind === 'Resource' && hit.href.startsWith('http') ? 'Resource ↗' : hit.kind}
+                <span className="rdm-label flex shrink-0 items-center gap-1 text-muted">
+                  {hit.kind}
+                  {hit.kind === 'Resource' && hit.href.startsWith('http') && (
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  )}
                 </span>
               </span>
               <span className="text-xs text-muted">{hit.context}</span>
@@ -152,7 +155,10 @@ export function SearchDialog({
       </div>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-rule px-4 py-2 text-[11px] text-muted">
-        <span>↑↓ to navigate</span>
+        <span className="inline-flex items-center gap-1">
+          <ArrowUpDown className="h-3 w-3" aria-hidden="true" />
+          Arrow keys to navigate
+        </span>
         <span>Enter to open</span>
         <span>Esc to close</span>
       </div>

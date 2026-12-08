@@ -15,20 +15,6 @@ import { join } from 'node:path'
 const kit = process.env.BRANDKIT_PATH ?? join(homedir(), 'dev/tue-rdm-brandkit')
 const publicBrand = join(process.cwd(), 'public', 'brand')
 
-// Only the icons the site actually renders, instead of the full 221 kB sprite.
-const ICONS = [
-  'icon-document-bars',
-  'icon-target-chart',
-  'icon-laptop-idea-panel',
-  'icon-clipboard-growth',
-  'icon-binary-document',
-  'icon-magnifier-chart',
-  'icon-laptop-globe',
-  'icon-funnel-chart',
-  'icon-database-pie',
-  'icon-clipboard-growth',
-]
-
 await mkdir(publicBrand, { recursive: true })
 await mkdir(join(process.cwd(), 'src', 'styles'), { recursive: true })
 
@@ -48,16 +34,3 @@ console.log('✓ favicon, booklet QR')
 const tile = await readFile(join(kit, 'assets', 'icons', 'icon-wallpaper-tile.svg'), 'utf8')
 await writeFile(join(publicBrand, 'wallpaper-dark.svg'), tile.replaceAll('#6E4061', '#4A133C'))
 console.log('✓ wallpaper-dark.svg (recoloured tile)')
-
-const sprite = await readFile(join(kit, 'assets', 'icons', 'icons.svg'), 'utf8')
-const selected = []
-for (const id of [...new Set(ICONS)]) {
-  const match = sprite.match(new RegExp(`<symbol id="${id}"[\\s\\S]*?</symbol>`))
-  if (!match) throw new Error(`Icon not found in brand kit: ${id}`)
-  selected.push(match[0])
-}
-await writeFile(
-  join(publicBrand, 'icons.svg'),
-  `<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute" width="0" height="0" aria-hidden="true">\n${selected.join('\n')}\n</svg>\n`,
-)
-console.log('✓ icons.svg (10 symbols)')

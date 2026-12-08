@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { ProgressBar } from '../components/ProgressBar'
 import { SectionPrintView } from '../components/SectionView'
@@ -75,8 +76,12 @@ export function ModulePage() {
     <div>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="print-hide pt-6">
-          <Link to="/modules" className="text-sm text-muted hover:text-brand">
-            ← Modules
+          <Link
+            to="/modules"
+            className="inline-flex items-center gap-1 text-sm text-muted hover:text-brand"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            Modules
           </Link>
         </div>
 
@@ -124,11 +129,19 @@ export function ModulePage() {
                   sectionSlug(milo.id),
                   progressSlugs,
                 )
-                const label = itemStatus.complete
-                  ? 'Done ✓'
-                  : progressSlugs.length > 0
-                    ? `${itemStatus.done} of ${itemStatus.total} done`
-                    : 'Read →'
+                const label = itemStatus.complete ? (
+                  <>
+                    Done
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  </>
+                ) : progressSlugs.length > 0 ? (
+                  `${itemStatus.done} of ${itemStatus.total} done`
+                ) : (
+                  <>
+                    Read
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </>
+                )
                 return (
                   <li key={milo.id}>
                     <Link
@@ -147,7 +160,7 @@ export function ModulePage() {
                         </span>
                       </span>
                       <span
-                        className={`rdm-label mt-1 shrink-0 ${
+                        className={`rdm-label mt-1 inline-flex shrink-0 items-center gap-1 ${
                           itemStatus.complete ? 'text-brand' : 'text-muted'
                         }`}
                       >
@@ -192,7 +205,8 @@ export function ModulePage() {
           {sections.length > 0 && (
             <div className="print-hide mt-8 flex justify-end">
               <Link to={startHref} className="btn btn-primary">
-                Start learning <span aria-hidden="true">→</span>
+                Start learning
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           )}
@@ -203,8 +217,9 @@ export function ModulePage() {
                 to={`/modules/${previous.id}`}
                 className="border border-rule p-5 transition hover:border-brand hover:bg-wash"
               >
-                <span className="rdm-label text-muted">
-                  <span aria-hidden="true">←</span> Previous
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  Previous
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {previous.title}
@@ -218,8 +233,9 @@ export function ModulePage() {
                 to={`/modules/${next.id}`}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">
-                  Next <span aria-hidden="true">→</span>
+                <span className="rdm-label inline-flex items-center gap-1 text-muted">
+                  Next
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span className="mt-2 block text-sm font-bold text-ink">{next.title}</span>
               </Link>

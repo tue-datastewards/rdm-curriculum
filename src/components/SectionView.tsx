@@ -1,3 +1,4 @@
+import { ArrowUpRight, Check } from 'lucide-react'
 import type { Milo } from '../data/schema'
 import { publishedPages } from '../data/derive'
 import { Markdown } from './Markdown'
@@ -17,9 +18,10 @@ function Resources({ milo }: { milo: Milo }) {
                   href={resource.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-bold text-brand underline decoration-1 underline-offset-2 hover:text-brand-deep"
+                  className="inline-flex items-center gap-1 font-bold text-brand underline decoration-1 underline-offset-2 hover:text-brand-deep"
                 >
-                  {resource.label} ↗
+                  {resource.label}
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               ) : (
                 <span className="font-bold">{resource.label}</span>
@@ -68,13 +70,20 @@ export function SectionHeading({
           type="button"
           aria-pressed={done}
           onClick={onToggle}
-          className={`print-hide shrink-0 border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] transition ${
+          className={`print-hide inline-flex shrink-0 items-center gap-1 border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] transition ${
             done
               ? 'border-brand bg-brand text-paper'
               : 'border-rule text-muted hover:border-brand hover:text-brand'
           }`}
         >
-          {done ? 'Done ✓' : 'Mark done'}
+          {done ? (
+            <>
+              Done
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+            </>
+          ) : (
+            'Mark done'
+          )}
         </button>
       )}
     </div>

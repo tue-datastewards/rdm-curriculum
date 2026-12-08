@@ -1,3 +1,4 @@
+import { ArrowLeft } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { StatusBadge } from '../components/StatusBadge'
 import { curriculum } from '../data/curriculum'
@@ -20,8 +21,12 @@ export function StaffCiloPage() {
   return (
     <div className="space-y-10">
       <div>
-        <Link to="/curriculum" className="text-sm text-muted hover:text-brand">
-          ← Alignment matrix
+        <Link
+          to="/curriculum"
+          className="inline-flex items-center gap-1 text-sm text-muted hover:text-brand"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          Alignment matrix
         </Link>
       </div>
 

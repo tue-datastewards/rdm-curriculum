@@ -22,7 +22,7 @@ covers the whole repository.
 | Site code | [MIT](LICENSE) |
 | Course content and documentation | [CC BY 4.0](LICENSE-CONTENT.md) |
 | Brand kit tokens and assets | CC BY-NC-SA 4.0 |
-| TU/e logo, Freepik icons, Avenir Next | Separate terms; excluded from the open licences |
+| TU/e logo, Freepik cover artwork, Avenir Next | Separate terms; excluded from the open licences |
 
 ### Code — MIT
 
@@ -55,7 +55,7 @@ The MIT and CC BY 4.0 licences do not cover:
 
 - the brand kit tokens and assets, which remain CC BY-NC-SA 4.0;
 - the TU/e logo and favicon, which are trademarks;
-- the Freepik-derived icons and wallpaper, which follow Freepik's terms;
+- the Freepik-derived cover wallpaper, which follows Freepik's terms;
 - Avenir Next, which is commercial and not distributed.
 
 See [`LICENSES.md`](LICENSES.md) for the full scope and third-party notices.
@@ -212,9 +212,13 @@ BRANDKIT_PATH=~/dev/tue-rdm-brandkit npm run vendor:brand
 ```
 
 The script copies the purple/white TU/e wordmarks, the stacked mark (favicon),
-the booklet QR, a filtered 10-symbol icon sprite, and a recoloured four-row
-wallpaper tile for the hero. The wallpaper is the only modified asset: its fill
-was changed from `#6E4061` to `#4A133C` for use on the purple band.
+the booklet QR, and a recoloured four-row wallpaper tile for the hero. The
+wallpaper is the only modified asset: its fill was changed from `#6E4061` to
+`#4A133C` for use on the purple band.
+
+Interface icons come from [Lucide](https://lucide.dev) through the
+`lucide-react` dependency, under the ISC licence. The brand kit's line icons are
+not used as UI controls.
 
 Brand assets are excluded from the MIT and CC BY 4.0 licences; see
 [`LICENSES.md`](LICENSES.md) for their terms and [`ATTRIBUTION.md`](ATTRIBUTION.md)
@@ -295,7 +299,7 @@ public/brand/              vendored brand assets
 public/robots.txt          public crawler policy
 scripts/check.ts           validation CLI
 scripts/vendor-brand.mjs   copies tokens/assets from the brand kit
-src/components/            layout, search, icons, progress
+src/components/            layout, search, activity UI, progress
 src/pages/                 learner views
 src/staff/                 alignment matrix and CILO detail
 src/data/                  schema, loader, derived learner/staff views

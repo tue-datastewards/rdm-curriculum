@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { StatusBadge } from '../components/StatusBadge'
 import { curriculum } from '../data/curriculum'
@@ -137,7 +138,8 @@ export function CurriculumPage() {
             rel="noreferrer"
             className="btn btn-primary"
           >
-            Pages CMS ↗
+            Pages CMS
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </section>
