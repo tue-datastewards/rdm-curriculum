@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { publishedPages } from '../data/derive'
 import type { Milo, Module } from '../data/schema'
@@ -26,6 +27,28 @@ export function SectionSidebar({
   showPages?: boolean
 }) {
   const progress = useProgress()
+  const [expanded, setExpanded] = useState<Set<string>>(
+    () => new Set(activeSectionId ? [activeSectionId] : []),
+  )
+
+  useEffect(() => {
+    if (!activeSectionId) return
+    setExpanded((current) => {
+      if (current.has(activeSectionId)) return current
+      const next = new Set(current)
+      next.add(activeSectionId)
+      return next
+    })
+  }, [activeSectionId])
+
+  function toggle(sectionId: string): void {
+    setExpanded((current) => {
+      const next = new Set(current)
+      if (next.has(sectionId)) next.delete(sectionId)
+      else next.add(sectionId)
+      return next
+    })
+  }
 
   return (
     <div>
@@ -48,31 +71,68 @@ export function SectionSidebar({
           )
           const current = sectionId === activeSectionId
           const pages = publishedPages(milo)
+          const canExpand = showPages && sectionProgressSlugs(milo).length > 0
+          const open = canExpand && expanded.has(sectionId)
 
           return (
             <li key={milo.id}>
-              <Link
-                to={sectionHref(module.id, milo.id)}
-                aria-current={current && !activePageSlug ? 'page' : undefined}
-                className={`flex gap-2 border-l-2 py-1 pl-3 text-sm transition ${
+              <div
+                className={`flex items-start border-l-2 transition ${
                   current
-                    ? 'border-brand font-bold text-brand'
-                    : 'border-rule text-muted hover:border-muted hover:text-ink'
+                    ? 'border-brand'
+                    : 'border-rule hover:border-muted'
                 }`}
               >
-                <span className="font-mono text-[11px]">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="min-w-0">
-                  {milo.learnerTitle || milo.statement}
-                </span>
-                {itemStatus.complete && (
-                  <span className="ml-auto text-brand">✓</span>
+                {canExpand ? (
+                  <button
+                    type="button"
+                    onClick={() => toggle(sectionId)}
+                    aria-expanded={open}
+                    aria-controls={`sidebar-pages-${sectionId}`}
+                    aria-label={`${open ? 'Collapse' : 'Expand'} pages for ${
+                      milo.learnerTitle || milo.statement
+                    }`}
+                    className="flex w-6 shrink-0 justify-center py-1 text-muted transition hover:text-brand"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block text-[10px] transition-transform ${
+                        open ? 'rotate-90' : ''
+                      }`}
+                    >
+                      ▶
+                    </span>
+                  </button>
+                ) : (
+                  <span aria-hidden="true" className="w-6 shrink-0" />
                 )}
-              </Link>
 
-              {showPages && current && sectionProgressSlugs(milo).length > 0 && (
-                <ol className="ml-3 mt-1 space-y-1 border-l border-rule pl-3">
+                <Link
+                  to={sectionHref(module.id, milo.id)}
+                  aria-current={current && !activePageSlug ? 'page' : undefined}
+                  className={`flex min-w-0 flex-1 gap-2 py-1 pr-2 text-sm transition ${
+                    current
+                      ? 'font-bold text-brand'
+                      : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  <span className="font-mono text-[11px]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="min-w-0">
+                    {milo.learnerTitle || milo.statement}
+                  </span>
+                  {itemStatus.complete && (
+                    <span className="ml-auto text-brand">✓</span>
+                  )}
+                </Link>
+              </div>
+
+              {open && (
+                <ol
+                  id={`sidebar-pages-${sectionId}`}
+                  className="ml-3 mt-1 space-y-1 border-l border-rule pl-3"
+                >
                   {pages.map((page, pageIndex) => {
                     const pageIsDone = pageDone(
                       progress,
