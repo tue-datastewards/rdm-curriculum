@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
-import { publishedMilos, publishedPages } from '../data/derive'
+import { publishedMilos } from '../data/derive'
 import type { Module } from '../data/schema'
 import { levelLabel, moduleNumber, pathLabel } from '../lib/labels'
 import { moduleProgress, useProgress } from '../lib/progress'
-import { sectionSlug } from '../lib/sections'
+import { sectionProgressSlugs, sectionSlug } from '../lib/sections'
 import { ProgressBar } from './ProgressBar'
 
 export function ModuleRow({
@@ -17,7 +17,7 @@ export function ModuleRow({
   const sections = publishedMilos(module)
   const ids = sections.map((milo) => ({
     id: sectionSlug(milo.id),
-    pages: publishedPages(milo).map((page) => page.slug),
+    pages: sectionProgressSlugs(milo),
   }))
   const status = moduleProgress(progress, module.id, ids)
 

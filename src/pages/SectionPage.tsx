@@ -25,7 +25,7 @@ import {
   sectionStatus,
   useProgress,
 } from '../lib/progress'
-import { pageHref, sectionHref, sectionSlug } from '../lib/sections'
+import { pageHref, sectionHref, sectionSlug, activityHref, sectionProgressSlugs, ACTIVITY_SLUG } from '../lib/sections'
 import { useTitle } from '../lib/useTitle'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -61,19 +61,23 @@ function SectionPageContent({
 }) {
   const progress = useProgress()
   const pages = publishedPages(milo)
-  const hasPages = pages.length > 0
+  const progressSlugs = sectionProgressSlugs(milo)
+  const hasPageList = progressSlugs.length > 0
   const sectionId = sectionSlug(milo.id)
   const sectionIds = sections.map((item) => ({
     id: sectionSlug(item.id),
-    pages: publishedPages(item).map((page) => page.slug),
+    pages: sectionProgressSlugs(item),
   }))
   const status = moduleProgress(progress, module.id, sectionIds)
   const pageStatus = sectionStatus(
     progress,
     module.id,
     sectionId,
-    pages.map((page) => page.slug),
+    progressSlugs,
   )
+  const activityDone = milo.activity
+    ? pageDone(progress, module.id, sectionId, ACTIVITY_SLUG)
+    : false
   const previous = index > 0 ? sections[index - 1] : undefined
   const next = index < sections.length - 1 ? sections[index + 1] : undefined
   const { next: nextModule } = moduleNeighbours(curriculum, module.id)
@@ -116,7 +120,7 @@ function SectionPageContent({
                   progress,
                   module.id,
                   sectionSlug(item.id),
-                  publishedPages(item).map((page) => page.slug),
+                  sectionProgressSlugs(item),
                 )
                 const current = item.id === milo.id
                 return (
@@ -142,7 +146,7 @@ function SectionPageContent({
             </ol>
           </details>
 
-          {hasPages ? (
+          {hasPageList ? (
             <>
               <section className="print-hide border-t border-rule py-8">
                 <SectionHeading
@@ -199,27 +203,48 @@ function SectionPageContent({
                         </li>
                       )
                     })}
+                    {milo.activity && (
+                      <li>
+                        <Link
+                          to={activityHref(module.id, milo.id)}
+                          className="group flex items-start gap-4 px-5 py-4 transition hover:bg-wash"
+                        >
+                          <span className="mt-0.5 font-mono text-xs font-bold text-brand">
+                            {String(pages.length + 1).padStart(2, '0')}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-base font-bold leading-snug text-ink group-hover:text-brand">
+                              {milo.activity.title || 'Activity'}
+                            </span>
+                            <span className="mt-1 block text-sm leading-relaxed text-muted">
+                              Interactive matching activity
+                            </span>
+                          </span>
+                          <span
+                            className={`rdm-label mt-0.5 shrink-0 ${
+                              activityDone ? 'text-brand' : 'text-muted'
+                            }`}
+                          >
+                            {activityDone ? 'Done ✓' : 'Open →'}
+                          </span>
+                        </Link>
+                      </li>
+                    )}
                   </ol>
                 </div>
 
                 <SectionExtras
-                  moduleId={module.id}
                   milo={milo}
-                  marksSectionDone={false}
+                  showTask={!milo.activity}
                 />
               </section>
 
               <div className="hidden print:block">
-                <SectionPrintView
-                  moduleId={module.id}
-                  milo={milo}
-                  index={index}
-                />
+                <SectionPrintView milo={milo} index={index} />
               </div>
             </>
           ) : (
             <SectionView
-              moduleId={module.id}
               milo={milo}
               index={index}
               done={pageStatus.complete}
@@ -304,7 +329,7 @@ function SectionPageContent({
                   progress,
                   module.id,
                   sectionSlug(item.id),
-                  publishedPages(item).map((page) => page.slug),
+                  sectionProgressSlugs(item),
                 )
                 const current = item.id === milo.id
                 return (
@@ -333,7 +358,7 @@ function SectionPageContent({
               })}
             </ol>
 
-            {hasPages && (
+            {hasPageList && (
               <div className="mt-5 border-t border-rule pt-4">
                 <p className="rdm-label text-muted">In this section</p>
                 <ol className="mt-3 space-y-1">
@@ -361,6 +386,24 @@ function SectionPageContent({
                       </li>
                     )
                   })}
+                  {milo.activity && (
+                    <li>
+                      <Link
+                        to={activityHref(module.id, milo.id)}
+                        className="flex gap-2 border-l-2 border-rule py-1 pl-3 text-sm text-muted transition hover:border-muted hover:text-ink"
+                      >
+                        <span className="font-mono text-[11px]">
+                          {String(pages.length + 1).padStart(2, '0')}
+                        </span>
+                        <span className="min-w-0">
+                          {milo.activity.title || 'Activity'}
+                        </span>
+                        {activityDone && (
+                          <span className="ml-auto text-brand">✓</span>
+                        )}
+                      </Link>
+                    </li>
+                  )}
                 </ol>
               </div>
             )}

@@ -227,7 +227,7 @@ content:
                 label: URL slug
                 type: string
                 required: true
-                description: Lowercase words separated by hyphens, for example what-counts-as-data.
+                description: Lowercase words separated by hyphens, for example what-counts-as-data. Do not use “activity”; it is reserved for the activity page.
               - name: title
                 label: Page title
                 type: string

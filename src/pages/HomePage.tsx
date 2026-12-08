@@ -6,7 +6,7 @@ import { learnerStats, publishedCiloCoverage, publishedMilos, publishedPages } f
 import { asset } from '../lib/assets'
 import { moduleNumber } from '../lib/labels'
 import { useProgress } from '../lib/progress'
-import { pageHref, sectionHref, sectionSlug } from '../lib/sections'
+import { pageHref, sectionHref, sectionSlug, activityHref, ACTIVITY_SLUG } from '../lib/sections'
 import { useTitle } from '../lib/useTitle'
 
 export function HomePage() {
@@ -32,9 +32,11 @@ export function HomePage() {
       : undefined
   const startHref =
     resumeModule && resumeSection
-      ? resumePage
-        ? pageHref(resumeModule.id, resumeSection.id, resumePage.slug)
-        : sectionHref(resumeModule.id, resumeSection.id)
+      ? resume?.pageSlug === ACTIVITY_SLUG && resumeSection.activity
+        ? activityHref(resumeModule.id, resumeSection.id)
+        : resumePage
+          ? pageHref(resumeModule.id, resumeSection.id, resumePage.slug)
+          : sectionHref(resumeModule.id, resumeSection.id)
       : resumeModule
         ? `/modules/${resumeModule.id}`
         : firstModule

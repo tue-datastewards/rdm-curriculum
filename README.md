@@ -69,6 +69,7 @@ See [`LICENSES.md`](LICENSES.md) for the full scope and third-party notices.
 | `/modules/:id` | Learners | Module overview: summary, progress, section list |
 | `/modules/:id/:section` | Learners | Section overview: intro, page list, task, resources, self-check |
 | `/modules/:id/:section/:page` | Learners | One sub page with its own checkmark |
+| `/modules/:id/:section/activity` | Learners | Generated activity page with its own checkmark |
 | `/about` | Learners | Audience, progress, booklet, credits |
 | `/curriculum` | Staff | Alignment matrix, content status, coverage, CSV export |
 | `/curriculum/cilos/:id` | Staff | Every MILO addressing a course outcome, published or not |
@@ -158,12 +159,14 @@ real relation picker rather than typed IDs.
 - `published: false` on a module hides it from the course, search and progress.
 - `published: false` on a MILO hides that section from learners and search.
 - `published: false` on a page hides that sub page under a published section.
+- A MILO `activity` automatically gets its own page at `.../activity`; the slug
+  `activity` is reserved for it.
 - Drafts remain visible in `/curriculum`, so gaps stay reviewable.
 - Validation (`npm run check`) enforces:
   - unique IDs, CILO references that exist, MILO IDs matching their module;
   - published modules need a summary, a duration and at least one published MILO;
   - published MILOs need content;
-  - unique page slugs within a section, and published pages need content;
+  - unique page slugs within a section, reserved page slugs, and published pages need content;
   - warnings for empty components, unlinked MILOs, uncovered CILOs, and
     resources without links.
 
@@ -178,21 +181,23 @@ links.
 
 ## Learner features
 
-- **Progress** — section and page checkmarks and module completion are stored in
-  `localStorage` (`rdm-curriculum:progress:v2`), keyed by module and section
-  slug (`M01/a`) or page slug (`M01/a/what-counts-as-data`). No account, no
-  server, no tracking. A section with sub pages is complete when all its
-  published pages are checked. “Continue where you left off” uses the last
-  visited module, section and page; progress can be reset on `/about`.
+- **Progress** — section, page and activity checkmarks and module completion are
+  stored in `localStorage` (`rdm-curriculum:progress:v2`), keyed by module and
+  section slug (`M01/a`), page slug (`M01/a/what-counts-as-data`) or activity
+  (`M01/a/activity`). No account, no server, no tracking. A section with sub
+  pages or an activity is complete when all its published pages and its
+  activity are checked. “Continue where you left off” uses the last visited
+  module, section and page; progress can be reset on `/about`.
 - **Matching activity** — a MILO can include a card-matching game authored in
   YAML. Learners drag a practice onto a problem, or tap a practice and then a
-  problem. Answers are checked with per-pair feedback. Completing every round
-  marks the section done when it has no sub pages.
-- **Search** — a build-time index over published modules, sections and pages,
-  opened with the header button or `/`. Results respect published flags.
+  problem. Answers are checked with per-pair feedback. The activity gets its
+  own page, and completing every round checks it off.
+- **Search** — a build-time index over published modules, sections, pages and
+  activities, opened with the header button or `/`. Results respect published
+  flags.
 - **Print / PDF** — a sub page prints just that page. The section overview
-  prints the whole section, including every sub page, and the module overview
-  prints the whole module.
+  prints the whole section, including every sub page and the activity, and the
+  module overview prints the whole module.
 
 ## Brand system
 

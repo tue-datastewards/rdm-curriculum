@@ -7,7 +7,6 @@ import {
   moduleNeighbours,
   publishedMilos,
   publishedModules,
-  publishedPages,
 } from '../data/derive'
 import { levelLabel, moduleNumber, pathLabel } from '../lib/labels'
 import {
@@ -16,7 +15,11 @@ import {
   sectionStatus,
   useProgress,
 } from '../lib/progress'
-import { sectionHref, sectionSlug } from '../lib/sections'
+import {
+  sectionHref,
+  sectionProgressSlugs,
+  sectionSlug,
+} from '../lib/sections'
 import { useTitle } from '../lib/useTitle'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -38,7 +41,7 @@ export function ModulePage() {
   const sections = publishedMilos(module)
   const sectionIds = sections.map((milo) => ({
     id: sectionSlug(milo.id),
-    pages: publishedPages(milo).map((page) => page.slug),
+    pages: sectionProgressSlugs(milo),
   }))
   const status = moduleProgress(progress, module.id, sectionIds)
   const { previous, next } = moduleNeighbours(curriculum, module.id)
@@ -100,19 +103,17 @@ export function ModulePage() {
             </div>
             <ol className="divide-y divide-rule">
               {sections.map((milo, sectionIndex) => {
-                const pages = publishedPages(milo)
+                const progressSlugs = sectionProgressSlugs(milo)
                 const itemStatus = sectionStatus(
                   progress,
                   module.id,
                   sectionSlug(milo.id),
-                  pages.map((page) => page.slug),
+                  progressSlugs,
                 )
                 const label = itemStatus.complete
                   ? 'Done ✓'
-                  : pages.length > 0
-                    ? `${itemStatus.done} of ${itemStatus.total} ${
-                        itemStatus.total === 1 ? 'page' : 'pages'
-                      }`
+                  : progressSlugs.length > 0
+                    ? `${itemStatus.done} of ${itemStatus.total} done`
                     : 'Read →'
                 return (
                   <li key={milo.id}>
@@ -168,7 +169,6 @@ export function ModulePage() {
             {sections.map((milo, sectionIndex) => (
               <SectionPrintView
                 key={milo.id}
-                moduleId={module.id}
                 milo={milo}
                 index={sectionIndex}
               />
@@ -212,7 +212,7 @@ export function ModulePage() {
                   progress,
                   module.id,
                   sectionSlug(milo.id),
-                  publishedPages(milo).map((page) => page.slug),
+                  sectionProgressSlugs(milo),
                 )
                 return (
                   <li key={milo.id}>

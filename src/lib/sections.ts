@@ -1,9 +1,15 @@
+import type { Milo } from '../data/schema'
+import { publishedPages } from '../data/derive'
+
 /**
  * Section URLs and progress keys.
  *
  * MILO ids are stable (`M01.A`), but the learner-facing URL uses only the
  * suffix so a section reads as `/modules/M01/a`.
  */
+
+/** Reserved slug for the generated activity page. */
+export const ACTIVITY_SLUG = 'activity'
 
 /** URL segment for a section: M01.A → a. */
 export function sectionSlug(miloId: string): string {
@@ -37,6 +43,24 @@ export function pageHref(
   pageSlug: string,
 ): string {
   return pagePath(moduleId, sectionSlug(miloId), pageSlug)
+}
+
+/** Path for the generated activity page. */
+export function activityPath(moduleId: string, sectionId: string): string {
+  return pagePath(moduleId, sectionId, ACTIVITY_SLUG)
+}
+
+/** Path for the generated activity page from a module and MILO id. */
+export function activityHref(moduleId: string, miloId: string): string {
+  return pageHref(moduleId, miloId, ACTIVITY_SLUG)
+}
+
+/** All progress slugs in a section: published pages, then the activity. */
+export function sectionProgressSlugs(milo: Milo): string[] {
+  return [
+    ...publishedPages(milo).map((page) => page.slug),
+    ...(milo.activity ? [ACTIVITY_SLUG] : []),
+  ]
 }
 
 /**

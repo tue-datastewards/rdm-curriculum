@@ -1,6 +1,5 @@
 import type { Milo } from '../data/schema'
 import { publishedPages } from '../data/derive'
-import { sectionSlug } from '../lib/sections'
 import { Markdown } from './Markdown'
 import { MatchActivity } from './MatchActivity'
 
@@ -99,35 +98,21 @@ export function SectionIntro({ milo }: { milo: Milo }) {
   )
 }
 
-export function SectionExtras({
-  moduleId,
-  milo,
-  marksSectionDone = true,
-}: {
-  moduleId: string
-  milo: Milo
-  marksSectionDone?: boolean
-}) {
+export function SectionTask({ milo }: { milo: Milo }) {
+  if (!milo.teaching.learner.trim()) return null
+  return (
+    <div className="mt-8 max-w-2xl border-l-4 border-brand bg-wash p-5 sm:p-6">
+      <p className="rdm-label text-brand">Your task</p>
+      <div className="mt-2.5">
+        <Markdown>{milo.teaching.learner}</Markdown>
+      </div>
+    </div>
+  )
+}
+
+export function SectionResourcesAssessment({ milo }: { milo: Milo }) {
   return (
     <>
-      {milo.teaching.learner.trim() && (
-        <div className="mt-8 max-w-2xl border-l-4 border-brand bg-wash p-5 sm:p-6">
-          <p className="rdm-label text-brand">Your task</p>
-          <div className="mt-2.5">
-            <Markdown>{milo.teaching.learner}</Markdown>
-          </div>
-        </div>
-      )}
-
-      {milo.activity && (
-        <MatchActivity
-          activity={milo.activity}
-          moduleId={moduleId}
-          sectionId={sectionSlug(milo.id)}
-          marksSectionDone={marksSectionDone}
-        />
-      )}
-
       {milo.resources.length > 0 && <Resources milo={milo} />}
 
       {milo.assessment.trim() && (
@@ -142,8 +127,22 @@ export function SectionExtras({
   )
 }
 
+export function SectionExtras({
+  milo,
+  showTask = true,
+}: {
+  milo: Milo
+  showTask?: boolean
+}) {
+  return (
+    <>
+      {showTask && <SectionTask milo={milo} />}
+      <SectionResourcesAssessment milo={milo} />
+    </>
+  )
+}
+
 export function SectionView({
-  moduleId,
   milo,
   index,
   done,
@@ -152,7 +151,6 @@ export function SectionView({
   showActions = true,
   className = 'print-break scroll-mt-28 border-t border-rule py-10',
 }: {
-  moduleId: string
   milo: Milo
   index: number
   done: boolean
@@ -173,18 +171,16 @@ export function SectionView({
       />
       <SectionOutcome milo={milo} />
       <SectionIntro milo={milo} />
-      <SectionExtras moduleId={moduleId} milo={milo} marksSectionDone={showActions} />
+      <SectionExtras milo={milo} />
     </section>
   )
 }
 
-/** Full printing layout, including every published page of the section. */
+/** Full printing layout, including every published page and the activity. */
 export function SectionPrintView({
-  moduleId,
   milo,
   index,
 }: {
-  moduleId: string
   milo: Milo
   index: number
 }) {
@@ -207,11 +203,17 @@ export function SectionPrintView({
           </div>
         </div>
       ))}
-      <SectionExtras
-        moduleId={moduleId}
-        milo={milo}
-        marksSectionDone={pages.length === 0}
-      />
+      <SectionTask milo={milo} />
+      {milo.activity && (
+        <div className="mt-8 max-w-4xl">
+          <p className="rdm-label text-muted">Activity</p>
+          <h3 className="mt-1 text-xl font-bold leading-tight tracking-tight">
+            {milo.activity.title || 'Activity'}
+          </h3>
+          <MatchActivity activity={milo.activity} />
+        </div>
+      )}
+      <SectionResourcesAssessment milo={milo} />
     </section>
   )
 }

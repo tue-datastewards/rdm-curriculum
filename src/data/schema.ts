@@ -313,6 +313,15 @@ export function validateCurriculum(curriculum: Curriculum): ValidationIssue[] {
       })
     }
 
+    if (milo.pages.some((page) => page.slug === 'activity')) {
+      issues.push({
+        severity: 'error',
+        code: 'reserved-page-slug',
+        message: `MILO "${milo.id}" uses the reserved page slug "activity".`,
+        where: `${module.id} / ${milo.id}`,
+      })
+    }
+
     for (const page of milo.pages.filter((item) => item.published)) {
       if (!page.content.trim()) {
         issues.push({

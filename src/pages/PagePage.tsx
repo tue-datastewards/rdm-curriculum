@@ -17,7 +17,7 @@ import {
   sectionStatus,
   useProgress,
 } from '../lib/progress'
-import { pageHref, sectionHref, sectionSlug } from '../lib/sections'
+import { pageHref, sectionHref, sectionSlug, activityHref, sectionProgressSlugs, ACTIVITY_SLUG } from '../lib/sections'
 import { useTitle } from '../lib/useTitle'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -69,16 +69,19 @@ function PagePageContent({
   const sectionId = sectionSlug(milo.id)
   const sectionIds = sections.map((item) => ({
     id: sectionSlug(item.id),
-    pages: publishedPages(item).map((item) => item.slug),
+    pages: sectionProgressSlugs(item),
   }))
   const status = moduleProgress(progress, module.id, sectionIds)
   const pageStatus = sectionStatus(
     progress,
     module.id,
     sectionId,
-    pages.map((item) => item.slug),
+    sectionProgressSlugs(milo),
   )
   const done = pageDone(progress, module.id, sectionId, page.slug)
+  const activityDone = milo.activity
+    ? pageDone(progress, module.id, sectionId, ACTIVITY_SLUG)
+    : false
   const previous = pageIndex > 0 ? pages[pageIndex - 1] : undefined
   const next = pageIndex < pages.length - 1 ? pages[pageIndex + 1] : undefined
 
@@ -147,6 +150,22 @@ function PagePageContent({
                   </li>
                 )
               })}
+              {milo.activity && (
+                <li>
+                  <Link
+                    to={activityHref(module.id, milo.id)}
+                    className="flex gap-2 text-muted hover:text-brand"
+                  >
+                    <span className="font-mono text-xs">
+                      {String(pages.length + 1).padStart(2, '0')}
+                    </span>
+                    <span>{milo.activity.title || 'Activity'}</span>
+                    {activityDone && (
+                      <span className="ml-auto text-brand">✓</span>
+                    )}
+                  </Link>
+                </li>
+              )}
             </ol>
           </details>
 
@@ -220,6 +239,16 @@ function PagePageContent({
                   {next.title}
                 </span>
               </Link>
+            ) : milo.activity ? (
+              <Link
+                to={activityHref(module.id, milo.id)}
+                className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
+              >
+                <span className="rdm-label text-muted">Next</span>
+                <span className="mt-2 block text-sm font-bold text-ink">
+                  Activity: {milo.activity.title || 'Activity'}
+                </span>
+              </Link>
             ) : (
               <Link
                 to={sectionHref(module.id, milo.id)}
@@ -250,7 +279,7 @@ function PagePageContent({
                   progress,
                   module.id,
                   sectionSlug(item.id),
-                  publishedPages(item).map((item) => item.slug),
+                  sectionProgressSlugs(item),
                 )
                 const current = item.id === milo.id
                 return (
@@ -312,16 +341,34 @@ function PagePageContent({
                     </li>
                   )
                 })}
+                {milo.activity && (
+                  <li>
+                    <Link
+                      to={activityHref(module.id, milo.id)}
+                      className="flex gap-2 border-l-2 border-rule py-1 pl-3 text-sm text-muted transition hover:border-muted hover:text-ink"
+                    >
+                      <span className="font-mono text-[11px]">
+                        {String(pages.length + 1).padStart(2, '0')}
+                      </span>
+                      <span className="min-w-0">
+                        {milo.activity.title || 'Activity'}
+                      </span>
+                      {activityDone && (
+                        <span className="ml-auto text-brand">✓</span>
+                      )}
+                    </Link>
+                  </li>
+                )}
               </ol>
             </div>
 
             <div className="mt-6 border-t border-rule pt-4">
               <ProgressBar
                 percent={pageStatus.percent}
-                label={`${pageStatus.done} of ${pageStatus.total} pages in this section complete`}
+                label={`${pageStatus.done} of ${pageStatus.total} done in this section`}
               />
               <p className="mt-2 text-xs text-muted">
-                {pageStatus.done} of {pageStatus.total} pages in this section
+                {pageStatus.done} of {pageStatus.total} done in this section
               </p>
               <p className="mt-1 text-xs text-muted">
                 {status.done} of {status.total} sections complete in this module

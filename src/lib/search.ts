@@ -1,9 +1,9 @@
 import { curriculum } from '../data/curriculum'
 import { publishedMilos, publishedModules, publishedPages } from '../data/derive'
 import { moduleNumber } from './labels'
-import { pageHref, sectionHref } from './sections'
+import { activityHref, pageHref, sectionHref } from './sections'
 
-export type SearchKind = 'Module' | 'Section' | 'Page' | 'Resource'
+export type SearchKind = 'Module' | 'Section' | 'Page' | 'Activity' | 'Resource'
 
 export type SearchHit = {
   id: string
@@ -60,6 +60,30 @@ function getIndex(): SearchHit[] {
           href: pageHref(module.id, milo.id, page.slug),
           kind: 'Page',
           text: plain(`${page.summary} ${page.content}`).toLowerCase(),
+        })
+      }
+
+      if (milo.activity) {
+        const activityText = [
+          milo.activity.title,
+          milo.activity.instructions,
+          ...milo.activity.rounds.flatMap((round) => [
+            round.title,
+            ...round.pairs.flatMap((pair) => [
+              pair.problem,
+              pair.solution,
+              pair.explanation,
+            ]),
+          ]),
+        ].join(' ')
+
+        index.push({
+          id: `activity:${milo.id}`,
+          title: milo.activity.title || 'Activity',
+          context: `Module ${number} · ${milo.learnerTitle || milo.statement}`,
+          href: activityHref(module.id, milo.id),
+          kind: 'Activity',
+          text: plain(activityText).toLowerCase(),
         })
       }
 
