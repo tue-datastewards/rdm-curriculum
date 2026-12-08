@@ -190,7 +190,7 @@ export function ModulePage() {
           </div>
 
           {sections.length > 0 && (
-            <div className="print-hide mt-8">
+            <div className="print-hide mt-8 flex justify-end">
               <Link to={startHref} className="btn btn-primary">
                 Start learning <span aria-hidden="true">→</span>
               </Link>
