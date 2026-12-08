@@ -159,13 +159,19 @@ function SectionPageContent({
                 <SectionOutcome milo={milo} />
                 <SectionIntro milo={milo} />
 
-                <div className="mt-8 border border-rule">
-                  <div className="flex items-baseline justify-between gap-4 border-b border-rule bg-wash px-5 py-3">
-                    <p className="rdm-label text-brand">Pages</p>
-                    <p className="text-xs text-muted">
+                <details className="group mt-8 border border-rule">
+                  <summary className="flex cursor-pointer list-none items-center gap-3 border-b border-rule bg-wash px-5 py-3 [&::-webkit-details-marker]:hidden">
+                    <span
+                      aria-hidden="true"
+                      className="text-[10px] text-brand transition-transform group-open:rotate-90"
+                    >
+                      ▶
+                    </span>
+                    <span className="rdm-label text-brand">Pages</span>
+                    <span className="ml-auto text-xs text-muted">
                       {pageStatus.done} of {pageStatus.total} done
-                    </p>
-                  </div>
+                    </span>
+                  </summary>
                   <ol className="divide-y divide-rule">
                     {pages.map((page, pageIndex) => {
                       const pageIsDone = pageDone(
@@ -232,7 +238,7 @@ function SectionPageContent({
                       </li>
                     )}
                   </ol>
-                </div>
+                </details>
 
                 <SectionExtras
                   milo={milo}
