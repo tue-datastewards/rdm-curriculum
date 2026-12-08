@@ -66,7 +66,10 @@ See [`LICENSES.md`](LICENSES.md) for the full scope and third-party notices.
 |---|---|---|
 | `/` | Learners | Course promise, outcomes, module list, resume |
 | `/modules` | Learners | Published modules only |
-| `/modules/:id` | Learners | Reading view: sections, tasks, resources, self-check |
+| `/modules/:id` | Learners | Module overview: summary, progress, section list |
+| `/modules/:id/:section` | Learners | Section overview: intro, page list, task, resources, self-check |
+| `/modules/:id/:section/:page` | Learners | One sub page with its own checkmark |
+| `/modules/:id/:section/activity` | Learners | Generated activity page with its own checkmark |
 | `/about` | Learners | Audience, progress, booklet, credits |
 | `/curriculum` | Staff | Alignment matrix, content status, coverage, CSV export |
 | `/curriculum/cilos/:id` | Staff | Every MILO addressing a course outcome, published or not |
@@ -121,7 +124,14 @@ milos:
     published: true            # controls learner visibility
     cilos: [C1, C2, C5]        # the only place the association is stored
     content: |
-      Markdown is supported.
+      Section introduction. For a section without sub pages, this is the full content.
+    pages:                     # optional sub pages
+      - slug: what-counts-as-data
+        title: What counts as data
+        summary: One line for the section overview.
+        published: true
+        content: |
+          Markdown is supported.
     teaching:
       teacher: Internal facilitator notes (never shown to learners).
       learner: Shown as “Your task”.
@@ -148,11 +158,15 @@ real relation picker rather than typed IDs.
 
 - `published: false` on a module hides it from the course, search and progress.
 - `published: false` on a MILO hides that section from learners and search.
+- `published: false` on a page hides that sub page under a published section.
+- A MILO `activity` automatically gets its own page at `.../activity`; the slug
+  `activity` is reserved for it.
 - Drafts remain visible in `/curriculum`, so gaps stay reviewable.
 - Validation (`npm run check`) enforces:
   - unique IDs, CILO references that exist, MILO IDs matching their module;
   - published modules need a summary, a duration and at least one published MILO;
   - published MILOs need content;
+  - unique page slugs within a section, reserved page slugs, and published pages need content;
   - warnings for empty components, unlinked MILOs, uncovered CILOs, and
     resources without links.
 
@@ -160,24 +174,30 @@ Warnings do not block deployment; errors do.
 
 ### Markdown
 
-`content`, `teaching.teacher`, `teaching.learner` and `assessment` are rendered
-as Markdown. Bullets (`- `), bold, links and inline code are supported. The
-styling uses the brand kit's square bullets and purple links.
+`content`, `pages[].content`, `teaching.teacher`, `teaching.learner` and
+`assessment` are rendered as Markdown. Bullets (`- `), bold, links and inline
+code are supported. The styling uses the brand kit's square bullets and purple
+links.
 
 ## Learner features
 
-- **Progress** — section checkmarks and module completion are stored in
-  `localStorage` (`rdm-curriculum:progress:v1`). No account, no server, no
-  tracking. “Continue where you left off” uses the last visited module/section;
-  progress can be reset on `/about`.
+- **Progress** — section, page and activity checkmarks and module completion are
+  stored in `localStorage` (`rdm-curriculum:progress:v2`), keyed by module and
+  section slug (`M01/a`), page slug (`M01/a/what-counts-as-data`) or activity
+  (`M01/a/activity`). No account, no server, no tracking. A section with sub
+  pages or an activity is complete when all its published pages and its
+  activity are checked. “Continue where you left off” uses the last visited
+  module, section and page; progress can be reset on `/about`.
 - **Matching activity** — a MILO can include a card-matching game authored in
   YAML. Learners drag a practice onto a problem, or tap a practice and then a
-  problem. Answers are checked with per-pair feedback, and completing every
-  round marks the section done.
-- **Search** — a build-time index over published modules and sections, opened
-  with the header button or `/`. Results respect published flags.
-- **Print / PDF** — module pages have a print stylesheet with the brand rules,
-  and a print button on desktop and mobile.
+  problem. Answers are checked with per-pair feedback. The activity gets its
+  own page, and completing every round checks it off.
+- **Search** — a build-time index over published modules, sections, pages and
+  activities, opened with the header button or `/`. Results respect published
+  flags.
+- **Print / PDF** — a sub page prints just that page. The section overview
+  prints the whole section, including every sub page and the activity, and the
+  module overview prints the whole module.
 
 ## Brand system
 

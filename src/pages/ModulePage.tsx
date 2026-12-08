@@ -1,134 +1,36 @@
-import { useEffect, useState } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
-import { Markdown } from '../components/Markdown'
-import { MatchActivity } from '../components/MatchActivity'
+import { useEffect } from 'react'
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { ProgressBar } from '../components/ProgressBar'
+import { SectionPrintView } from '../components/SectionView'
+import { SectionSidebar } from '../components/SectionSidebar'
 import { curriculum } from '../data/curriculum'
 import {
   moduleNeighbours,
   publishedMilos,
   publishedModules,
+  publishedPages,
 } from '../data/derive'
-import type { Milo, Module } from '../data/schema'
 import { levelLabel, moduleNumber, pathLabel } from '../lib/labels'
-import { moduleProgress, progressActions, useProgress } from '../lib/progress'
-import type { ProgressState } from '../lib/progress'
+import {
+  moduleProgress,
+  progressActions,
+  sectionStatus,
+  useProgress,
+} from '../lib/progress'
+import {
+  activityHref,
+  pageHref,
+  sectionHref,
+  sectionProgressSlugs,
+  sectionSlug,
+} from '../lib/sections'
 import { useTitle } from '../lib/useTitle'
 import { NotFoundPage } from './NotFoundPage'
-
-function Resources({ milo }: { milo: Milo }) {
-  return (
-    <div className="mt-8">
-      <p className="rdm-label text-muted">Resources</p>
-      <ul className="mt-3 space-y-2">
-        {milo.resources.map((resource) => (
-          <li key={resource.label} className="flex items-start gap-2.5 text-sm">
-            <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" />
-            <span>
-              {resource.url ? (
-                <a
-                  href={resource.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-bold text-brand underline decoration-1 underline-offset-2 hover:text-brand-deep"
-                >
-                  {resource.label} ↗
-                </a>
-              ) : (
-                <span className="font-bold">{resource.label}</span>
-              )}
-              {resource.note && <span className="text-muted"> — {resource.note}</span>}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
-function Section({
-  module,
-  milo,
-  index,
-  progress,
-}: {
-  module: Module
-  milo: Milo
-  index: number
-  progress: ProgressState
-}) {
-  const done = Boolean(progress.sections[milo.id])
-  const title = milo.learnerTitle || milo.statement
-  const outcome = milo.learnerStatement || milo.statement
-
-  return (
-    <section id={milo.id} className="print-break scroll-mt-28 border-t border-rule py-10">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="rdm-label text-muted">
-            Section {String(index + 1).padStart(2, '0')}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold leading-tight tracking-tight sm:text-[1.75rem]">
-            {title}
-          </h2>
-        </div>
-        <button
-          type="button"
-          aria-pressed={done}
-          onClick={() => {
-            progressActions.toggleSection(milo.id)
-            progressActions.visit(module.id, milo.id)
-          }}
-          className={`print-hide shrink-0 border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] transition ${
-            done
-              ? 'border-brand bg-brand text-paper'
-              : 'border-rule text-muted hover:border-brand hover:text-brand'
-          }`}
-        >
-          {done ? 'Done ✓' : 'Mark done'}
-        </button>
-      </div>
-
-      <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-brand">
-        {outcome}
-      </p>
-
-      {milo.content.trim() && (
-        <div className="mt-6 max-w-2xl">
-          <Markdown>{milo.content}</Markdown>
-        </div>
-      )}
-
-      {milo.teaching.learner.trim() && (
-        <div className="mt-8 max-w-2xl border-l-4 border-brand bg-wash p-5 sm:p-6">
-          <p className="rdm-label text-brand">Your task</p>
-          <div className="mt-2.5">
-            <Markdown>{milo.teaching.learner}</Markdown>
-          </div>
-        </div>
-      )}
-
-      {milo.activity && <MatchActivity activity={milo.activity} miloId={milo.id} />}
-
-      {milo.resources.length > 0 && <Resources milo={milo} />}
-
-      {milo.assessment.trim() && (
-        <div className="mt-8 max-w-2xl border border-rule p-5 sm:p-6">
-          <p className="rdm-label text-brand">Check your understanding</p>
-          <div className="mt-2.5">
-            <Markdown>{milo.assessment}</Markdown>
-          </div>
-        </div>
-      )}
-    </section>
-  )
-}
 
 export function ModulePage() {
   const { moduleId } = useParams()
   const { hash } = useLocation()
   const progress = useProgress()
-  const [activeSection, setActiveSection] = useState('')
 
   const module = publishedModules(curriculum).find((item) => item.id === moduleId)
   useTitle(module?.title ?? 'Module not found')
@@ -138,40 +40,36 @@ export function ModulePage() {
     progressActions.visit(module.id)
   }, [module?.id])
 
-  useEffect(() => {
-    if (!module) return
-    const elements = publishedMilos(module)
-      .map((milo) => document.getElementById(milo.id))
-      .filter((element): element is HTMLElement => element !== null)
-
-    if (elements.length === 0) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
-        if (visible) setActiveSection(visible.target.id)
-      },
-      { rootMargin: '-25% 0px -60% 0px', threshold: 0 },
-    )
-
-    for (const element of elements) observer.observe(element)
-    setActiveSection(elements[0]?.id ?? '')
-    return () => observer.disconnect()
-  }, [module?.id])
-
-  useEffect(() => {
-    if (!hash) return
-    document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' })
-  }, [hash, module?.id])
-
   if (!module) return <NotFoundPage />
 
   const sections = publishedMilos(module)
-  const sectionIds = sections.map((milo) => milo.id)
-  const status = moduleProgress(progress, sectionIds)
+  const sectionIds = sections.map((milo) => ({
+    id: sectionSlug(milo.id),
+    pages: sectionProgressSlugs(milo),
+  }))
+  const status = moduleProgress(progress, module.id, sectionIds)
   const { previous, next } = moduleNeighbours(curriculum, module.id)
+
+  const firstSection = sections[0]
+  const firstPage = firstSection ? publishedPages(firstSection)[0] : undefined
+  const startHref = firstSection
+    ? firstPage
+      ? pageHref(module.id, firstSection.id, firstPage.slug)
+      : firstSection.activity
+        ? activityHref(module.id, firstSection.id)
+        : sectionHref(module.id, firstSection.id)
+    : '/modules'
+
+  // Old section links used `#M01.A`; send them to the standalone page.
+  const legacySection = hash
+    ? sections.find(
+        (milo) =>
+          milo.id === hash.slice(1) || sectionSlug(milo.id) === hash.slice(1),
+      )
+    : undefined
+  if (legacySection) {
+    return <Navigate to={sectionHref(module.id, legacySection.id)} replace />
+  }
 
   return (
     <div>
@@ -209,69 +107,95 @@ export function ModulePage() {
             />
           </div>
         </header>
-
-        <section className="print-break mt-8 border border-rule p-6 sm:p-8">
-          <h2 className="rdm-label text-brand">In this module you will</h2>
-          <ul className="mt-4 space-y-3">
-            {sections.map((milo, sectionIndex) => (
-              <li key={milo.id} className="flex gap-3 text-[0.95rem] leading-relaxed">
-                <span className="mt-0.5 font-mono text-xs font-bold text-brand">
-                  {String(sectionIndex + 1).padStart(2, '0')}
-                </span>
-                <span>{milo.learnerStatement || milo.statement}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <details className="print-hide mt-6 border border-rule p-4 lg:hidden">
-          <summary className="rdm-label cursor-pointer text-brand">On this page</summary>
-          <ol className="mt-3 space-y-2 text-sm">
-            {sections.map((milo, sectionIndex) => (
-              <li key={milo.id}>
-                <a
-                  href={`#${milo.id}`}
-                  onClick={() => progressActions.visit(module.id, milo.id)}
-                  className="flex gap-2 text-muted hover:text-brand"
-                >
-                  <span className="font-mono text-xs">
-                    {String(sectionIndex + 1).padStart(2, '0')}
-                  </span>
-                  <span>{milo.learnerTitle || milo.statement}</span>
-                  {progress.sections[milo.id] && <span className="ml-auto text-brand">✓</span>}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </details>
-
-        <div className="print-hide mt-6 flex flex-wrap gap-3 lg:hidden">
-          <button
-            type="button"
-            onClick={() =>
-              progressActions.setModuleComplete(module.id, sectionIds, !status.complete)
-            }
-            className={`btn ${status.complete ? 'btn-primary' : 'btn-outline'}`}
-          >
-            {status.complete ? 'Reopen module' : 'Mark module complete'}
-          </button>
-          <button type="button" onClick={() => window.print()} className="btn btn-outline">
-            Print or save as PDF
-          </button>
-        </div>
       </div>
 
       <div className="mx-auto mt-6 grid max-w-6xl gap-12 px-5 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_15rem]">
         <div className="min-w-0">
-          {sections.map((milo, sectionIndex) => (
-            <Section
-              key={milo.id}
-              module={module}
-              milo={milo}
-              index={sectionIndex}
-              progress={progress}
-            />
-          ))}
+          <section className="print-hide border border-rule">
+            <div className="border-b border-rule bg-wash px-6 py-5 sm:px-8">
+              <h2 className="rdm-label text-brand">What you&rsquo;ll learn</h2>
+            </div>
+            <ol className="divide-y divide-rule">
+              {sections.map((milo, sectionIndex) => {
+                const progressSlugs = sectionProgressSlugs(milo)
+                const itemStatus = sectionStatus(
+                  progress,
+                  module.id,
+                  sectionSlug(milo.id),
+                  progressSlugs,
+                )
+                const label = itemStatus.complete
+                  ? 'Done ✓'
+                  : progressSlugs.length > 0
+                    ? `${itemStatus.done} of ${itemStatus.total} done`
+                    : 'Read →'
+                return (
+                  <li key={milo.id}>
+                    <Link
+                      to={sectionHref(module.id, milo.id)}
+                      className="group flex items-start gap-4 px-6 py-5 transition hover:bg-wash sm:px-8"
+                    >
+                      <span className="mt-1 font-mono text-xs font-bold text-brand">
+                        {String(sectionIndex + 1).padStart(2, '0')}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-base font-bold leading-snug text-ink group-hover:text-brand">
+                          {milo.learnerTitle || milo.statement}
+                        </span>
+                        <span className="mt-1 block text-sm leading-relaxed text-muted">
+                          {milo.learnerStatement || milo.statement}
+                        </span>
+                      </span>
+                      <span
+                        className={`rdm-label mt-1 shrink-0 ${
+                          itemStatus.complete ? 'text-brand' : 'text-muted'
+                        }`}
+                      >
+                        {label}
+                      </span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ol>
+          </section>
+
+          <div className="print-hide mt-6 flex flex-wrap gap-3 lg:hidden">
+            <button
+              type="button"
+              onClick={() =>
+                progressActions.setModuleComplete(
+                  module.id,
+                  sectionIds,
+                  !status.complete,
+                )
+              }
+              className={`btn ${status.complete ? 'btn-primary' : 'btn-outline'}`}
+            >
+              {status.complete ? 'Reopen module' : 'Mark module complete'}
+            </button>
+            <button type="button" onClick={() => window.print()} className="btn btn-outline">
+              Print or save as PDF
+            </button>
+          </div>
+
+          <div className="hidden print:block">
+            {sections.map((milo, sectionIndex) => (
+              <SectionPrintView
+                key={milo.id}
+                milo={milo}
+                index={sectionIndex}
+              />
+            ))}
+          </div>
+
+          {sections.length > 0 && (
+            <div className="print-hide mt-8 flex justify-end">
+              <Link to={startHref} className="btn btn-primary">
+                Start learning <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          )}
 
           <nav className="print-hide mt-4 grid gap-px border-t border-rule pt-8 sm:grid-cols-2">
             {previous ? (
@@ -279,7 +203,9 @@ export function ModulePage() {
                 to={`/modules/${previous.id}`}
                 className="border border-rule p-5 transition hover:border-brand hover:bg-wash"
               >
-                <span className="rdm-label text-muted">Previous</span>
+                <span className="rdm-label text-muted">
+                  <span aria-hidden="true">←</span> Previous
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">
                   {previous.title}
                 </span>
@@ -292,7 +218,9 @@ export function ModulePage() {
                 to={`/modules/${next.id}`}
                 className="border border-rule p-5 text-right transition hover:border-brand hover:bg-wash sm:col-start-2"
               >
-                <span className="rdm-label text-muted">Next</span>
+                <span className="rdm-label text-muted">
+                  Next <span aria-hidden="true">→</span>
+                </span>
                 <span className="mt-2 block text-sm font-bold text-ink">{next.title}</span>
               </Link>
             ) : (
@@ -303,31 +231,11 @@ export function ModulePage() {
 
         <aside className="print-hide hidden lg:block">
           <div className="sticky top-24">
-            <p className="rdm-label text-muted">On this page</p>
-            <ol className="mt-3 space-y-1">
-              {sections.map((milo, sectionIndex) => (
-                <li key={milo.id}>
-                  <a
-                    href={`#${milo.id}`}
-                    onClick={() => progressActions.visit(module.id, milo.id)}
-                    aria-current={activeSection === milo.id ? 'location' : undefined}
-                    className={`flex gap-2 border-l-2 py-1 pl-3 text-sm transition ${
-                      activeSection === milo.id
-                        ? 'border-brand font-bold text-brand'
-                        : 'border-rule text-muted hover:border-muted hover:text-ink'
-                    }`}
-                  >
-                    <span className="font-mono text-[11px]">
-                      {String(sectionIndex + 1).padStart(2, '0')}
-                    </span>
-                    <span className="min-w-0">{milo.learnerTitle || milo.statement}</span>
-                    {progress.sections[milo.id] && (
-                      <span className="ml-auto text-brand">✓</span>
-                    )}
-                  </a>
-                </li>
-              ))}
-            </ol>
+            <SectionSidebar
+              module={module}
+              sections={sections}
+              showPages={false}
+            />
 
             <div className="mt-6 border-t border-rule pt-4">
               <ProgressBar
@@ -340,7 +248,11 @@ export function ModulePage() {
               <button
                 type="button"
                 onClick={() =>
-                  progressActions.setModuleComplete(module.id, sectionIds, !status.complete)
+                  progressActions.setModuleComplete(
+                    module.id,
+                    sectionIds,
+                    !status.complete,
+                  )
                 }
                 className={`btn mt-4 w-full ${
                   status.complete

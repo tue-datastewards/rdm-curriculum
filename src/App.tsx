@@ -5,6 +5,9 @@ import { StaffLayout } from './components/StaffLayout'
 import { HomePage } from './pages/HomePage'
 import { ModulesPage } from './pages/ModulesPage'
 import { ModulePage } from './pages/ModulePage'
+import { SectionPage } from './pages/SectionPage'
+import { PagePage } from './pages/PagePage'
+import { ActivityPage } from './pages/ActivityPage'
 import { AboutPage } from './pages/AboutPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { CurriculumPage } from './staff/CurriculumPage'
@@ -37,6 +40,9 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="modules" element={<ModulesPage />} />
           <Route path="modules/:moduleId" element={<ModulePage />} />
+          <Route path="modules/:moduleId/:sectionId" element={<SectionPage />} />
+          <Route path="modules/:moduleId/:sectionId/activity" element={<ActivityPage />} />
+          <Route path="modules/:moduleId/:sectionId/:pageSlug" element={<PagePage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

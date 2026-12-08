@@ -57,14 +57,40 @@ If the learner fields are empty, the learner page falls back to the official tex
 5. Open a MILO and fill in:
    - **Official outcome statement** (required)
    - **Learner section title** and **Learner outcome statement**
-   - **Content** — what the section explains; Markdown is supported
-   - **Teaching → Learner's activity** — shown as “Your task”
-   - **Matching activity** — optional card game; see below
+   - **Section introduction** — Markdown shown above the sub page list; for a
+     section without sub pages this is the full content
+   - **Sub pages** — optional pages within the section; see below
+   - **Teaching → Learner's activity** — shown as “Your task”; moves to the
+     activity page when a matching activity exists
+   - **Matching activity** — optional card game with its own page; see below
    - **Resources** — labels and, where possible, URLs
    - **Assessment** — shown as “Check your understanding”
    - **Course outcomes addressed** — tick at least one
    - **Published to learners** — only when the section is ready
 6. Press **Save**.
+
+### Sub pages
+
+A section can be split into sub pages. The section page then shows the
+introduction and a list of pages; learners open each page separately.
+
+For each sub page, fill in:
+
+- **URL slug** — lowercase words separated by hyphens, such as
+  `what-counts-as-data`. The page URL becomes
+  `/modules/M01/a/what-counts-as-data`.
+- **Page title**
+- **Summary** — optional one-line description shown in the section page list
+- **Page content** — Markdown
+- **Published to learners** — only when the page is ready
+
+A section with sub pages is complete when every published page is checked. If
+the section also has a matching activity, the activity must be completed too.
+Its own “Mark done” button is replaced by page progress. Sections without sub
+pages or an activity keep the manual section checkmark.
+
+The slug `activity` is reserved for the generated activity page, so do not use
+it for a content page.
 
 ### Matching activities
 
@@ -72,12 +98,18 @@ A matching activity is a set of rounds. Each round shows problem cards and a
 shuffled tray of practice cards; learners match one practice to each problem.
 Add pairs under **Matching activity → Rounds**.
 
+An activity automatically gets its own page at
+`/modules/M01/a/activity`, after the content pages. “Your task” moves there with
+it, and completing all rounds checks off the activity. A section with an
+activity is not complete until the activity is done.
+
 - Keep the **problem** and **practice** cards to one short sentence.
 - Use the **explanation** for the full reasoning; it appears after checking.
 - Two to six pairs per round works best on a phone.
 - Every pair needs an explanation, and no two problems or practices in one round
   may be identical.
-- Completing all rounds marks the section done automatically.
+- Completing all rounds checks off the activity page and counts toward section
+  completion.
 
 ### What learners do not see
 

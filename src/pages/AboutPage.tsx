@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { curriculum } from '../data/curriculum'
-import { learnerStats, publishedEntries } from '../data/derive'
+import { publishedEntries, learnerStats } from '../data/derive'
 import { asset } from '../lib/assets'
-import { progressActions, useProgress } from '../lib/progress'
+import { progressActions, sectionStatus, useProgress } from '../lib/progress'
+import { sectionProgressSlugs, sectionSlug } from '../lib/sections'
 import { useTitle } from '../lib/useTitle'
 
 export function AboutPage() {
@@ -10,9 +11,13 @@ export function AboutPage() {
   const progress = useProgress()
   const { course } = curriculum
   const { modules, moduleCount, sections } = learnerStats(curriculum)
-  const publishedIds = new Set(publishedEntries(curriculum).map(({ milo }) => milo.id))
-  const doneSections = Object.keys(progress.sections).filter(
-    (id) => progress.sections[id] && publishedIds.has(id),
+  const doneSections = publishedEntries(curriculum).filter(({ module, milo }) =>
+    sectionStatus(
+      progress,
+      module.id,
+      sectionSlug(milo.id),
+      sectionProgressSlugs(milo),
+    ).complete,
   ).length
   const doneModules = Object.keys(progress.modules).filter((id) =>
     modules.some((module) => module.id === id),

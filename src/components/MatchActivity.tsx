@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { MatchActivity as MatchActivityData, MatchRound } from '../data/schema'
 import { cn } from '../lib/cn'
-import { progressActions } from '../lib/progress'
 
 type Placement = number | null
 
@@ -385,10 +384,10 @@ function RoundBoard({
 
 export function MatchActivity({
   activity,
-  miloId,
+  onComplete,
 }: {
   activity: MatchActivityData
-  miloId: string
+  onComplete?: () => void
 }) {
   const [roundIndex, setRoundIndex] = useState(0)
   const [solved, setSolved] = useState<boolean[]>(() => activity.rounds.map(() => false))
@@ -397,6 +396,7 @@ export function MatchActivity({
   const [message, setMessage] = useState('')
   const headingId = useId()
   const instructionsId = useId()
+  const completed = useRef(false)
 
   const pairCount = activity.rounds.reduce((total, round) => total + round.pairs.length, 0)
   const solvedCount = solved.filter(Boolean).length
@@ -405,10 +405,11 @@ export function MatchActivity({
   const title = activity.title || 'Match the problem to the practice'
 
   useEffect(() => {
-    if (!allSolved) return
-    progressActions.setSection(miloId, true)
-    setMessage(`Activity complete. All ${pairCount} pairs matched. This section is marked done.`)
-  }, [allSolved, pairCount, miloId])
+    if (!allSolved || completed.current) return
+    completed.current = true
+    onComplete?.()
+    setMessage(`Activity complete. All ${pairCount} pairs matched.`)
+  }, [allSolved, pairCount, onComplete])
 
   function goToRound(index: number): void {
     setRoundIndex(index)
@@ -499,7 +500,7 @@ export function MatchActivity({
             <div className="mt-6 border border-brand bg-wash p-5">
               <p className="rdm-label text-brand">Activity complete</p>
               <p className="mt-2 text-sm leading-relaxed">
-                You matched all {pairCount} pairs. This section is marked done.
+                You matched all {pairCount} pairs. This activity is complete.
               </p>
               <button type="button" onClick={restart} className="btn btn-outline mt-4">
                 Start over

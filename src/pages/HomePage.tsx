@@ -2,10 +2,11 @@ import { Link } from 'react-router-dom'
 import { BrandIcon } from '../components/BrandIcon'
 import { ModuleRow } from '../components/ModuleRow'
 import { curriculum } from '../data/curriculum'
-import { learnerStats, publishedCiloCoverage } from '../data/derive'
+import { learnerStats, publishedCiloCoverage, publishedMilos, publishedPages } from '../data/derive'
 import { asset } from '../lib/assets'
 import { moduleNumber } from '../lib/labels'
 import { useProgress } from '../lib/progress'
+import { pageHref, sectionHref, sectionSlug, activityHref, ACTIVITY_SLUG } from '../lib/sections'
 import { useTitle } from '../lib/useTitle'
 
 export function HomePage() {
@@ -17,11 +18,30 @@ export function HomePage() {
 
   const resume = progress.lastVisited
   const resumeModule = modules.find((module) => module.id === resume?.moduleId)
-  const startHref = resumeModule
-    ? `/modules/${resumeModule.id}${resume?.sectionId ? `#${resume.sectionId}` : ''}`
-    : firstModule
-      ? `/modules/${firstModule.id}`
-      : '/modules'
+  const resumeSection =
+    resumeModule && resume?.sectionId
+      ? publishedMilos(resumeModule).find(
+          (milo) => sectionSlug(milo.id) === resume.sectionId,
+        )
+      : undefined
+  const resumePage =
+    resumeSection && resume?.pageSlug
+      ? publishedPages(resumeSection).find(
+          (page) => page.slug === resume.pageSlug,
+        )
+      : undefined
+  const startHref =
+    resumeModule && resumeSection
+      ? resume?.pageSlug === ACTIVITY_SLUG && resumeSection.activity
+        ? activityHref(resumeModule.id, resumeSection.id)
+        : resumePage
+          ? pageHref(resumeModule.id, resumeSection.id, resumePage.slug)
+          : sectionHref(resumeModule.id, resumeSection.id)
+      : resumeModule
+        ? `/modules/${resumeModule.id}`
+        : firstModule
+          ? `/modules/${firstModule.id}`
+          : '/modules'
 
   return (
     <div>

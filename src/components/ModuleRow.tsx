@@ -3,6 +3,7 @@ import { publishedMilos } from '../data/derive'
 import type { Module } from '../data/schema'
 import { levelLabel, moduleNumber, pathLabel } from '../lib/labels'
 import { moduleProgress, useProgress } from '../lib/progress'
+import { sectionProgressSlugs, sectionSlug } from '../lib/sections'
 import { ProgressBar } from './ProgressBar'
 
 export function ModuleRow({
@@ -14,8 +15,11 @@ export function ModuleRow({
 }) {
   const progress = useProgress()
   const sections = publishedMilos(module)
-  const ids = sections.map((milo) => milo.id)
-  const status = moduleProgress(progress, ids)
+  const ids = sections.map((milo) => ({
+    id: sectionSlug(milo.id),
+    pages: sectionProgressSlugs(milo),
+  }))
+  const status = moduleProgress(progress, module.id, ids)
 
   return (
     <Link
