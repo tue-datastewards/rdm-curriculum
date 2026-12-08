@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { ProgressBar } from '../components/ProgressBar'
 import { SectionPrintView } from '../components/SectionView'
+import { SectionSidebar } from '../components/SectionSidebar'
 import { curriculum } from '../data/curriculum'
 import {
   moduleNeighbours,
@@ -205,35 +206,11 @@ export function ModulePage() {
 
         <aside className="print-hide hidden lg:block">
           <div className="sticky top-24">
-            <p className="rdm-label text-muted">Sections</p>
-            <ol className="mt-3 space-y-1">
-              {sections.map((milo, sectionIndex) => {
-                const itemStatus = sectionStatus(
-                  progress,
-                  module.id,
-                  sectionSlug(milo.id),
-                  sectionProgressSlugs(milo),
-                )
-                return (
-                  <li key={milo.id}>
-                    <Link
-                      to={sectionHref(module.id, milo.id)}
-                      className="flex gap-2 border-l-2 border-rule py-1 pl-3 text-sm text-muted transition hover:border-muted hover:text-ink"
-                    >
-                      <span className="font-mono text-[11px]">
-                        {String(sectionIndex + 1).padStart(2, '0')}
-                      </span>
-                      <span className="min-w-0">
-                        {milo.learnerTitle || milo.statement}
-                      </span>
-                      {itemStatus.complete && (
-                        <span className="ml-auto text-brand">✓</span>
-                      )}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ol>
+            <SectionSidebar
+              module={module}
+              sections={sections}
+              showPages={false}
+            />
 
             <div className="mt-6 border-t border-rule pt-4">
               <ProgressBar

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { MatchActivity } from '../components/MatchActivity'
 import { ProgressBar } from '../components/ProgressBar'
 import { SectionTask } from '../components/SectionView'
+import { SectionSidebar } from '../components/SectionSidebar'
 import { curriculum } from '../data/curriculum'
 import {
   publishedMilos,
@@ -229,91 +230,12 @@ function ActivityPageContent({
 
         <aside className="print-hide hidden lg:block">
           <div className="sticky top-24">
-            <Link
-              to={`/modules/${module.id}`}
-              className="rdm-label text-brand hover:underline"
-            >
-              Module {moduleNumber(module.id)}
-            </Link>
-            <p className="mt-1 text-sm font-bold leading-snug">{module.title}</p>
-
-            <ol className="mt-5 space-y-1">
-              {sections.map((item, index) => {
-                const itemStatus = sectionStatus(
-                  progress,
-                  module.id,
-                  sectionSlug(item.id),
-                  sectionProgressSlugs(item),
-                )
-                const current = item.id === milo.id
-                return (
-                  <li key={item.id}>
-                    <Link
-                      to={sectionHref(module.id, item.id)}
-                      aria-current={current ? 'page' : undefined}
-                      className={`flex gap-2 border-l-2 py-1 pl-3 text-sm transition ${
-                        current
-                          ? 'border-brand font-bold text-brand'
-                          : 'border-rule text-muted hover:border-muted hover:text-ink'
-                      }`}
-                    >
-                      <span className="font-mono text-[11px]">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span className="min-w-0">
-                        {item.learnerTitle || item.statement}
-                      </span>
-                      {itemStatus.complete && (
-                        <span className="ml-auto text-brand">✓</span>
-                      )}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ol>
-
-            <div className="mt-5 border-t border-rule pt-4">
-              <p className="rdm-label text-muted">In this section</p>
-              <ol className="mt-3 space-y-1">
-                {pages.map((page, pageIndex) => {
-                  const pageIsDone = pageDone(
-                    progress,
-                    module.id,
-                    sectionId,
-                    page.slug,
-                  )
-                  return (
-                    <li key={page.slug}>
-                      <Link
-                        to={pageHref(module.id, milo.id, page.slug)}
-                        className="flex gap-2 border-l-2 border-rule py-1 pl-3 text-sm text-muted transition hover:border-muted hover:text-ink"
-                      >
-                        <span className="font-mono text-[11px]">
-                          {String(pageIndex + 1).padStart(2, '0')}
-                        </span>
-                        <span className="min-w-0">{page.title}</span>
-                        {pageIsDone && (
-                          <span className="ml-auto text-brand">✓</span>
-                        )}
-                      </Link>
-                    </li>
-                  )
-                })}
-                <li>
-                  <Link
-                    to={activityHref(module.id, milo.id)}
-                    aria-current="page"
-                    className="flex gap-2 border-l-2 border-brand py-1 pl-3 text-sm font-bold text-brand"
-                  >
-                    <span className="font-mono text-[11px]">
-                      {String(pages.length + 1).padStart(2, '0')}
-                    </span>
-                    <span className="min-w-0">{activityTitle}</span>
-                    {done && <span className="ml-auto text-brand">✓</span>}
-                  </Link>
-                </li>
-              </ol>
-            </div>
+            <SectionSidebar
+              module={module}
+              sections={sections}
+              activeSectionId={sectionId}
+              activePageSlug={ACTIVITY_SLUG}
+            />
 
             <div className="mt-6 border-t border-rule pt-4">
               <ProgressBar
