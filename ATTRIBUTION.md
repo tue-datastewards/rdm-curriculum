@@ -18,7 +18,6 @@ Technology.
 - `assets/logos/tue-logo-wordmark-white.svg`
 - `assets/logos/tue-logo-stacked-purple.svg` (also used as `favicon.svg`)
 - `assets/qr/qr-rdm-black.svg` → `qr-rdm.svg`
-- `assets/icons/icons.svg` → a filtered sprite containing 10 symbols
 - `assets/icons/icon-wallpaper-tile.svg` → `wallpaper-dark.svg`
 
 ### Modification
@@ -27,8 +26,10 @@ The wallpaper tile was recoloured for use on the purple hero: its fill was
 changed from `#6E4061` (pattern on light) to `#4A133C` (pattern on brand). No
 other brand asset was modified.
 
-The icon sprite was reduced to the symbols the site actually uses; the symbol
-paths are unchanged.
+## UI icons
+
+Interface icons come from [Lucide](https://lucide.dev), used through the
+`lucide-react` package under the ISC licence.
 
 ## Course content
 

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
+import { ArrowUpRight, Search } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { curriculum } from '../data/curriculum'
 import { asset } from '../lib/assets'
 import { cn } from '../lib/cn'
-import { BrandIcon } from './BrandIcon'
 import { SearchDialog } from './SearchDialog'
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -70,7 +70,7 @@ export function SiteLayout() {
               className="flex h-9 items-center gap-2 border border-rule px-2.5 text-sm text-muted transition hover:border-brand hover:text-brand"
               aria-label="Search the course"
             >
-              <BrandIcon name="icon-magnifier-chart" className="h-4 w-4" />
+              <Search className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Search</span>
               <kbd className="hidden border border-rule px-1 text-[10px] leading-4 sm:inline">
                 /
@@ -117,9 +117,10 @@ export function SiteLayout() {
                 href="https://github.com/tue-datastewards/rdm-curriculum"
                 target="_blank"
                 rel="noreferrer"
-                className="text-paper/90 hover:text-paper hover:underline"
+                className="inline-flex items-center gap-1 text-paper/90 hover:text-paper hover:underline"
               >
-                GitHub ↗
+                GitHub
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </a>
               <Link
                 to="/curriculum"

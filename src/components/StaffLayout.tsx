@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { curriculum } from '../data/curriculum'
 import { asset } from '../lib/assets'
@@ -67,9 +68,10 @@ export function StaffLayout() {
               href="https://github.com/tue-datastewards/rdm-curriculum"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-brand hover:underline"
+              className="inline-flex items-center gap-1 hover:text-brand hover:underline"
             >
-              GitHub ↗
+              GitHub
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
             </a>
             <Link to="/" className="hover:text-brand hover:underline">
               Learner site

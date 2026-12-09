@@ -11,7 +11,8 @@ different terms. No single licence covers everything.
 | Course content (`data/`, site copy, documentation) | CC BY 4.0 |
 | Brand kit tokens and assets (`src/styles/rdm-tokens.css`, `public/brand/`) | CC BY-NC-SA 4.0 |
 | TU/e logo and favicon | Trademark; excluded from the open licences |
-| Freepik cover icons | Excluded; Freepik terms apply |
+| Freepik cover artwork | Excluded; Freepik terms apply |
+| Lucide UI icons (dependency) | ISC |
 | Avenir Next | Commercial; not included |
 
 ## 1. Site code — MIT
@@ -22,7 +23,7 @@ the MIT License. The full text is in [`LICENSE`](LICENSE).
 Copyright (c) 2026 Eindhoven University of Technology.
 
 The MIT licence does not cover course content, brand assets, the TU/e logo,
-the Freepik-derived icons or the Avenir Next typeface.
+the Freepik-derived cover artwork or the Avenir Next typeface.
 
 ## 2. Course content and documentation — CC BY 4.0
 
@@ -64,39 +65,44 @@ Files affected:
 - `public/brand/tue-logo-*.svg`
 - `public/brand/favicon.svg`
 
-## 5. Freepik cover icons
+## 5. Freepik cover artwork
 
-The icon wallpaper and individual line icons were designed by Freepik
-(<https://www.freepik.com>) and are excluded from the MIT, CC BY 4.0 and
-CC BY-NC-SA 4.0 licences. Their use is governed by Freepik's terms.
+The cover wallpaper was designed by Freepik (<https://www.freepik.com>) and is
+excluded from the MIT, CC BY 4.0 and CC BY-NC-SA 4.0 licences. Its use is
+governed by Freepik's terms.
 
-They must not be extracted and reused in other projects without confirming the
+It must not be extracted and reused in other projects without confirming the
 applicable Freepik licence.
 
 Files affected:
 
-- `public/brand/icons.svg`
 - `public/brand/wallpaper-dark.svg`
 
-## 6. Avenir Next
+## 6. UI icon set — Lucide
+
+Interface icons come from [Lucide](https://lucide.dev), imported through the
+`lucide-react` package. Lucide is licensed under the ISC licence. The icons are
+a runtime dependency, not copied into this repository.
+
+## 7. Avenir Next
 
 Avenir Next is a commercial typeface from Linotype/Monotype. It is not included.
 The stylesheet references it by name and falls back to Avenir, Helvetica Neue,
 Arial, sans-serif. Use the exact typeface only on machines where it is licensed.
 
-## 7. Third-party content sources
+## 8. Third-party content sources
 
 Some explanatory passages in module M01 are adapted from the **Data Stewardship
 Knowledgebase (DSK)** by Luca Visentin and contributors, which is licensed
 CC BY 4.0. Attribution and the scope of the adaptation are recorded in
 [`ATTRIBUTION.md`](ATTRIBUTION.md).
 
-## 8. QR code destination
+## 9. QR code destination
 
 The booklet QR code points to a TU/e service (<https://edu.nl/jyu76>). Verify the
 destination before printing or distributing it.
 
-## 9. No warranty
+## 10. No warranty
 
 The licences above are granted to the extent permitted by law. The brand kit is
 an internal working resource, not an official TU/e brand guideline, and is

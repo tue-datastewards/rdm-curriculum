@@ -1,5 +1,5 @@
+import { ArrowRight, ClipboardCheck, Gauge, MonitorSmartphone } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { BrandIcon } from '../components/BrandIcon'
 import { ModuleRow } from '../components/ModuleRow'
 import { curriculum } from '../data/curriculum'
 import { learnerStats, publishedCiloCoverage, publishedMilos, publishedPages } from '../data/derive'
@@ -64,7 +64,7 @@ export function HomePage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to={startHref} className="btn btn-inverse">
               {resume ? 'Continue where you left off' : 'Start the course'}
-              <span aria-hidden="true">→</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               to="/modules"
@@ -147,8 +147,12 @@ export function HomePage() {
                 Work through the course
               </h2>
             </div>
-            <Link to="/modules" className="text-sm font-bold text-brand hover:underline">
-              All modules →
+            <Link
+              to="/modules"
+              className="inline-flex items-center gap-1 text-sm font-bold text-brand hover:underline"
+            >
+              All modules
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
@@ -170,27 +174,34 @@ export function HomePage() {
           <div className="mt-10 grid gap-8 sm:grid-cols-3">
             {[
               {
-                icon: 'icon-funnel-chart' as const,
+                icon: Gauge,
                 title: 'Self-paced',
                 body: 'Work through a module in one sitting or return when you have time. Nothing expires.',
               },
               {
-                icon: 'icon-target-chart' as const,
+                icon: MonitorSmartphone,
                 title: 'Progress on this device',
                 body: 'Section checkmarks are stored in your browser. No account, no tracking.',
               },
               {
-                icon: 'icon-binary-document' as const,
+                icon: ClipboardCheck,
                 title: 'Apply it to your project',
                 body: 'Each section ends with a task and resources you can use for your own research.',
               },
-            ].map((item) => (
-              <div key={item.title} className="border-t border-brand/30 pt-6">
-                <BrandIcon name={item.icon} className="h-8 w-8 text-brand" />
-                <h3 className="mt-4 text-base font-bold">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
-              </div>
-            ))}
+            ].map((item) => {
+              const Icon = item.icon
+              return (
+                <div key={item.title} className="border-t border-brand/30 pt-6">
+                  <Icon
+                    className="h-8 w-8 text-brand"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                  <h3 className="mt-4 text-base font-bold">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+                </div>
+              )
+            })}
           </div>
 
           <p className="mt-10 text-sm text-muted">

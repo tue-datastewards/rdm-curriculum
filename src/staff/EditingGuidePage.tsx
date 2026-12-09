@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import editingGuide from '../../EDITING.md?raw'
 import { Markdown } from '../components/Markdown'
@@ -27,8 +28,12 @@ export function EditingGuidePage() {
   return (
     <div className="space-y-10">
       <div>
-        <Link to="/curriculum" className="text-sm text-muted hover:text-brand">
-          ← Alignment matrix
+        <Link
+          to="/curriculum"
+          className="inline-flex items-center gap-1 text-sm text-muted hover:text-brand"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          Alignment matrix
         </Link>
       </div>
 
@@ -48,7 +53,8 @@ export function EditingGuidePage() {
             rel="noreferrer"
             className="btn btn-primary"
           >
-            Open Pages CMS ↗
+            Open Pages CMS
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
           <Link to="/" className="btn btn-outline">
             Learner site

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { ArrowRight, Check, X } from 'lucide-react'
 import type { MatchActivity as MatchActivityData, MatchRound } from '../data/schema'
 import { cn } from '../lib/cn'
 
@@ -146,7 +147,7 @@ function RoundBoard({
     ? 'Check answers'
     : isSolved
       ? hasNext
-        ? 'Next round →'
+        ? 'Next round'
         : 'Round complete'
       : 'Try again'
 
@@ -331,11 +332,16 @@ function RoundBoard({
                       <div className="mt-3 border-t border-rule pt-4">
                         <p
                           className={cn(
-                            'text-base font-bold',
+                            'flex items-center gap-1.5 text-base font-bold',
                             result ? 'text-success' : 'text-danger',
                           )}
                         >
-                          {result ? '✓ Correct' : '✗ Not this one'}
+                          {result ? (
+                            <Check className="h-4 w-4" aria-hidden="true" />
+                          ) : (
+                            <X className="h-4 w-4" aria-hidden="true" />
+                          )}
+                          {result ? 'Correct' : 'Not this one'}
                         </p>
                         {!result && (
                           <p className="mt-1.5 text-base">
@@ -366,6 +372,9 @@ function RoundBoard({
           className="btn btn-primary"
         >
           {primaryLabel}
+          {checked && isSolved && hasNext && (
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          )}
         </button>
         {checked && results && (
           <p className="text-base">
@@ -466,14 +475,16 @@ export function MatchActivity({
                   solved[index] ? ' (complete)' : ''
                 }`}
                 className={cn(
-                  'cursor-pointer border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] transition',
+                  'inline-flex cursor-pointer items-center gap-1 border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] transition',
                   index === roundIndex
                     ? 'border-brand bg-brand text-paper'
                     : 'border-rule text-muted hover:border-brand hover:text-brand',
                 )}
               >
                 Round {index + 1}
-                {solved[index] && <span aria-hidden="true"> ✓</span>}
+                {solved[index] && (
+                  <Check className="h-3 w-3" aria-hidden="true" />
+                )}
               </button>
             ))}
             <span className="w-full text-xs text-muted sm:ml-auto sm:w-auto">
