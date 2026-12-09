@@ -216,7 +216,7 @@ function PagePageContent({
                     page.slug,
                   )
                 }
-                className={`print-hide inline-flex shrink-0 items-center gap-1 border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] transition ${
+                className={`print-hide inline-flex shrink-0 cursor-pointer items-center gap-1 border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] transition ${
                   done
                     ? 'border-brand bg-brand text-paper'
                     : 'border-rule text-muted hover:border-brand hover:text-brand'
