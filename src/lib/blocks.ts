@@ -1,0 +1,45 @@
+import type { PageBlock } from '../data/schema'
+
+export const representationLabel: Record<string, string> = {
+  number: 'Number',
+  text: 'Text',
+  symbol: 'Symbol',
+  'date-time': 'Date/time',
+}
+
+/** Plain text for search and metadata, extracted from one page block. */
+export function blockText(block: PageBlock): string {
+  switch (block.type) {
+    case 'markdown':
+      return block.content
+    case 'weather-app':
+      return [
+        block.title,
+        block.instructions,
+        block.completion,
+        ...block.points.flatMap((point) => [
+          point.label,
+          point.value,
+          point.representation ?? '',
+          point.explanation,
+        ]),
+      ].join(' ')
+    case 'quiz':
+      return [
+        block.title,
+        block.instructions,
+        block.completion,
+        ...block.questions.flatMap((question) => [
+          question.prompt,
+          question.explanation,
+          ...question.options.flatMap((option) => [option.text, option.feedback]),
+        ]),
+      ].join(' ')
+    default:
+      return ''
+  }
+}
+
+export function pageBlocksText(blocks: PageBlock[]): string {
+  return blocks.map(blockText).join(' ')
+}

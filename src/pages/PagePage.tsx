@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { Markdown } from '../components/Markdown'
+import { PageBlocks } from '../components/PageBlocks'
 import { ProgressBar } from '../components/ProgressBar'
 import { SectionSidebar } from '../components/SectionSidebar'
 import { curriculum } from '../data/curriculum'
@@ -238,6 +239,18 @@ function PagePageContent({
                 <Markdown>{page.content}</Markdown>
               </div>
             )}
+
+            <PageBlocks
+              page={page}
+              onQuizComplete={() =>
+                progressActions.setPage(
+                  module.id,
+                  sectionId,
+                  page.slug,
+                  true,
+                )
+              }
+            />
           </article>
 
           <nav className="print-hide mt-4 grid gap-px border-t border-rule pt-8 sm:grid-cols-2">

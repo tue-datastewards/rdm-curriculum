@@ -132,6 +132,30 @@ milos:
         published: true
         content: |
           Markdown is supported.
+        blocks:                # optional interactive blocks, rendered in order
+          - type: weather-app
+            title: Find data
+            instructions: Tap the parts of the weather app that are data.
+            points:
+              - id: temperature
+                label: Temperature
+                value: 9 °C
+                area: hero            # header | hero | details | chrome
+                isData: true
+                representation: number # number | text | symbol | date-time
+                emphasis: true
+                explanation: The temperature is a number with a unit.
+          - type: quiz
+            title: Test your knowledge
+            questions:
+              - prompt: Which chain is correct?
+                options:
+                  - text: Concept → measure → data
+                    correct: true
+                    feedback: Yes, the measurement produces the data.
+                  - text: Data → measure → concept
+                    feedback: Try the other way round.
+                explanation: A concept is measured to produce data.
     teaching:
       teacher: Internal facilitator notes (never shown to learners).
       learner: Shown as “Your task”.
@@ -166,7 +190,11 @@ real relation picker rather than typed IDs.
   - unique IDs, CILO references that exist, MILO IDs matching their module;
   - published modules need a summary, a duration and at least one published MILO;
   - published MILOs need content;
-  - unique page slugs within a section, reserved page slugs, and published pages need content;
+  - unique page slugs within a section, reserved page slugs, and published pages
+    need content or at least one block;
+  - weather-app blocks have unique point ids, at least one data point, and a
+    representation and feedback for every data point;
+  - quiz questions have exactly one correct option, unique options, and feedback;
   - warnings for empty components, unlinked MILOs, uncovered CILOs, and
     resources without links.
 
@@ -192,6 +220,11 @@ links.
   YAML. Learners drag a practice onto a problem, or tap a practice and then a
   problem. Answers are checked with per-pair feedback. The activity gets its
   own page, and completing every round checks it off.
+- **Interactive page blocks**: a sub page can include a clickable weather-app
+  wireframe and a multiple-choice quiz, both authored in YAML. The weather app
+  asks learners to find the data points among interface elements; the quiz gives
+  per-answer feedback and checks the page when every question is correct. Blocks
+  render in order after the page content and are included in printouts.
 - **Search** — a build-time index over published modules, sections, pages and
   activities, opened with the header button or `/`. Results respect published
   flags.

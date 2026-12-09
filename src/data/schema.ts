@@ -55,6 +55,64 @@ export const MatchActivitySchema = z.object({
   rounds: z.array(MatchRoundSchema).min(1),
 })
 
+export const WEATHER_AREAS = ['header', 'hero', 'details', 'chrome'] as const
+export const REPRESENTATIONS = ['number', 'text', 'symbol', 'date-time'] as const
+
+export const WeatherPointSchema = z.object({
+  id: z
+    .string()
+    .regex(
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+      'Weather point id must be lowercase words separated by hyphens',
+    ),
+  label: z.string().trim().min(1),
+  value: z.string().trim().min(1),
+  area: z.enum(WEATHER_AREAS),
+  isData: z.boolean().default(true),
+  representation: z.enum(REPRESENTATIONS).optional(),
+  emphasis: z.boolean().default(false),
+  explanation: z.string().trim().default(''),
+})
+
+export const WeatherAppBlockSchema = z.object({
+  type: z.literal('weather-app'),
+  title: z.string().trim().default('Find data'),
+  instructions: z.string().trim().default(''),
+  completion: z.string().trim().default(''),
+  points: z.array(WeatherPointSchema).min(1),
+})
+
+export const QuizOptionSchema = z.object({
+  text: z.string().trim().min(1),
+  correct: z.boolean().default(false),
+  feedback: z.string().trim().default(''),
+})
+
+export const QuizQuestionSchema = z.object({
+  prompt: z.string().trim().min(1),
+  options: z.array(QuizOptionSchema).min(2).max(4),
+  explanation: z.string().trim().default(''),
+})
+
+export const QuizBlockSchema = z.object({
+  type: z.literal('quiz'),
+  title: z.string().trim().default('Test your knowledge'),
+  instructions: z.string().trim().default(''),
+  completion: z.string().trim().default(''),
+  questions: z.array(QuizQuestionSchema).min(1).max(5),
+})
+
+export const MarkdownBlockSchema = z.object({
+  type: z.literal('markdown'),
+  content: z.string().trim().min(1),
+})
+
+export const PageBlockSchema = z.discriminatedUnion('type', [
+  MarkdownBlockSchema,
+  WeatherAppBlockSchema,
+  QuizBlockSchema,
+])
+
 export const MiloPageSchema = z.object({
   slug: z
     .string()
@@ -66,6 +124,7 @@ export const MiloPageSchema = z.object({
   summary: z.string().default(''),
   published: z.boolean().default(false),
   content: z.string().default(''),
+  blocks: z.array(PageBlockSchema).default([]),
 })
 
 export const MiloSchema = z.object({
@@ -122,6 +181,13 @@ export type Teaching = z.infer<typeof TeachingSchema>
 export type MatchPair = z.infer<typeof MatchPairSchema>
 export type MatchRound = z.infer<typeof MatchRoundSchema>
 export type MatchActivity = z.infer<typeof MatchActivitySchema>
+export type WeatherPoint = z.infer<typeof WeatherPointSchema>
+export type WeatherAppBlock = z.infer<typeof WeatherAppBlockSchema>
+export type QuizOption = z.infer<typeof QuizOptionSchema>
+export type QuizQuestion = z.infer<typeof QuizQuestionSchema>
+export type QuizBlock = z.infer<typeof QuizBlockSchema>
+export type MarkdownBlock = z.infer<typeof MarkdownBlockSchema>
+export type PageBlock = z.infer<typeof PageBlockSchema>
 export type MiloPage = z.infer<typeof MiloPageSchema>
 export type Milo = z.infer<typeof MiloSchema>
 export type Module = z.infer<typeof ModuleSchema>
@@ -322,8 +388,90 @@ export function validateCurriculum(curriculum: Curriculum): ValidationIssue[] {
       })
     }
 
-    for (const page of milo.pages.filter((item) => item.published)) {
-      if (!page.content.trim()) {
+    for (const page of milo.pages) {
+      const pageWhere = `${module.id} / ${milo.id} / ${page.slug}`
+
+      for (const block of page.blocks) {
+        if (block.type === 'weather-app') {
+          const label = block.title || page.title
+          const dataPoints = block.points.filter((point) => point.isData)
+
+          if (dataPoints.length === 0) {
+            issues.push({
+              severity: 'error',
+              code: 'weather-no-data',
+              message: `Weather app "${label}" has no data points; learners would have nothing to find.`,
+              where: pageWhere,
+            })
+          }
+
+          for (const id of duplicates(block.points, (point) => point.id)) {
+            issues.push({
+              severity: 'error',
+              code: 'weather-duplicate-point',
+              message: `Weather app "${label}" repeats the point id "${id}".`,
+              where: pageWhere,
+            })
+          }
+
+          for (const point of dataPoints.filter((item) => !item.representation)) {
+            issues.push({
+              severity: 'warning',
+              code: 'weather-missing-representation',
+              message: `Weather point "${point.label}" is data but has no representation (number, text, symbol or date/time).`,
+              where: pageWhere,
+            })
+          }
+
+          for (const point of block.points.filter((item) => !item.explanation.trim())) {
+            issues.push({
+              severity: 'warning',
+              code: 'weather-missing-explanation',
+              message: `Weather point "${point.label}" has no explanation; learners get no feedback for it.`,
+              where: pageWhere,
+            })
+          }
+        }
+
+        if (block.type === 'quiz') {
+          block.questions.forEach((question, questionIndex) => {
+            const label = `question ${questionIndex + 1}`
+            const correct = question.options.filter((option) => option.correct).length
+
+            if (correct !== 1) {
+              issues.push({
+                severity: 'error',
+                code: 'quiz-correct-option',
+                message: `Quiz ${label} has ${correct} correct options; exactly one is required.`,
+                where: pageWhere,
+              })
+            }
+
+            for (const text of duplicateTexts(question.options, (option) => option.text)) {
+              issues.push({
+                severity: 'error',
+                code: 'quiz-duplicate-option',
+                message: `Quiz ${label} repeats the option "${text}".`,
+                where: pageWhere,
+              })
+            }
+
+            const missingFeedback = question.options.filter(
+              (option) => !option.feedback.trim(),
+            ).length
+            if (!question.explanation.trim() && missingFeedback > 0) {
+              issues.push({
+                severity: 'warning',
+                code: 'quiz-missing-feedback',
+                message: `Quiz ${label} has no explanation and ${missingFeedback} option(s) without feedback.`,
+                where: pageWhere,
+              })
+            }
+          })
+        }
+      }
+
+      if (page.published && !page.content.trim() && page.blocks.length === 0) {
         issues.push({
           severity: 'error',
           code: 'published-page-content',

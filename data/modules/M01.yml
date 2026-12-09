@@ -31,12 +31,193 @@ milos:
     pages:
       - slug: what-counts-as-data
         title: "What counts as data"
-        summary: "It is tempting to think of data as spreadsheets and measurements."
+        summary: "Data is anything you use as evidence. Find it in a weather app,
+          then trace how something in the world becomes data."
         published: true
         content: |
-          It is tempting to think of data as spreadsheets and measurements. A more useful definition: **data is anything you use as evidence for a claim**. That includes samples and specimens, interview recordings, code, notebooks, images, survey instruments and the files you generate along the way.
+          Data is not only spreadsheets and measurements. In research, **data is anything you use as evidence for a claim**: measurements, recordings, code, notebooks, images, survey answers, samples and the files you create along the way.
 
-          Data is also *made*, not simply given. Someone chose the instrument, the categories, the time window and the file format. That context is what makes the data interpretable later — and it is exactly what a data management plan captures.
+          Data is also *made*, not simply given. Someone chose the instrument, the categories, the time window and the file format. The same information can be represented in different ways: temperature can be a number (`9 °C`), a description (`cold`) or a symbol (🌡️). Part of managing data well is knowing which representation you are using and what it means.
+
+          Start by looking for data in an everyday place.
+        blocks:
+          - type: weather-app
+            title: "Find data"
+            instructions: >
+              Tap every part of the weather app that you think is data. Some parts
+              are interface, not data. Tap a part again to re-read its feedback.
+            completion: >
+              Numbers, text, symbols and dates can all be data. What makes them
+              data is that they describe something in the world and can be
+              interpreted as evidence.
+            points:
+              - id: location
+                label: "Location"
+                value: "London"
+                area: header
+                isData: true
+                representation: text
+                explanation: >
+                  The location is recorded data: it says which place the
+                  measurements describe.
+              - id: time
+                label: "Time"
+                value: "19:00"
+                area: header
+                isData: true
+                representation: date-time
+                explanation: >
+                  The time is recorded data: it says when the measurement was
+                  taken.
+              - id: symbol
+                label: "Weather symbol"
+                value: "🌧️"
+                area: hero
+                isData: true
+                representation: symbol
+                emphasis: true
+                explanation: >
+                  The rain symbol represents the weather condition. A symbol is a
+                  representation of data, just like a number or a word.
+              - id: temperature
+                label: "Temperature"
+                value: "9 °C"
+                area: hero
+                isData: true
+                representation: number
+                emphasis: true
+                explanation: >
+                  The temperature is a number with a unit. The unit is part of the
+                  data: without it, 9 could mean anything.
+              - id: condition
+                label: "Weather condition"
+                value: "Light showers"
+                area: hero
+                isData: true
+                representation: text
+                explanation: >
+                  A text description is also data. It describes the same weather
+                  condition in words.
+              - id: precipitation
+                label: "Precipitation"
+                value: "80%"
+                area: details
+                isData: true
+                representation: number
+                explanation: >
+                  The chance of precipitation is recorded as a percentage.
+              - id: wind
+                label: "Wind"
+                value: "18 km/h"
+                area: details
+                isData: true
+                representation: number
+                explanation: >
+                  Wind speed is a measurement with a unit.
+              - id: feels-like
+                label: "Feels like"
+                value: "7 °C"
+                area: details
+                isData: true
+                representation: number
+                explanation: >
+                  Feels-like temperature is derived from other measurements. It is
+                  still data about the weather.
+              - id: search
+                label: "Search"
+                value: "Search"
+                area: chrome
+                isData: false
+                explanation: >
+                  Search is part of the interface. It helps you use the app, but it
+                  does not describe the weather.
+              - id: hourly
+                label: "Hourly tab"
+                value: "Hourly"
+                area: chrome
+                isData: false
+                explanation: >
+                  The Hourly tab is navigation, not a weather measurement.
+              - id: settings
+                label: "Settings"
+                value: "Settings"
+                area: chrome
+                isData: false
+                explanation: >
+                  Settings control how the app behaves. They are not data about the
+                  weather.
+          - type: markdown
+            content: |
+              ### Where does the data come from
+
+              Data does not appear by itself. It is the result of a process:
+
+              > Something in the world → which is recorded → has a representation
+
+              A weather app is one example. The temperature in London is something in the world. A thermometer or weather station records it. The app shows the result as `9 °C`, a number with a unit.
+
+              In research, the same process has three steps:
+
+              > Concept → measure → data
+
+              - **Concept**: what you want to find out about. For the weather app, the temperature in London.
+              - **Measure**: how you record it. A thermometer, or a weather station.
+              - **Data**: the representation you end up with. A number such as `9`, with a unit and a time.
+
+              The concept influences the measurement, and the measurement determines the data. If you want to know how long people spend on social media, you might ask a survey question. The answers, in hours per day, are your data. A different measurement, such as screen-time logs, would produce different data about the same concept.
+
+              This is why documentation matters: a number on its own does not tell you what was measured, how, or when.
+          - type: quiz
+            title: "Test your knowledge"
+            instructions: >
+              Choose the chain that best fits each example. You get feedback when
+              you check your answer, and you can try again.
+            completion: >
+              Both examples follow the same pattern: a concept is measured, and the
+              measurement produces data. That pattern is what makes the data
+              interpretable later.
+            questions:
+              - prompt: >
+                  Weather app: the app shows the temperature in London as 9 °C.
+                  Which chain is correct?
+                options:
+                  - text: "Concept: temperature in London → Measure: thermometer → Data: a number in °C"
+                    correct: true
+                    feedback: >
+                      Yes. The concept is the temperature, the thermometer or
+                      weather station is the measurement, and the number with a
+                      unit is the data.
+                  - text: "Concept: thermometer → Measure: London → Data: weather app"
+                    feedback: >
+                      The thermometer is the measurement, not the concept.
+                      London is the location, not the measurement.
+                  - text: "Concept: 9 °C → Measure: temperature → Data: London"
+                    feedback: >
+                      9 °C is the data, not the concept. The concept is the
+                      temperature you want to find out about.
+                explanation: >
+                  Concept → measure → data: temperature in London → thermometer →
+                  a number with a unit.
+              - prompt: >
+                  Survey: you want to know how long each participant spends on
+                  social media per day. Which chain is correct?
+                options:
+                  - text: "Concept: time spent on social media → Measure: survey question → Data: hours per day"
+                    correct: true
+                    feedback: >
+                      Yes. The survey question measures the concept, and the
+                      answers in hours per day are the data.
+                  - text: "Concept: survey question → Measure: social media → Data: participant"
+                    feedback: >
+                      The survey question is the measurement, not the concept. A
+                      participant is who you measure, not the data.
+                  - text: "Concept: hours per day → Measure: participant → Data: survey question"
+                    feedback: >
+                      Hours per day is the data, not the concept. The concept is
+                      the time spent on social media.
+                explanation: >
+                  Concept → measure → data: time spent on social media → survey
+                  question → hours per day.
       - slug: what-data-management-covers
         title: "What data management covers"
         summary: "Research data management is how you collect, organise, document, store, share and preserve data during a project and after it ends."
@@ -172,11 +353,22 @@ milos:
                 PDF/A), keep the proprietary original only where a tool needs
                 it, and note in the README what software and version produced
                 each file.
+    resources:
+      - label: "Understanding Metadata: Unit 1.1 What is research data?"
+        url: https://closer-cohorts.github.io/understanding-metadata/introduction/1.1%20Research%20data/
+        note: Conceptual inspiration for this page. The wording, examples and wireframe here are original.
+    assessment: |
+      The weather app and the quiz on "What counts as data" are formative. They help you check that you can recognise data and trace it back to a concept, a measurement and a representation.
     notes: CILO codes normalized from "CLO1, CLO2, CLO5" in the source document.
       Resources and assessment are marked TBD in the source. The opening section
       was extended from the Data Stewardship Knowledgebase (CC BY 4.0) for this
       revision; the "80% of research time" claim was deliberately softened. The
-      matching activity is built from the module's problem/solution table.
+      matching activity is built from the module's problem/solution table. The
+      "What counts as data" page was expanded with an original weather-app
+      wireframe, the concept-measure-data chain and a quiz, inspired by the
+      Closer Cohorts "Understanding Metadata" unit 1.1. That source is
+      CC BY-NC-SA 4.0; no text, screenshot or layout was copied. The examples
+      and wording are original.
   - id: M01.B
     statement: Describe researcher responsibilities under TU/e policy, research
       integrity frameworks, requirements and funders and publishers.

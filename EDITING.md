@@ -82,6 +82,7 @@ For each sub page, fill in:
 - **Page title**
 - **Summary** — optional one-line description shown in the section page list
 - **Page content** — Markdown
+- **Interactive blocks**: optional weather app or quiz; see below
 - **Published to learners** — only when the page is ready
 
 A section with sub pages is complete when every published page is checked. If
@@ -91,6 +92,31 @@ pages or an activity keep the manual section checkmark.
 
 The slug `activity` is reserved for the generated activity page, so do not use
 it for a content page.
+
+### Interactive page blocks
+
+A sub page can carry interactive blocks below its content. Blocks render in the
+order you add them under **Interactive blocks**, so you can put text between two
+interactions.
+
+- **Text**: a Markdown block, for example the explanation between a weather app
+  and a quiz.
+- **Weather app**: a clickable wireframe. Add one **point** for each visible
+  part of the app. Set **Area** to header, hero, details or interface chrome.
+  Switch **Counts as data** off for interface elements such as search or tabs.
+  Every data point needs a **Representation** (number, text, symbol or
+  date/time) and **Feedback**. Use **Large text** for the temperature and
+  weather symbol.
+- **Multiple-choice quiz**: add one or more questions, two to four options
+  each, and mark exactly one option correct. **Feedback** is shown for the
+  chosen option; the **Explanation** is shown after a correct answer.
+
+The weather app is complete when the learner has found every data point. The
+quiz checks the page automatically once every question is correct. Learners can
+start either interaction over without losing the page checkmark.
+
+Blocks are included in the printed section and module PDFs; the interactions
+appear there as static lists of points and questions.
 
 ### Matching activities
 
@@ -148,6 +174,8 @@ Before switching a module or section to published:
 - [ ] The module has a learner summary and a duration.
 - [ ] Every published section has content and a task or activity.
 - [ ] Matching activities have short cards and an explanation for every pair.
+- [ ] Interactive blocks give feedback for every point or option, and each quiz
+      question has exactly one correct answer.
 - [ ] Resources that learners need have working URLs.
 - [ ] The learner title and statement read naturally, without internal jargon.
 - [ ] No “TBD”, “still looking for”, or notes to colleagues remain in learner text.

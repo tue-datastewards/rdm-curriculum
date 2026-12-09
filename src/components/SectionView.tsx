@@ -3,6 +3,7 @@ import type { Milo } from '../data/schema'
 import { publishedPages } from '../data/derive'
 import { Markdown } from './Markdown'
 import { MatchActivity } from './MatchActivity'
+import { PageBlocks } from './PageBlocks'
 
 function Resources({ milo }: { milo: Milo }) {
   return (
@@ -210,6 +211,7 @@ export function SectionPrintView({
           <div className="mt-3">
             <Markdown>{page.content}</Markdown>
           </div>
+          <PageBlocks page={page} />
         </div>
       ))}
       <SectionTask milo={milo} />
