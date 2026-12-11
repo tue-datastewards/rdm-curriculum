@@ -30,12 +30,12 @@ function Point({
       aria-label={`${point.label}: ${point.value}${revealed ? ', revealed' : ''}`}
       onClick={onClick}
       className={cn(
-        'cursor-pointer border border-dashed text-left transition',
+        'cursor-pointer border text-left transition',
         revealed
           ? point.isData
             ? 'border-success bg-paper'
             : 'border-rule bg-wash text-muted'
-          : 'border-rule hover:border-brand hover:bg-wash',
+          : 'border-transparent hover:bg-wash',
         open && 'ring-2 ring-brand ring-offset-2',
         className,
       )}
