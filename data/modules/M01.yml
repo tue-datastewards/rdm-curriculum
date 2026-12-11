@@ -151,19 +151,31 @@ milos:
               ### Where does the data come from
 
               Data does not appear by itself. It is the result of a process:
-
-              > Something in the world → which is recorded → has a representation
-
+          - type: chain
+            label: "Data collection process"
+            steps:
+              - label: "Something in the world"
+                note: "The concept you want to find out about."
+              - label: "Which is recorded"
+                note: "You measure it with an instrument, question or observation."
+              - label: "Has a representation"
+                note: "The measurement becomes a number, text, symbol or date."
+          - type: markdown
+            content: |
               A weather app is one example. The temperature in London is something in the world. A thermometer or weather station records it. The app shows the result as `9 °C`, a number with a unit.
 
               In research, the same process has three steps:
-
-              > Concept → measure → data
-
-              - **Concept**: what you want to find out about. For the weather app, the temperature in London.
-              - **Measure**: how you record it. A thermometer, or a weather station.
-              - **Data**: the representation you end up with. A number such as `9`, with a unit and a time.
-
+          - type: chain
+            label: "Concept, measure and data"
+            steps:
+              - label: "Concept"
+                note: "Temperature in London."
+              - label: "Measure"
+                note: "A thermometer or weather station."
+              - label: "Data"
+                note: "A number such as 9 °C, with a time."
+          - type: markdown
+            content: |
               The concept influences the measurement, and the measurement determines the data. If you want to know how long people spend on social media, you might ask a survey question. The answers, in hours per day, are your data. A different measurement, such as screen-time logs, would produce different data about the same concept.
 
               This is why documentation matters: a number on its own does not tell you what was measured, how, or when.

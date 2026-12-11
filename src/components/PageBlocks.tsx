@@ -1,4 +1,5 @@
 import type { MiloPage } from '../data/schema'
+import { ChainBlock } from './ChainBlock'
 import { Markdown } from './Markdown'
 import { QuizBlock } from './QuizBlock'
 import { WeatherAppBlock } from './WeatherAppBlock'
@@ -32,6 +33,8 @@ export function PageBlocks({
                 onComplete={onQuizComplete}
               />
             )
+          case 'chain':
+            return <ChainBlock key={index} block={block} />
           default:
             return null
         }

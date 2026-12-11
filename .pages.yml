@@ -246,7 +246,7 @@ content:
                 type: text
                 description: Markdown is supported. Required for a published page.
               - name: blocks
-                label: Interactive blocks
+                label: Page blocks
                 type: object
                 list:
                   collapsible:
@@ -265,6 +265,8 @@ content:
                           label: Weather app (clickable data points)
                         - name: quiz
                           label: Multiple-choice quiz
+                        - name: chain
+                          label: Chain (process diagram)
                   - name: content
                     label: Text
                     type: text
@@ -273,6 +275,10 @@ content:
                     label: Title
                     type: string
                     description: Used by a weather app or quiz block.
+                  - name: label
+                    label: Accessible label
+                    type: string
+                    description: Required for a chain diagram. Describes it for screen readers, for example “Data collection process”.
                   - name: instructions
                     label: Instructions
                     type: text
@@ -349,6 +355,22 @@ content:
                         type: text
                         required: true
                         description: Shown when the learner taps the point.
+                  - name: steps
+                    label: Chain steps
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{fields.label}"
+                    fields:
+                      - name: label
+                        label: Step label
+                        type: string
+                        required: true
+                      - name: note
+                        label: Note
+                        type: text
+                        description: Optional short explanation under the step.
                   - name: questions
                     label: Quiz questions
                     type: object

@@ -35,6 +35,11 @@ export function blockText(block: PageBlock): string {
           ...question.options.flatMap((option) => [option.text, option.feedback]),
         ]),
       ].join(' ')
+    case 'chain':
+      return [
+        block.label,
+        ...block.steps.flatMap((step) => [step.label, step.note]),
+      ].join(' ')
     default:
       return ''
   }

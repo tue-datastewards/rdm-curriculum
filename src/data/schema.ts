@@ -107,10 +107,22 @@ export const MarkdownBlockSchema = z.object({
   content: z.string().trim().min(1),
 })
 
+export const ChainStepSchema = z.object({
+  label: z.string().trim().min(1),
+  note: z.string().trim().default(''),
+})
+
+export const ChainBlockSchema = z.object({
+  type: z.literal('chain'),
+  label: z.string().trim().min(1),
+  steps: z.array(ChainStepSchema).min(2).max(5),
+})
+
 export const PageBlockSchema = z.discriminatedUnion('type', [
   MarkdownBlockSchema,
   WeatherAppBlockSchema,
   QuizBlockSchema,
+  ChainBlockSchema,
 ])
 
 export const MiloPageSchema = z.object({
@@ -187,6 +199,8 @@ export type QuizOption = z.infer<typeof QuizOptionSchema>
 export type QuizQuestion = z.infer<typeof QuizQuestionSchema>
 export type QuizBlock = z.infer<typeof QuizBlockSchema>
 export type MarkdownBlock = z.infer<typeof MarkdownBlockSchema>
+export type ChainStep = z.infer<typeof ChainStepSchema>
+export type ChainBlock = z.infer<typeof ChainBlockSchema>
 export type PageBlock = z.infer<typeof PageBlockSchema>
 export type MiloPage = z.infer<typeof MiloPageSchema>
 export type Milo = z.infer<typeof MiloSchema>
@@ -468,6 +482,17 @@ export function validateCurriculum(curriculum: Curriculum): ValidationIssue[] {
               })
             }
           })
+        }
+
+        if (block.type === 'chain') {
+          for (const label of duplicateTexts(block.steps, (step) => step.label)) {
+            issues.push({
+              severity: 'error',
+              code: 'chain-duplicate-step',
+              message: `Chain "${block.label}" repeats the step "${label}".`,
+              where: pageWhere,
+            })
+          }
         }
       }
 
