@@ -83,6 +83,7 @@ For each sub page, fill in:
 - **Summary** — optional one-line description shown in the section page list
 - **Page content** — Markdown
 - **Page blocks**: optional text, chain, weather app or quiz; see below
+- **Page sources**: optional citations shown at the bottom of the page
 - **Published to learners** — only when the page is ready
 
 A section with sub pages is complete when every published page is checked. If
@@ -123,6 +124,13 @@ start either interaction over without losing the page checkmark.
 Blocks are included in the printed section and module PDFs; interaction blocks
 appear there as static lists of points and questions, and chain diagrams print as
 step cards.
+
+### Page sources
+
+Use **Page sources** for page-specific credits, such as the publication that
+inspired an activity. Sources appear at the bottom of the page and in the printed
+section and module. Use the section-level **Resources** for material that applies
+to the whole section.
 
 ### Matching activities
 

@@ -181,6 +181,10 @@ milos:
                       - text: Temperature in Eindhoven
                         feedback: That is the concept.
                 explanation: Concept → measure → data.
+        sources:
+          - label: Understanding Metadata: Unit 1.1
+            url: https://…
+            note: Conceptual inspiration for this page.
     teaching:
       teacher: Internal facilitator notes (never shown to learners).
       learner: Shown as “Your task”.
@@ -253,6 +257,8 @@ links.
   chain from Concept, Measure and Data dropdowns, with per-field feedback, and
   checks the page when every question is correct. Blocks render in order after
   the page content and are included in printouts.
+- **Page sources**: a sub page can list page-specific citations. They render in a
+  small footer below the page content and are included in printouts.
 - **Search** — a build-time index over published modules, sections, pages and
   activities, opened with the header button or `/`. Results respect published
   flags.

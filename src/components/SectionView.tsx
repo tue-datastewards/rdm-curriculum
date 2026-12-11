@@ -4,6 +4,7 @@ import { publishedPages } from '../data/derive'
 import { Markdown } from './Markdown'
 import { MatchActivity } from './MatchActivity'
 import { PageBlocks } from './PageBlocks'
+import { PageSources } from './PageSources'
 
 function Resources({ milo }: { milo: Milo }) {
   return (
@@ -212,6 +213,7 @@ export function SectionPrintView({
             <Markdown>{page.content}</Markdown>
           </div>
           <PageBlocks page={page} />
+          <PageSources sources={page.sources} />
         </div>
       ))}
       <SectionTask milo={milo} />

@@ -421,6 +421,25 @@ content:
                         label: Explanation
                         type: text
                         description: Shown after all fields are correct.
+              - name: sources
+                label: Page sources
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{fields.label}"
+                fields:
+                  - name: label
+                    label: Source
+                    type: string
+                    required: true
+                  - name: url
+                    label: URL
+                    type: string
+                    description: Optional. Must start with http:// or https://.
+                  - name: note
+                    label: Note
+                    type: string
           - name: teaching
             label: Teaching-learning strategies
             type: object

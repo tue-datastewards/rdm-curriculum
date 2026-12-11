@@ -142,6 +142,7 @@ export const MiloPageSchema = z.object({
   published: z.boolean().default(false),
   content: z.string().default(''),
   blocks: z.array(PageBlockSchema).default([]),
+  sources: z.array(ResourceSchema).default([]),
 })
 
 export const MiloSchema = z.object({

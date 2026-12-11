@@ -278,6 +278,10 @@ milos:
                 explanation: >
                   Concept → measure → data: time spent on social media → survey
                   question → hours per day.
+        sources:
+          - label: "Understanding Metadata: Unit 1.1 What is research data?"
+            url: https://closer-cohorts.github.io/understanding-metadata/introduction/1.1%20Research%20data/
+            note: Conceptual inspiration for this page. The wording, examples and wireframe here are original.
       - slug: what-data-management-covers
         title: "What data management covers"
         summary: "Research data management is how you collect, organise, document, store, share and preserve data during a project and after it ends."
@@ -413,10 +417,6 @@ milos:
                 PDF/A), keep the proprietary original only where a tool needs
                 it, and note in the README what software and version produced
                 each file.
-    resources:
-      - label: "Understanding Metadata: Unit 1.1 What is research data?"
-        url: https://closer-cohorts.github.io/understanding-metadata/introduction/1.1%20Research%20data/
-        note: Conceptual inspiration for this page. The wording, examples and wireframe here are original.
     assessment: |
       The weather app and the quiz on "What counts as data" are formative. They help you check that you can recognise data and trace it back to a concept, a measurement and a representation.
     notes: CILO codes normalized from "CLO1, CLO2, CLO5" in the source document.

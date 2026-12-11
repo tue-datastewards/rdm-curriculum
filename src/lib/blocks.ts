@@ -1,4 +1,4 @@
-import type { PageBlock } from '../data/schema'
+import type { PageBlock, Resource } from '../data/schema'
 
 export const representationLabel: Record<string, string> = {
   number: 'Number',
@@ -50,4 +50,10 @@ export function blockText(block: PageBlock): string {
 
 export function pageBlocksText(blocks: PageBlock[]): string {
   return blocks.map(blockText).join(' ')
+}
+
+export function sourcesText(sources: Resource[]): string {
+  return sources
+    .map((source) => `${source.label} ${source.note ?? ''}`)
+    .join(' ')
 }
