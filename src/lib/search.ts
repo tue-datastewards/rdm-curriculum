@@ -1,6 +1,7 @@
 import { curriculum } from '../data/curriculum'
 import { publishedMilos, publishedModules, publishedPages } from '../data/derive'
 import { moduleNumber } from './labels'
+import { pageBlocksText, sourcesText } from './blocks'
 import { activityHref, pageHref, sectionHref } from './sections'
 
 export type SearchKind = 'Module' | 'Section' | 'Page' | 'Activity' | 'Resource'
@@ -59,7 +60,9 @@ function getIndex(): SearchHit[] {
           context: `Module ${number} · ${milo.learnerTitle || milo.statement}`,
           href: pageHref(module.id, milo.id, page.slug),
           kind: 'Page',
-          text: plain(`${page.summary} ${page.content}`).toLowerCase(),
+          text: plain(
+            `${page.summary} ${page.content} ${pageBlocksText(page.blocks)} ${sourcesText(page.sources)}`,
+          ).toLowerCase(),
         })
       }
 

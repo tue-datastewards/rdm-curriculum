@@ -82,6 +82,8 @@ For each sub page, fill in:
 - **Page title**
 - **Summary** — optional one-line description shown in the section page list
 - **Page content** — Markdown
+- **Page blocks**: optional text, chain, weather app or quiz; see below
+- **Page sources**: optional citations shown at the bottom of the page
 - **Published to learners** — only when the page is ready
 
 A section with sub pages is complete when every published page is checked. If
@@ -91,6 +93,44 @@ pages or an activity keep the manual section checkmark.
 
 The slug `activity` is reserved for the generated activity page, so do not use
 it for a content page.
+
+### Page blocks
+
+A sub page can carry page blocks below its content. Blocks render in the order
+you add them under **Page blocks**, so you can put text between two visual or
+interactive sections.
+
+- **Text**: a Markdown block, for example the explanation between a weather app
+  and a quiz.
+- **Chain**: a sequence of two to five steps, such as
+  something in the world → recorded → representation. Give the diagram an
+  **Accessible label**, then add a **Step label** and optional **Note** for each
+  step.
+- **Weather app**: a clickable wireframe. Add one **point** for each visible
+  part of the app. Set **Area** to header, hero, details or interface chrome.
+  Switch **Counts as data** off for interface elements such as search or tabs.
+  Every data point needs a **Representation** (number, text, symbol or
+  date/time) and **Feedback**. Use **Large text** for the temperature and
+  weather symbol.
+- **Quiz**: add one or more questions. Each question has two to four dropdown
+  fields, such as Concept, Measure and Data. Give each field a label, two to four
+  options, and exactly one correct option. **Feedback** is shown for each field
+  after checking; the **Explanation** is shown once every field is correct.
+
+The weather app is complete when the learner has found every data point. The
+quiz checks the page automatically once every question is correct. Learners can
+start either interaction over without losing the page checkmark.
+
+Blocks are included in the printed section and module PDFs; interaction blocks
+appear there as static lists of points and questions, and chain diagrams print as
+step cards.
+
+### Page sources
+
+Use **Page sources** for page-specific credits, such as the publication that
+inspired an activity. Sources appear at the bottom of the page and in the printed
+section and module. Use the section-level **Resources** for material that applies
+to the whole section.
 
 ### Matching activities
 
@@ -148,6 +188,8 @@ Before switching a module or section to published:
 - [ ] The module has a learner summary and a duration.
 - [ ] Every published section has content and a task or activity.
 - [ ] Matching activities have short cards and an explanation for every pair.
+- [ ] Page blocks give feedback for every point or option, each quiz field has
+      exactly one correct option, and chain steps have unique labels.
 - [ ] Resources that learners need have working URLs.
 - [ ] The learner title and statement read naturally, without internal jargon.
 - [ ] No “TBD”, “still looking for”, or notes to colleagues remain in learner text.

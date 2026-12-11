@@ -245,6 +245,201 @@ content:
                 label: Page content
                 type: text
                 description: Markdown is supported. Required for a published page.
+              - name: blocks
+                label: Page blocks
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{fields.type}"
+                fields:
+                  - name: type
+                    label: Block type
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - name: markdown
+                          label: Text (Markdown)
+                        - name: weather-app
+                          label: Weather app (clickable data points)
+                        - name: quiz
+                          label: Quiz (dropdown fields)
+                        - name: chain
+                          label: Chain (process diagram)
+                  - name: content
+                    label: Text
+                    type: text
+                    description: Markdown. Used by a Text block.
+                  - name: title
+                    label: Title
+                    type: string
+                    description: Used by a weather app or quiz block.
+                  - name: label
+                    label: Accessible label
+                    type: string
+                    description: Required for a chain diagram. Describes it for screen readers, for example “Data collection process”.
+                  - name: instructions
+                    label: Instructions
+                    type: text
+                    description: Used by a weather app or quiz block.
+                  - name: completion
+                    label: Completion message
+                    type: text
+                    description: Shown when every data point is found or every question is answered correctly.
+                  - name: points
+                    label: Weather app points
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{fields.label}"
+                    fields:
+                      - name: id
+                        label: ID
+                        type: string
+                        required: true
+                        pattern:
+                          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                          message: Use lowercase words separated by hyphens.
+                      - name: label
+                        label: Accessible label
+                        type: string
+                        required: true
+                        description: Read aloud by screen readers, for example “Temperature”.
+                      - name: value
+                        label: Displayed value
+                        type: string
+                        required: true
+                        description: The text shown in the wireframe, for example “9 °C”.
+                      - name: area
+                        label: Area
+                        type: select
+                        required: true
+                        options:
+                          values:
+                            - name: header
+                              label: Header
+                            - name: hero
+                              label: Hero
+                            - name: details
+                              label: Details
+                            - name: chrome
+                              label: Interface chrome
+                      - name: isData
+                        label: Counts as data
+                        type: boolean
+                        default: true
+                        description: Off for interface elements that learners should not count as data.
+                      - name: representation
+                        label: Representation
+                        type: select
+                        options:
+                          values:
+                            - name: number
+                              label: Number
+                            - name: text
+                              label: Text
+                            - name: symbol
+                              label: Symbol
+                            - name: date-time
+                              label: Date/time
+                        description: Required for a data point.
+                      - name: emphasis
+                        label: Large text
+                        type: boolean
+                        default: false
+                        description: Use for the temperature and weather symbol in the hero.
+                      - name: explanation
+                        label: Feedback
+                        type: text
+                        required: true
+                        description: Shown when the learner taps the point.
+                  - name: steps
+                    label: Chain steps
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{fields.label}"
+                    fields:
+                      - name: label
+                        label: Step label
+                        type: string
+                        required: true
+                      - name: note
+                        label: Note
+                        type: text
+                        description: Optional short explanation under the step.
+                  - name: questions
+                    label: Quiz questions
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{fields.prompt}"
+                    fields:
+                      - name: prompt
+                        label: Question
+                        type: text
+                        required: true
+                      - name: fields
+                        label: Dropdown fields
+                        type: object
+                        list:
+                          collapsible:
+                            collapsed: true
+                            summary: "{fields.label}"
+                        fields:
+                          - name: label
+                            label: Field label
+                            type: string
+                            required: true
+                            description: For example Concept, Measure or Data.
+                          - name: options
+                            label: Options
+                            type: object
+                            list:
+                              collapsible:
+                                collapsed: true
+                                summary: "{fields.text}"
+                            fields:
+                              - name: text
+                                label: Option
+                                type: string
+                                required: true
+                              - name: correct
+                                label: Correct answer
+                                type: boolean
+                                default: false
+                                description: Exactly one option per field should be correct.
+                              - name: feedback
+                                label: Feedback
+                                type: text
+                                description: Shown when the learner chooses this option.
+                      - name: explanation
+                        label: Explanation
+                        type: text
+                        description: Shown after all fields are correct.
+              - name: sources
+                label: Page sources
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{fields.label}"
+                fields:
+                  - name: label
+                    label: Source
+                    type: string
+                    required: true
+                  - name: url
+                    label: URL
+                    type: string
+                    description: Optional. Must start with http:// or https://.
+                  - name: note
+                    label: Note
+                    type: string
           - name: teaching
             label: Teaching-learning strategies
             type: object
