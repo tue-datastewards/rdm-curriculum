@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Check, Info, RotateCcw } from 'lucide-react'
 import type {
   WeatherAppBlock as WeatherAppBlockData,
@@ -7,6 +7,22 @@ import type {
 } from '../data/schema'
 import { representationLabel } from '../lib/blocks'
 import { cn } from '../lib/cn'
+
+/**
+ * Light-theme design tokens from the open-source KNMI app, used only inside the
+ * weather-app wireframe. The course UI around the mock keeps the TU/e tokens.
+ *
+ * Source: KNMI-OSS/KNMI-App, EUPL-1.2, android ui/theme/Color.kt and Theme.kt.
+ * The medium-clouded day gradient is used because the example shows light rain.
+ */
+const knmiStyle = {
+  '--knmi-action': '#0169DF',
+  '--knmi-text': '#003066',
+  '--knmi-secondary': '#476485',
+  '--knmi-outline': '#DEE5ED',
+  '--knmi-surface': '#FFFFFF',
+  backgroundImage: 'linear-gradient(180deg, #BAD9EC 0%, #80A5C9 100%)',
+} as CSSProperties
 
 function Point({
   point,
@@ -33,10 +49,10 @@ function Point({
         'cursor-pointer border text-left transition',
         revealed
           ? point.isData
-            ? 'border-success bg-paper'
-            : 'border-rule bg-wash text-muted'
-          : 'border-transparent hover:bg-wash',
-        open && 'ring-2 ring-brand ring-offset-2',
+            ? 'border-success'
+            : 'border-[var(--knmi-outline)]'
+          : 'border-transparent',
+        open && 'ring-2 ring-[var(--knmi-action)]',
         className,
       )}
     >
@@ -107,23 +123,22 @@ export function WeatherAppBlock({ block }: { block: WeatherAppBlockData }) {
           <div className="print-hide">
             <div className="mx-auto max-w-xs">
               <div
-                className="border border-rule bg-paper"
+                className="overflow-hidden rounded-[12px] border border-[var(--knmi-outline)] shadow-sm"
+                style={knmiStyle}
                 role="group"
                 aria-label="Weather app wireframe"
               >
-                <div className="flex items-center justify-between border-b border-rule px-3 py-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-muted">
-                    Weather app
-                  </span>
-                  <span className="flex gap-1" aria-hidden="true">
-                    <span className="h-1.5 w-1.5 bg-rule" />
-                    <span className="h-1.5 w-1.5 bg-rule" />
-                    <span className="h-1.5 w-1.5 bg-rule" />
+                <div className="flex items-center justify-between px-4 pb-1 pt-2 text-[10px] font-bold text-[var(--knmi-text)]">
+                  <span>9:41</span>
+                  <span className="flex items-end gap-0.5 opacity-60" aria-hidden="true">
+                    <span className="h-1 w-0.5 bg-[var(--knmi-text)]" />
+                    <span className="h-1.5 w-0.5 bg-[var(--knmi-text)]" />
+                    <span className="h-2 w-0.5 bg-[var(--knmi-text)]" />
                   </span>
                 </div>
 
                 {headerPoints.length > 0 && (
-                  <div className="flex items-start justify-between gap-3 px-4 pt-4">
+                  <div className="flex items-start justify-between gap-3 px-4 pt-1">
                     {headerPoints.map((point) => (
                       <Point
                         key={point.id}
@@ -131,7 +146,7 @@ export function WeatherAppBlock({ block }: { block: WeatherAppBlockData }) {
                         revealed={revealed.has(point.id)}
                         open={openId === point.id}
                         onClick={() => reveal(point)}
-                        className="px-2 py-1 text-sm font-medium"
+                        className="px-2 py-1 text-sm font-bold text-[var(--knmi-text)] hover:bg-white/30"
                       >
                         <span className="flex items-center gap-1.5">
                           {point.value}
@@ -143,7 +158,7 @@ export function WeatherAppBlock({ block }: { block: WeatherAppBlockData }) {
                               />
                             ) : (
                               <Info
-                                className="h-3.5 w-3.5 text-muted"
+                                className="h-3.5 w-3.5 text-[var(--knmi-secondary)]"
                                 aria-hidden="true"
                               />
                             ))}
@@ -154,7 +169,7 @@ export function WeatherAppBlock({ block }: { block: WeatherAppBlockData }) {
                 )}
 
                 {heroPoints.length > 0 && (
-                  <div className="flex flex-col items-start gap-1.5 px-4 pb-4 pt-2">
+                  <div className="flex flex-col items-start gap-1 px-4 pb-4 pt-1">
                     {heroPoints.map((point) => (
                       <Point
                         key={point.id}
@@ -163,7 +178,7 @@ export function WeatherAppBlock({ block }: { block: WeatherAppBlockData }) {
                         open={openId === point.id}
                         onClick={() => reveal(point)}
                         className={cn(
-                          'px-2 py-1',
+                          'px-2 py-1 text-[var(--knmi-text)] hover:bg-white/30',
                           point.emphasis
                             ? 'text-4xl font-bold leading-none sm:text-5xl'
                             : 'text-base font-medium',
@@ -179,7 +194,7 @@ export function WeatherAppBlock({ block }: { block: WeatherAppBlockData }) {
                               />
                             ) : (
                               <Info
-                                className="h-4 w-4 text-muted"
+                                className="h-4 w-4 text-[var(--knmi-secondary)]"
                                 aria-hidden="true"
                               />
                             ))}
@@ -190,7 +205,7 @@ export function WeatherAppBlock({ block }: { block: WeatherAppBlockData }) {
                 )}
 
                 {detailPoints.length > 0 && (
-                  <div className="grid grid-cols-2 gap-2 border-t border-rule px-4 py-3">
+                  <div className="grid grid-cols-2 gap-2 px-3 pb-3">
                     {detailPoints.map((point) => (
                       <Point
                         key={point.id}
@@ -198,9 +213,9 @@ export function WeatherAppBlock({ block }: { block: WeatherAppBlockData }) {
                         revealed={revealed.has(point.id)}
                         open={openId === point.id}
                         onClick={() => reveal(point)}
-                        className="px-3 py-2"
+                        className="rounded-[12px] bg-[var(--knmi-surface)] px-3 py-3 text-[var(--knmi-text)] shadow-sm hover:ring-1 hover:ring-[var(--knmi-action)]"
                       >
-                        <span className="rdm-label block text-muted">
+                        <span className="rdm-label block text-[var(--knmi-secondary)]">
                           {point.label}
                         </span>
                         <span className="mt-1 flex items-center gap-1.5 text-sm font-bold">
@@ -213,7 +228,7 @@ export function WeatherAppBlock({ block }: { block: WeatherAppBlockData }) {
                               />
                             ) : (
                               <Info
-                                className="h-3.5 w-3.5 text-muted"
+                                className="h-3.5 w-3.5 text-[var(--knmi-secondary)]"
                                 aria-hidden="true"
                               />
                             ))}
@@ -224,7 +239,7 @@ export function WeatherAppBlock({ block }: { block: WeatherAppBlockData }) {
                 )}
 
                 {chromePoints.length > 0 && (
-                  <div className="flex flex-wrap gap-2 border-t border-rule bg-wash px-3 py-2">
+                  <div className="flex flex-wrap gap-2 border-t border-[var(--knmi-outline)] bg-[var(--knmi-surface)] px-3 py-2">
                     {chromePoints.map((point) => (
                       <Point
                         key={point.id}
@@ -232,7 +247,7 @@ export function WeatherAppBlock({ block }: { block: WeatherAppBlockData }) {
                         revealed={revealed.has(point.id)}
                         open={openId === point.id}
                         onClick={() => reveal(point)}
-                        className="px-2 py-1 text-xs text-muted"
+                        className="px-2 py-1 text-xs font-bold text-[var(--knmi-action)] hover:bg-white/70"
                       >
                         <span className="flex items-center gap-1.5">
                           {point.value}
@@ -244,7 +259,7 @@ export function WeatherAppBlock({ block }: { block: WeatherAppBlockData }) {
                               />
                             ) : (
                               <Info
-                                className="h-3.5 w-3.5 text-muted"
+                                className="h-3.5 w-3.5 text-[var(--knmi-secondary)]"
                                 aria-hidden="true"
                               />
                             ))}

@@ -53,7 +53,7 @@ milos:
             points:
               - id: location
                 label: "Location"
-                value: "London"
+                value: "Eindhoven"
                 area: header
                 isData: true
                 representation: text
@@ -162,14 +162,14 @@ milos:
                 note: "The measurement becomes a number, text, symbol or date."
           - type: markdown
             content: |
-              A weather app is one example. The temperature in London is something in the world. A thermometer or weather station records it. The app shows the result as `9 °C`, a number with a unit.
+              A weather app is one example. The temperature in Eindhoven is something in the world. A thermometer or weather station records it. The app shows the result as `9 °C`, a number with a unit.
 
               In research, the same process has three steps:
           - type: chain
             label: "Concept, measure and data"
             steps:
               - label: "Concept"
-                note: "Temperature in London."
+                note: "Temperature in Eindhoven."
               - label: "Measure"
                 note: "A thermometer or weather station."
               - label: "Data"
@@ -190,25 +190,25 @@ milos:
               interpretable later.
             questions:
               - prompt: >
-                  Weather app: the app shows the temperature in London as 9 °C.
+                  Weather app: the app shows the temperature in Eindhoven as 9 °C.
                   Which chain is correct?
                 options:
-                  - text: "Concept: temperature in London → Measure: thermometer → Data: a number in °C"
+                  - text: "Concept: temperature in Eindhoven → Measure: thermometer → Data: a number in °C"
                     correct: true
                     feedback: >
                       Yes. The concept is the temperature, the thermometer or
                       weather station is the measurement, and the number with a
                       unit is the data.
-                  - text: "Concept: thermometer → Measure: London → Data: weather app"
+                  - text: "Concept: thermometer → Measure: Eindhoven → Data: weather app"
                     feedback: >
                       The thermometer is the measurement, not the concept.
-                      London is the location, not the measurement.
-                  - text: "Concept: 9 °C → Measure: temperature → Data: London"
+                      Eindhoven is the location, not the measurement.
+                  - text: "Concept: 9 °C → Measure: temperature → Data: Eindhoven"
                     feedback: >
                       9 °C is the data, not the concept. The concept is the
                       temperature you want to find out about.
                 explanation: >
-                  Concept → measure → data: temperature in London → thermometer →
+                  Concept → measure → data: temperature in Eindhoven → thermometer →
                   a number with a unit.
               - prompt: >
                   Survey: you want to know how long each participant spends on
@@ -380,7 +380,9 @@ milos:
       wireframe, the concept-measure-data chain and a quiz, inspired by the
       Closer Cohorts "Understanding Metadata" unit 1.1. That source is
       CC BY-NC-SA 4.0; no text, screenshot or layout was copied. The examples
-      and wording are original.
+      and wording are original. The weather-app wireframe uses the KNMI app's
+      light-theme colour tokens (EUPL-1.2) as a visual reference; see
+      ATTRIBUTION.md.
   - id: M01.B
     statement: Describe researcher responsibilities under TU/e policy, research
       integrity frameworks, requirements and funders and publishers.

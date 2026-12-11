@@ -31,6 +31,20 @@ other brand asset was modified.
 Interface icons come from [Lucide](https://lucide.dev), used through the
 `lucide-react` package under the ISC licence.
 
+## Weather app example
+
+The weather-app wireframe in module M01 uses the light-theme design tokens of
+the open-source KNMI app as a visual reference.
+
+- Source: [KNMI-OSS/KNMI-App](https://gitlab.com/KNMI-OSS/KNMI-App/knmi-app-android),
+  `ui/theme/Color.kt` and `ui/theme/Theme.kt`
+- Licence: EUPL-1.2
+- Tokens used: action `#0169DF`, text primary `#003066`, secondary `#476485`,
+  outline `#DEE5ED`, surface `#FFFFFF`, medium-clouded day gradient
+  `#BAD9EC` → `#80A5C9`, and a 12px card radius.
+- The layout, markup and course content are original. No KNMI code or assets
+  were copied.
+
 ## Course content
 
 Course and module intended learning outcomes and instructional design content
