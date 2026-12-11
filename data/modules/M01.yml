@@ -182,8 +182,9 @@ milos:
           - type: quiz
             title: "Test your knowledge"
             instructions: >
-              Choose the chain that best fits each example. You get feedback when
-              you check your answer, and you can try again.
+              Build the chain for each example. Choose one option for Concept,
+              Measure and Data, then check your answer. You can change your
+              choices and try again.
             completion: >
               Both examples follow the same pattern: a concept is measured, and the
               measurement produces data. That pattern is what makes the data
@@ -191,42 +192,89 @@ milos:
             questions:
               - prompt: >
                   Weather app: the app shows the temperature in Eindhoven as 9 °C.
-                  Which chain is correct?
-                options:
-                  - text: "Concept: temperature in Eindhoven → Measure: thermometer → Data: a number in °C"
-                    correct: true
-                    feedback: >
-                      Yes. The concept is the temperature, the thermometer or
-                      weather station is the measurement, and the number with a
-                      unit is the data.
-                  - text: "Concept: thermometer → Measure: Eindhoven → Data: weather app"
-                    feedback: >
-                      The thermometer is the measurement, not the concept.
-                      Eindhoven is the location, not the measurement.
-                  - text: "Concept: 9 °C → Measure: temperature → Data: Eindhoven"
-                    feedback: >
-                      9 °C is the data, not the concept. The concept is the
-                      temperature you want to find out about.
+                  Build the chain.
+                fields:
+                  - label: "Concept"
+                    options:
+                      - text: "A thermometer"
+                        feedback: >
+                          A thermometer is the measurement, not the concept.
+                      - text: "Temperature in Eindhoven"
+                        correct: true
+                        feedback: >
+                          Yes. The concept is the weather condition you want to
+                          find out about.
+                      - text: "A number in °C"
+                        feedback: >
+                          That is the data, not the concept.
+                  - label: "Measure"
+                    options:
+                      - text: "A number in °C"
+                        feedback: >
+                          That is the data, not the measurement.
+                      - text: "A thermometer"
+                        correct: true
+                        feedback: >
+                          Yes. The thermometer or weather station records the
+                          temperature.
+                      - text: "Temperature in Eindhoven"
+                        feedback: >
+                          That is the concept, not the measurement.
+                  - label: "Data"
+                    options:
+                      - text: "Temperature in Eindhoven"
+                        feedback: >
+                          That is the concept, not the data.
+                      - text: "A thermometer"
+                        feedback: >
+                          That is the measurement, not the data.
+                      - text: "A number in °C"
+                        correct: true
+                        feedback: >
+                          Yes. The number with a unit is the data.
                 explanation: >
                   Concept → measure → data: temperature in Eindhoven → thermometer →
                   a number with a unit.
               - prompt: >
                   Survey: you want to know how long each participant spends on
-                  social media per day. Which chain is correct?
-                options:
-                  - text: "Concept: time spent on social media → Measure: survey question → Data: hours per day"
-                    correct: true
-                    feedback: >
-                      Yes. The survey question measures the concept, and the
-                      answers in hours per day are the data.
-                  - text: "Concept: survey question → Measure: social media → Data: participant"
-                    feedback: >
-                      The survey question is the measurement, not the concept. A
-                      participant is who you measure, not the data.
-                  - text: "Concept: hours per day → Measure: participant → Data: survey question"
-                    feedback: >
-                      Hours per day is the data, not the concept. The concept is
-                      the time spent on social media.
+                  social media per day. Build the chain.
+                fields:
+                  - label: "Concept"
+                    options:
+                      - text: "A survey question"
+                        feedback: >
+                          A survey question is the measurement, not the concept.
+                      - text: "Hours per day"
+                        feedback: >
+                          That is the data, not the concept.
+                      - text: "Time spent on social media"
+                        correct: true
+                        feedback: >
+                          Yes. The concept is the time spent on social media.
+                  - label: "Measure"
+                    options:
+                      - text: "Time spent on social media"
+                        feedback: >
+                          That is the concept, not the measurement.
+                      - text: "A survey question"
+                        correct: true
+                        feedback: >
+                          Yes. The survey question measures the concept.
+                      - text: "Hours per day"
+                        feedback: >
+                          That is the data, not the measurement.
+                  - label: "Data"
+                    options:
+                      - text: "A survey question"
+                        feedback: >
+                          That is the measurement, not the data.
+                      - text: "Time spent on social media"
+                        feedback: >
+                          That is the concept, not the data.
+                      - text: "Hours per day"
+                        correct: true
+                        feedback: >
+                          Yes. The answers in hours per day are the data.
                 explanation: >
                   Concept → measure → data: time spent on social media → survey
                   question → hours per day.

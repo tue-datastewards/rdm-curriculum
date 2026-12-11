@@ -157,14 +157,30 @@ milos:
           - type: quiz
             title: Test your knowledge
             questions:
-              - prompt: Which chain is correct?
-                options:
-                  - text: Concept → measure → data
-                    correct: true
-                    feedback: Yes, the measurement produces the data.
-                  - text: Data → measure → concept
-                    feedback: Try the other way round.
-                explanation: A concept is measured to produce data.
+              - prompt: Build the chain for the weather app.
+                fields:
+                  - label: Concept
+                    options:
+                      - text: Temperature in Eindhoven
+                        correct: true
+                        feedback: Yes. This is what you want to find out about.
+                      - text: A thermometer
+                        feedback: That is the measurement.
+                  - label: Measure
+                    options:
+                      - text: A thermometer
+                        correct: true
+                        feedback: Yes. It records the temperature.
+                      - text: A number in °C
+                        feedback: That is the data.
+                  - label: Data
+                    options:
+                      - text: A number in °C
+                        correct: true
+                        feedback: Yes. The measurement produces this number.
+                      - text: Temperature in Eindhoven
+                        feedback: That is the concept.
+                explanation: Concept → measure → data.
     teaching:
       teacher: Internal facilitator notes (never shown to learners).
       learner: Shown as “Your task”.
@@ -203,7 +219,7 @@ real relation picker rather than typed IDs.
     need content or at least one block;
   - weather-app blocks have unique point ids, at least one data point, and a
     representation and feedback for every data point;
-  - quiz questions have exactly one correct option, unique options, and feedback;
+  - quiz fields have exactly one correct option, unique options and feedback;
   - chain blocks have two to five steps with unique labels;
   - warnings for empty components, unlinked MILOs, uncovered CILOs, and
     resources without links.
@@ -231,11 +247,12 @@ links.
   problem. Answers are checked with per-pair feedback. The activity gets its
   own page, and completing every round checks it off.
 - **Page blocks**: a sub page can include text, a chain diagram, a clickable
-  weather-app wireframe and a multiple-choice quiz, all authored in YAML. Chain
+  weather-app wireframe and a dropdown quiz, all authored in YAML. Chain
   diagrams render as responsive step cards; the weather app asks learners to find
-  the data points among interface elements; the quiz gives per-answer feedback
-  and checks the page when every question is correct. Blocks render in order
-  after the page content and are included in printouts.
+  the data points among interface elements; the quiz asks learners to build each
+  chain from Concept, Measure and Data dropdowns, with per-field feedback, and
+  checks the page when every question is correct. Blocks render in order after
+  the page content and are included in printouts.
 - **Search** — a build-time index over published modules, sections, pages and
   activities, opened with the header button or `/`. Results respect published
   flags.

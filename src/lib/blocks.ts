@@ -32,7 +32,10 @@ export function blockText(block: PageBlock): string {
         ...block.questions.flatMap((question) => [
           question.prompt,
           question.explanation,
-          ...question.options.flatMap((option) => [option.text, option.feedback]),
+          ...question.fields.flatMap((field) => [
+            field.label,
+            ...field.options.flatMap((option) => [option.text, option.feedback]),
+          ]),
         ]),
       ].join(' ')
     case 'chain':

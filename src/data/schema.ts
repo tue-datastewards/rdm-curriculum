@@ -88,9 +88,14 @@ export const QuizOptionSchema = z.object({
   feedback: z.string().trim().default(''),
 })
 
+export const QuizFieldSchema = z.object({
+  label: z.string().trim().min(1),
+  options: z.array(QuizOptionSchema).min(2).max(4),
+})
+
 export const QuizQuestionSchema = z.object({
   prompt: z.string().trim().min(1),
-  options: z.array(QuizOptionSchema).min(2).max(4),
+  fields: z.array(QuizFieldSchema).min(2).max(4),
   explanation: z.string().trim().default(''),
 })
 
@@ -196,6 +201,7 @@ export type MatchActivity = z.infer<typeof MatchActivitySchema>
 export type WeatherPoint = z.infer<typeof WeatherPointSchema>
 export type WeatherAppBlock = z.infer<typeof WeatherAppBlockSchema>
 export type QuizOption = z.infer<typeof QuizOptionSchema>
+export type QuizField = z.infer<typeof QuizFieldSchema>
 export type QuizQuestion = z.infer<typeof QuizQuestionSchema>
 export type QuizBlock = z.infer<typeof QuizBlockSchema>
 export type MarkdownBlock = z.infer<typeof MarkdownBlockSchema>
@@ -449,35 +455,57 @@ export function validateCurriculum(curriculum: Curriculum): ValidationIssue[] {
 
         if (block.type === 'quiz') {
           block.questions.forEach((question, questionIndex) => {
-            const label = `question ${questionIndex + 1}`
-            const correct = question.options.filter((option) => option.correct).length
+            const questionLabel = `question ${questionIndex + 1}`
 
-            if (correct !== 1) {
+            for (const label of duplicateTexts(question.fields, (field) => field.label)) {
               issues.push({
                 severity: 'error',
-                code: 'quiz-correct-option',
-                message: `Quiz ${label} has ${correct} correct options; exactly one is required.`,
+                code: 'quiz-duplicate-field',
+                message: `Quiz ${questionLabel} repeats the field "${label}".`,
                 where: pageWhere,
               })
             }
 
-            for (const text of duplicateTexts(question.options, (option) => option.text)) {
-              issues.push({
-                severity: 'error',
-                code: 'quiz-duplicate-option',
-                message: `Quiz ${label} repeats the option "${text}".`,
-                where: pageWhere,
-              })
-            }
+            question.fields.forEach((field, fieldIndex) => {
+              const fieldLabel = field.label || `field ${fieldIndex + 1}`
+              const correct = field.options.filter((option) => option.correct).length
 
-            const missingFeedback = question.options.filter(
-              (option) => !option.feedback.trim(),
-            ).length
-            if (!question.explanation.trim() && missingFeedback > 0) {
+              if (correct !== 1) {
+                issues.push({
+                  severity: 'error',
+                  code: 'quiz-correct-option',
+                  message: `Quiz ${questionLabel}, ${fieldLabel}, has ${correct} correct options; exactly one is required.`,
+                  where: pageWhere,
+                })
+              }
+
+              for (const text of duplicateTexts(field.options, (option) => option.text)) {
+                issues.push({
+                  severity: 'error',
+                  code: 'quiz-duplicate-option',
+                  message: `Quiz ${questionLabel}, ${fieldLabel}, repeats the option "${text}".`,
+                  where: pageWhere,
+                })
+              }
+
+              const missingFeedback = field.options.filter(
+                (option) => !option.feedback.trim(),
+              ).length
+              if (missingFeedback > 0) {
+                issues.push({
+                  severity: 'warning',
+                  code: 'quiz-field-missing-feedback',
+                  message: `Quiz ${questionLabel}, ${fieldLabel}, has ${missingFeedback} option(s) without feedback.`,
+                  where: pageWhere,
+                })
+              }
+            })
+
+            if (!question.explanation.trim()) {
               issues.push({
                 severity: 'warning',
-                code: 'quiz-missing-feedback',
-                message: `Quiz ${label} has no explanation and ${missingFeedback} option(s) without feedback.`,
+                code: 'quiz-missing-explanation',
+                message: `Quiz ${questionLabel} has no explanation.`,
                 where: pageWhere,
               })
             }

@@ -111,9 +111,10 @@ interactive sections.
   Every data point needs a **Representation** (number, text, symbol or
   date/time) and **Feedback**. Use **Large text** for the temperature and
   weather symbol.
-- **Multiple-choice quiz**: add one or more questions, two to four options
-  each, and mark exactly one option correct. **Feedback** is shown for the
-  chosen option; the **Explanation** is shown after a correct answer.
+- **Quiz**: add one or more questions. Each question has two to four dropdown
+  fields, such as Concept, Measure and Data. Give each field a label, two to four
+  options, and exactly one correct option. **Feedback** is shown for each field
+  after checking; the **Explanation** is shown once every field is correct.
 
 The weather app is complete when the learner has found every data point. The
 quiz checks the page automatically once every question is correct. Learners can
@@ -179,8 +180,8 @@ Before switching a module or section to published:
 - [ ] The module has a learner summary and a duration.
 - [ ] Every published section has content and a task or activity.
 - [ ] Matching activities have short cards and an explanation for every pair.
-- [ ] Page blocks give feedback for every point or option, each quiz question
-      has exactly one correct answer, and chain steps have unique labels.
+- [ ] Page blocks give feedback for every point or option, each quiz field has
+      exactly one correct option, and chain steps have unique labels.
 - [ ] Resources that learners need have working URLs.
 - [ ] The learner title and statement read naturally, without internal jargon.
 - [ ] No “TBD”, “still looking for”, or notes to colleagues remain in learner text.

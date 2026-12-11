@@ -264,7 +264,7 @@ content:
                         - name: weather-app
                           label: Weather app (clickable data points)
                         - name: quiz
-                          label: Multiple-choice quiz
+                          label: Quiz (dropdown fields)
                         - name: chain
                           label: Chain (process diagram)
                   - name: content
@@ -383,31 +383,44 @@ content:
                         label: Question
                         type: text
                         required: true
-                      - name: options
-                        label: Answer options
+                      - name: fields
+                        label: Dropdown fields
                         type: object
                         list:
                           collapsible:
                             collapsed: true
-                            summary: "{fields.text}"
+                            summary: "{fields.label}"
                         fields:
-                          - name: text
-                            label: Option
+                          - name: label
+                            label: Field label
                             type: string
                             required: true
-                          - name: correct
-                            label: Correct answer
-                            type: boolean
-                            default: false
-                            description: Exactly one option per question should be correct.
-                          - name: feedback
-                            label: Feedback
-                            type: text
-                            description: Shown when the learner chooses this option.
+                            description: For example Concept, Measure or Data.
+                          - name: options
+                            label: Options
+                            type: object
+                            list:
+                              collapsible:
+                                collapsed: true
+                                summary: "{fields.text}"
+                            fields:
+                              - name: text
+                                label: Option
+                                type: string
+                                required: true
+                              - name: correct
+                                label: Correct answer
+                                type: boolean
+                                default: false
+                                description: Exactly one option per field should be correct.
+                              - name: feedback
+                                label: Feedback
+                                type: text
+                                description: Shown when the learner chooses this option.
                       - name: explanation
                         label: Explanation
                         type: text
-                        description: Shown after a correct answer.
+                        description: Shown after all fields are correct.
           - name: teaching
             label: Teaching-learning strategies
             type: object
