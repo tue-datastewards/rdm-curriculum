@@ -261,6 +261,8 @@ content:
                       values:
                         - name: markdown
                           label: Text (Markdown)
+                        - name: video
+                          label: Video (embedded player)
                         - name: weather-app
                           label: Weather app (clickable data points)
                         - name: quiz
@@ -274,7 +276,11 @@ content:
                   - name: title
                     label: Title
                     type: string
-                    description: Used by a weather app or quiz block.
+                    description: Used by a video, weather app or quiz block. For a video it is also the accessible title and caption.
+                  - name: src
+                    label: Video URL
+                    type: string
+                    description: Used by a video block. Paste the embed URL from the iframe src, not the full iframe HTML.
                   - name: label
                     label: Accessible label
                     type: string

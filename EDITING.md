@@ -82,7 +82,7 @@ For each sub page, fill in:
 - **Page title**
 - **Summary** — optional one-line description shown in the section page list
 - **Page content** — Markdown
-- **Page blocks**: optional text, chain, weather app or quiz; see below
+- **Page blocks**: optional text, video, chain, weather app or quiz; see below
 - **Page sources**: optional citations shown at the bottom of the page
 - **Published to learners** — only when the page is ready
 
@@ -102,6 +102,9 @@ interactive sections.
 
 - **Text**: a Markdown block, for example the explanation between a weather app
   and a quiz.
+- **Video**: an embedded video player. Paste the embed URL from the platform's
+  iframe `src` into **Video URL** — do not paste the full iframe HTML. **Title**
+  is shown as a caption and used as the player's accessible title.
 - **Chain**: a sequence of two to five steps, such as
   something in the world → recorded → representation. Give the diagram an
   **Accessible label**, then add a **Step label** and optional **Note** for each

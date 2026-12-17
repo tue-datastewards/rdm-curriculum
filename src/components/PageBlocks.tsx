@@ -2,6 +2,7 @@ import type { MiloPage } from '../data/schema'
 import { ChainBlock } from './ChainBlock'
 import { Markdown } from './Markdown'
 import { QuizBlock } from './QuizBlock'
+import { VideoBlock } from './VideoBlock'
 import { WeatherAppBlock } from './WeatherAppBlock'
 
 export function PageBlocks({
@@ -23,6 +24,8 @@ export function PageBlocks({
                 <Markdown>{block.content}</Markdown>
               </div>
             )
+          case 'video':
+            return <VideoBlock key={index} block={block} />
           case 'weather-app':
             return <WeatherAppBlock key={index} block={block} />
           case 'quiz':

@@ -112,6 +112,12 @@ export const MarkdownBlockSchema = z.object({
   content: z.string().trim().min(1),
 })
 
+export const VideoBlockSchema = z.object({
+  type: z.literal('video'),
+  title: z.string().trim().min(1),
+  src: httpUrl,
+})
+
 export const ChainStepSchema = z.object({
   label: z.string().trim().min(1),
   note: z.string().trim().default(''),
@@ -125,6 +131,7 @@ export const ChainBlockSchema = z.object({
 
 export const PageBlockSchema = z.discriminatedUnion('type', [
   MarkdownBlockSchema,
+  VideoBlockSchema,
   WeatherAppBlockSchema,
   QuizBlockSchema,
   ChainBlockSchema,
@@ -206,6 +213,7 @@ export type QuizField = z.infer<typeof QuizFieldSchema>
 export type QuizQuestion = z.infer<typeof QuizQuestionSchema>
 export type QuizBlock = z.infer<typeof QuizBlockSchema>
 export type MarkdownBlock = z.infer<typeof MarkdownBlockSchema>
+export type VideoBlock = z.infer<typeof VideoBlockSchema>
 export type ChainStep = z.infer<typeof ChainStepSchema>
 export type ChainBlock = z.infer<typeof ChainBlockSchema>
 export type PageBlock = z.infer<typeof PageBlockSchema>

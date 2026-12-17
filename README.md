@@ -225,6 +225,7 @@ real relation picker rather than typed IDs.
     representation and feedback for every data point;
   - quiz fields have exactly one correct option, unique options and feedback;
   - chain blocks have two to five steps with unique labels;
+  - video blocks have a title and an http(s) embed URL;
   - warnings for empty components, unlinked MILOs, uncovered CILOs, and
     resources without links.
 
@@ -250,8 +251,10 @@ links.
   YAML. Learners drag a practice onto a problem, or tap a practice and then a
   problem. Answers are checked with per-pair feedback. The activity gets its
   own page, and completing every round checks it off.
-- **Page blocks**: a sub page can include text, a chain diagram, a clickable
-  weather-app wireframe and a dropdown quiz, all authored in YAML. Chain
+- **Page blocks**: a sub page can include text, an embedded video, a chain
+  diagram, a clickable weather-app wireframe and a dropdown quiz, all authored
+  in YAML. Video players scale to the content width and show their title as a
+  caption. Chain
   diagrams render as responsive step cards; the weather app asks learners to find
   the data points among interface elements; the quiz asks learners to build each
   chain from Concept, Measure and Data dropdowns, with per-field feedback, and
