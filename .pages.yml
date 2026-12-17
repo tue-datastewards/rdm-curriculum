@@ -261,6 +261,8 @@ content:
                       values:
                         - name: markdown
                           label: Text (Markdown)
+                        - name: video
+                          label: Video (embedded player)
                         - name: weather-app
                           label: Weather app (clickable data points)
                         - name: quiz
@@ -274,7 +276,11 @@ content:
                   - name: title
                     label: Title
                     type: string
-                    description: Used by a weather app or quiz block.
+                    description: Used by a video, weather app or quiz block. For a video it is also the accessible title and caption.
+                  - name: src
+                    label: Video URL
+                    type: string
+                    description: Used by a video block. Paste the embed URL from the iframe src, not the full iframe HTML. Checkpoints require a PeerTube embed URL.
                   - name: label
                     label: Accessible label
                     type: string
@@ -421,6 +427,48 @@ content:
                         label: Explanation
                         type: text
                         description: Shown after all fields are correct.
+                  - name: checkpoints
+                    label: Video checkpoints
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{fields.at}s — {fields.prompt}"
+                    fields:
+                      - name: at
+                        label: Time (seconds)
+                        type: number
+                        required: true
+                        description: Pause the video at this many seconds from the start and show the question. Checkpoints must be in increasing time order.
+                      - name: prompt
+                        label: Question
+                        type: text
+                        required: true
+                      - name: options
+                        label: Answer options
+                        type: object
+                        list:
+                          collapsible:
+                            collapsed: true
+                            summary: "{fields.text}"
+                        fields:
+                          - name: text
+                            label: Option
+                            type: string
+                            required: true
+                          - name: correct
+                            label: Best answer
+                            type: boolean
+                            default: false
+                            description: Exactly one option per question should be the best answer.
+                          - name: feedback
+                            label: Feedback
+                            type: text
+                            description: Shown when the learner checks this option.
+                      - name: explanation
+                        label: Explanation
+                        type: text
+                        description: Shown after the learner checks an answer.
               - name: sources
                 label: Page sources
                 type: object

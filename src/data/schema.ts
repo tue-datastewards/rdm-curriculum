@@ -112,6 +112,26 @@ export const MarkdownBlockSchema = z.object({
   content: z.string().trim().min(1),
 })
 
+export const VideoCheckpointOptionSchema = z.object({
+  text: z.string().trim().min(1),
+  correct: z.boolean().default(false),
+  feedback: z.string().trim().default(''),
+})
+
+export const VideoCheckpointSchema = z.object({
+  at: z.number().nonnegative(),
+  prompt: z.string().trim().min(1),
+  options: z.array(VideoCheckpointOptionSchema).min(2).max(5),
+  explanation: z.string().trim().default(''),
+})
+
+export const VideoBlockSchema = z.object({
+  type: z.literal('video'),
+  title: z.string().trim().min(1),
+  src: httpUrl,
+  checkpoints: z.array(VideoCheckpointSchema).default([]),
+})
+
 export const ChainStepSchema = z.object({
   label: z.string().trim().min(1),
   note: z.string().trim().default(''),
@@ -125,6 +145,7 @@ export const ChainBlockSchema = z.object({
 
 export const PageBlockSchema = z.discriminatedUnion('type', [
   MarkdownBlockSchema,
+  VideoBlockSchema,
   WeatherAppBlockSchema,
   QuizBlockSchema,
   ChainBlockSchema,
@@ -206,6 +227,9 @@ export type QuizField = z.infer<typeof QuizFieldSchema>
 export type QuizQuestion = z.infer<typeof QuizQuestionSchema>
 export type QuizBlock = z.infer<typeof QuizBlockSchema>
 export type MarkdownBlock = z.infer<typeof MarkdownBlockSchema>
+export type VideoCheckpointOption = z.infer<typeof VideoCheckpointOptionSchema>
+export type VideoCheckpoint = z.infer<typeof VideoCheckpointSchema>
+export type VideoBlock = z.infer<typeof VideoBlockSchema>
 export type ChainStep = z.infer<typeof ChainStepSchema>
 export type ChainBlock = z.infer<typeof ChainBlockSchema>
 export type PageBlock = z.infer<typeof PageBlockSchema>
@@ -522,6 +546,69 @@ export function validateCurriculum(curriculum: Curriculum): ValidationIssue[] {
               where: pageWhere,
             })
           }
+        }
+
+        if (block.type === 'video' && block.checkpoints.length > 0) {
+          block.checkpoints.forEach((checkpoint, checkpointIndex) => {
+            const checkpointLabel = `checkpoint ${checkpointIndex + 1}`
+
+            if (
+              checkpointIndex > 0 &&
+              checkpoint.at <= block.checkpoints[checkpointIndex - 1].at
+            ) {
+              issues.push({
+                severity: 'error',
+                code: 'video-checkpoint-order',
+                message: `Video ${checkpointLabel} must be placed after checkpoint ${checkpointIndex} (timestamps must increase).`,
+                where: pageWhere,
+              })
+            }
+
+            const correct = checkpoint.options.filter(
+              (option) => option.correct,
+            ).length
+            if (correct !== 1) {
+              issues.push({
+                severity: 'error',
+                code: 'video-correct-option',
+                message: `Video ${checkpointLabel} has ${correct} correct options; exactly one is required.`,
+                where: pageWhere,
+              })
+            }
+
+            for (const text of duplicateTexts(
+              checkpoint.options,
+              (option) => option.text,
+            )) {
+              issues.push({
+                severity: 'error',
+                code: 'video-duplicate-option',
+                message: `Video ${checkpointLabel} repeats the option "${text}".`,
+                where: pageWhere,
+              })
+            }
+
+            const missingFeedback = checkpoint.options.filter(
+              (option) => !option.feedback.trim(),
+            ).length
+            if (missingFeedback > 0) {
+              issues.push({
+                severity: 'warning',
+                code: 'video-missing-feedback',
+                message: `Video ${checkpointLabel} has ${missingFeedback} option(s) without feedback.`,
+                where: pageWhere,
+              })
+            }
+
+            if (!checkpoint.explanation.trim()) {
+              issues.push({
+                severity: 'warning',
+                code: 'video-missing-explanation',
+                message: `Video ${checkpointLabel} has no explanation.`,
+                where: pageWhere,
+              })
+            }
+          })
         }
       }
 

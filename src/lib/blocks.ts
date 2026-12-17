@@ -38,6 +38,18 @@ export function blockText(block: PageBlock): string {
           ]),
         ]),
       ].join(' ')
+    case 'video':
+      return [
+        block.title,
+        ...block.checkpoints.flatMap((checkpoint) => [
+          checkpoint.prompt,
+          checkpoint.explanation,
+          ...checkpoint.options.flatMap((option) => [
+            option.text,
+            option.feedback,
+          ]),
+        ]),
+      ].join(' ')
     case 'chain':
       return [
         block.label,
