@@ -90,6 +90,32 @@ export function HomePage() {
         </div>
       </section>
 
+      <section aria-labelledby="modules-heading" className="border-t border-rule bg-paper">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="rdm-label text-brand">Modules</p>
+              <h2 id="modules-heading" className="rdm-title mt-3">
+                Work through the course
+              </h2>
+            </div>
+            <Link
+              to="/modules"
+              className="inline-flex items-center gap-1 text-sm font-bold text-brand hover:underline"
+            >
+              All modules
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-10 border-b border-rule">
+            {modules.map((module) => (
+              <ModuleRow key={module.id} module={module} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="outcomes-heading" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
         <p className="rdm-label text-brand">Course outcomes</p>
         <h2 id="outcomes-heading" className="rdm-title mt-3 max-w-2xl">
@@ -136,32 +162,6 @@ export function HomePage() {
             )
           })}
         </ol>
-      </section>
-
-      <section aria-labelledby="modules-heading" className="border-t border-rule bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="rdm-label text-brand">Modules</p>
-              <h2 id="modules-heading" className="rdm-title mt-3">
-                Work through the course
-              </h2>
-            </div>
-            <Link
-              to="/modules"
-              className="inline-flex items-center gap-1 text-sm font-bold text-brand hover:underline"
-            >
-              All modules
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-10 border-b border-rule">
-            {modules.map((module) => (
-              <ModuleRow key={module.id} module={module} />
-            ))}
-          </div>
-        </div>
       </section>
 
       <section aria-labelledby="how-heading" className="bg-wash">
