@@ -12,6 +12,20 @@ export function Markdown({ children }: { children: string }) {
               <table {...props} />
             </div>
           ),
+          a: ({ node, href, children, ...props }) => {
+            const external = href?.startsWith('http://') || href?.startsWith('https://')
+            return (
+              <a
+                {...props}
+                href={href}
+                {...(external
+                  ? { target: '_blank', rel: 'noreferrer' }
+                  : {})}
+              >
+                {children}
+              </a>
+            )
+          },
         }}
       >
         {children}
