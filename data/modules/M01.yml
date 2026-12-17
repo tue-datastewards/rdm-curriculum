@@ -374,7 +374,7 @@ milos:
         summary: "How a living data management plan records your data decisions."
         published: true
         content: |
-          A data management plan (DMP) is more than a bureaucratic document — it records the decisions you have made about your data and the ones you still need to make. It is not a prediction: start with what you know and revisit the plan as the project develops.
+          A data management plan (DMP) is a living document that describes how research data will be managed during and after the project. It records the decisions you have made about your data and the ones you still need to make. Start with what you know and revisit the plan as the project develops.
     teaching:
       teacher: >
         Prepare learning materials about defining research data and research
