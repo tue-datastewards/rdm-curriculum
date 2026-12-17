@@ -14,10 +14,12 @@ prerequisites: Any experience in doing academic research, such as a research
 published: true
 milos:
   - id: M01.A
-    statement: Explain the purpose and benefits of a Data Management Plan throughout
+    statement:
+      Explain the purpose and benefits of a Data Management Plan throughout
       the research data lifecycle.
     learnerTitle: Why data management matters
-    learnerStatement: Explain how a data management plan helps you before, during
+    learnerStatement:
+      Explain how a data management plan helps you before, during
       and after your project.
     phase: in-session
     status: complete
@@ -31,7 +33,8 @@ milos:
     pages:
       - slug: what-counts-as-data
         title: "What counts as data"
-        summary: "Data is anything you use as evidence. Find it in a weather app,
+        summary:
+          "Data is anything you use as evidence. Find it in a weather app,
           then trace how something in the world becomes data."
         published: true
         content: |
@@ -282,30 +285,30 @@ milos:
           - label: "Understanding Metadata: Unit 1.1 What is research data?"
             url: https://closer-cohorts.github.io/understanding-metadata/introduction/1.1%20Research%20data/
             note: Conceptual inspiration for this page. The wording, examples and wireframe here are original.
-      - slug: what-data-management-covers
-        title: "What data management covers"
-        summary: "Research data management is how you collect, organise, document, store, share and preserve data during a project and after it ends."
+      - slug: why-manage-research-data-well
+        title: "Why manage research data well"
+        summary: "What research data management covers, why it matters, and what unclear files or missing context cost."
         published: true
-        content: |
-          Research data management is how you **collect, organise, document, store, share and preserve** data during a project and after it ends. The decisions look different at each stage, but they are the same decisions: before you collect, while you work, and when the project closes.
-      - slug: why-manage-it-well
-        title: "Why manage it well"
-        summary: "Three reasons to manage data well: public good, obligations, and future you."
-        published: true
-        content: |
-          There are three common reasons to manage data well:
+        blocks:
+          - type: markdown
+            content: |
+              Why should we manage research data well? Think about this question while watching this video below:
+          - type: video
+            title: "Data Sharing and Management SNAFU by Karen Hanson, Alisa Surkis, and Karen Yacobucci"
+            src: "https://video.edu.nl/videos/embed/kHrff1vdGsfu5DriDjHgaQ"
+          - type: markdown
+            content: |
+              Research data management is how you **collect, organise, document, store, share and preserve** data during a project and after it ends. The decisions look different at each stage, but they are the same decisions: before you collect, while you work, and when the project closes.
 
-          - **Public good** — well-managed data can be reused by other researchers, and reuse avoids repeating costly data collection.
-          - **Obligations** — the [TU/e RDM Policy](https://doi.org/10.5281/zenodo.15309046), funders, publishers and the Netherlands Code of Conduct for Research Integrity all expect it. Personal data brings legal obligations too.
-          - **Future you** — you will be the first person who needs to understand your files six months from now. The same goes for your successor, your collaborators and reviewers.
+              There are three common reasons to manage data well:
 
-          Good management also protects data from loss and corruption, makes verification and reproducibility possible, and gives data the status of a research output in its own right.
-      - slug: what-it-costs-when-you-dont-plan
-        title: "What it costs when you don't plan"
-        summary: "Most data problems are ordinary, and unclear files or missing context cost time in every project."
-        published: true
-        content: |
-          Most data problems are ordinary: a lost laptop, a departing PhD candidate, a folder full of `final_v7.xlsx`. Estimates of time lost to clearing up data problems vary widely — some claims that researchers spend 80% of their time on data handling are overstated, but conservative estimates still put it at 40–50%. The exact number matters less than the pattern: unclear file names, undocumented steps and missing context cost time in every project.
+              - **Public good** — well-managed data can be reused by other researchers, and reuse avoids repeating costly data collection.
+              - **Obligations** — the [TU/e RDM Policy](https://doi.org/10.5281/zenodo.15309046), funders, publishers and the Netherlands Code of Conduct for Research Integrity all expect it. Personal data brings legal obligations too.
+              - **Future you** — you will be the first person who needs to understand your files six months from now. The same goes for your successor, your collaborators and reviewers.
+
+              Most data problems are ordinary: a lost laptop, a departing PhD candidate, a folder full of `final_v7.xlsx`. Estimates of time lost to clearing up data problems vary widely — some claims that researchers spend 80% of their time on data handling are overstated, but conservative estimates still put it at 40–50%. The exact number matters less than the pattern: unclear file names, undocumented steps and missing context cost time in every project.
+
+              Good management protects data from loss and corruption, makes verification and reproducibility possible, and gives data the status of a research output in its own right.
       - slug: data-management-plan
         title: "Data Management Plan"
         summary: "A data management plan is how you avoid those problems."
@@ -506,7 +509,8 @@ milos:
       Formative quiz (true or false), for example "Does TU/e have a data policy?" and "Can you opt out of funder requirements?".
 
       Then write down one obligation from each stage of your project and who can help you meet it.
-    notes: "CILO mapping was blank in the revised matrix and is inferred from the
+    notes:
+      "CILO mapping was blank in the revised matrix and is inferred from the
       previous version (CLO2, CLO3). Content newly written for this revision from
       the source outline and the Data Stewardship Knowledgebase (CC BY 4.0).
       TU/e-specific requirements still need confirmation by the curriculum team.
@@ -515,7 +519,8 @@ milos:
     statement: Review a Data Management Plan for completeness, consistency, and
       alignment with project requirements.
     learnerTitle: Reviewing a data management plan
-    learnerStatement: Check a DMP for completeness, consistency and alignment with
+    learnerStatement:
+      Check a DMP for completeness, consistency and alignment with
       your project's requirements.
     phase: in-session
     status: migrated
@@ -567,7 +572,8 @@ milos:
       Peer review: give feedback on another participant's DMP using the rubric
       (compliant, transparent, reproducible). Use the feedback you receive to
       improve your own plan.
-    notes: Migrated from the 2026-08-14 matrix (row "D. Review a DMP") and matched
+    notes:
+      Migrated from the 2026-08-14 matrix (row "D. Review a DMP") and matched
       to this revised MILO. The review checklist and red flags were added for
       this revision.
   - id: M01.D
@@ -627,6 +633,7 @@ milos:
       Submit your DMP in Research Cockpit. The matching exercise and your
       personal reflection are formative: they help you see which topics to
       explore next.
-    notes: Migrated from the 2026-08-14 matrix (row "C. Create a DMP") and matched
+    notes:
+      Migrated from the 2026-08-14 matrix (row "C. Create a DMP") and matched
       to this revised MILO. The question prompts, including the 3-2-1 backup rule
       of thumb, were added for this revision.
