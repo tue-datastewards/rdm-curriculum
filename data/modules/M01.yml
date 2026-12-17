@@ -287,7 +287,7 @@ milos:
             note: Conceptual inspiration for this page. The wording, examples and wireframe here are original.
       - slug: why-manage-research-data-well
         title: "Why manage research data well"
-        summary: "What research data management covers, why it matters, and what unclear files or missing context cost."
+        summary: "What research data management covers and why it matters."
         published: true
         blocks:
           - type: markdown
@@ -353,23 +353,28 @@ milos:
                 explanation: "Transferring a file is not the same as enabling reuse. Reuse depends on documentation, sustainable formats, metadata and clear context."
           - type: markdown
             content: |
-              Research data management is how you **collect, organise, document, store, share and preserve** data during a project and after it ends. The decisions look different at each stage, but they are the same decisions: before you collect, while you work, and when the project closes.
+              ### What is research data management?
+
+              Research data management is how you **collect, organise, document, store, share and preserve** data during a project and after it ends. Research data management practices cover the entire [research data lifecycle](https://rdm.tue.nl/docs/intro/rdl/).
+
+              ### Reasons for managing it well
 
               There are three common reasons to manage data well:
 
-              - **Public good** — well-managed data can be reused by other researchers, and reuse avoids repeating costly data collection.
+              - **For the research community** — well-managed data can be reused by other researchers, and reuse avoids repeating costly data collection.
               - **Obligations** — the [TU/e RDM Policy](https://doi.org/10.5281/zenodo.15309046), funders, publishers and the Netherlands Code of Conduct for Research Integrity all expect it. Personal data brings legal obligations too.
-              - **Future you** — you will be the first person who needs to understand your files six months from now. The same goes for your successor, your collaborators and reviewers.
+              - **For you in the future** — you will be the first person who needs to understand your files six months from now. The same goes for your successor, your collaborators and reviewers.
 
-              Most data problems are ordinary: a lost laptop, a departing PhD candidate, a folder full of `final_v7.xlsx`. Estimates of time lost to clearing up data problems vary widely — some claims that researchers spend 80% of their time on data handling are overstated, but conservative estimates still put it at 40–50%. The exact number matters less than the pattern: unclear file names, undocumented steps and missing context cost time in every project.
+              Good management protects data from loss and corruption and makes verification and reproducibility possible.
 
-              Good management protects data from loss and corruption, makes verification and reproducibility possible, and gives data the status of a research output in its own right.
+              So how can you manage data well? It starts with planning: a data management plan (DMP).
+
       - slug: data-management-plan
         title: "Data Management Plan"
-        summary: "A data management plan is how you avoid those problems."
+        summary: "How a living data management plan records your data decisions."
         published: true
         content: |
-          A data management plan is how you avoid those problems. It is more than a bureaucratic document — it records the decisions you have made about your data and the ones you still need to make. It is not a prediction: start with what you know and revisit the plan as the project develops.
+          A data management plan (DMP) is more than a bureaucratic document — it records the decisions you have made about your data and the ones you still need to make. It is not a prediction: start with what you know and revisit the plan as the project develops.
     teaching:
       teacher: >
         Prepare learning materials about defining research data and research
