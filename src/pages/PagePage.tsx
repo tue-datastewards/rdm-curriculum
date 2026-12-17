@@ -243,7 +243,7 @@ function PagePageContent({
 
             <PageBlocks
               page={page}
-              onQuizComplete={() =>
+              onComplete={() =>
                 progressActions.setPage(
                   module.id,
                   sectionId,

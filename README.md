@@ -225,7 +225,9 @@ real relation picker rather than typed IDs.
     representation and feedback for every data point;
   - quiz fields have exactly one correct option, unique options and feedback;
   - chain blocks have two to five steps with unique labels;
-  - video blocks have a title and an http(s) embed URL;
+  - video blocks have a title and an http(s) embed URL; video checkpoints have
+    increasing timestamps, unique options, exactly one best answer, and
+    feedback and an explanation;
   - warnings for empty components, unlinked MILOs, uncovered CILOs, and
     resources without links.
 
@@ -254,7 +256,19 @@ links.
 - **Page blocks**: a sub page can include text, an embedded video, a chain
   diagram, a clickable weather-app wireframe and a dropdown quiz, all authored
   in YAML. Video players scale to the content width and show their title as a
-  caption. Chain
+  caption. A video can add timed multiple-choice checkpoints through the
+  PeerTube embed API: the player pauses at each timestamp, shows the question
+  in a card below the player with per-option feedback, and marks the page done
+  once every checkpoint has been answered. A **Continue without answering**
+  action skips the current checkpoint for the visit without completing it; it
+  stays pending on the marker rail and can be reopened by clicking its marker.
+  Interactive answer options are
+  shuffled per visit while correctness follows the authored best answer. A marker rail below the video shows
+  checkpoint positions and answered state and can jump to a checkpoint; the
+  video remains freely navigable while a question is open, and navigating to
+  another unanswered checkpoint switches the question card. A collapsed list of
+  all checkpoint questions is always available below the player, and opens
+  automatically if the API is unavailable. Chain
   diagrams render as responsive step cards; the weather app asks learners to find
   the data points among interface elements; the quiz asks learners to build each
   chain from Concept, Measure and Data dropdowns, with per-field feedback, and

@@ -104,7 +104,25 @@ interactive sections.
   and a quiz.
 - **Video**: an embedded video player. Paste the embed URL from the platform's
   iframe `src` into **Video URL** — do not paste the full iframe HTML. **Title**
-  is shown as a caption and used as the player's accessible title.
+  is shown as a caption and used as the player's accessible title. A video can
+  also have timed **Video checkpoints**: at each **Time (seconds)** the video
+  pauses and shows a multiple-choice question in a card below the player; a
+  marker rail under the video shows where checkpoints fall and lets learners
+  jump to them. The video controls stay usable while a question is open, and
+  the card remains until the learner continues; jumping to or crossing another
+  unanswered checkpoint switches the card to that question. Add a **Question**, two to five
+  **Answer options** with exactly one marked **Best answer**, option
+  **Feedback** for each option, and an **Explanation**. Put checkpoints in
+  increasing time order. Checkpoints need a PeerTube embed URL; with other
+  providers the video plays without pausing and the questions are listed below
+  it. A collapsed “Questions in this video” list is always available below the
+  player and opens automatically if the player API is unavailable. Learners can
+  choose an answer, check it, and retry or continue, or use **Continue without
+  answering** to skip a checkpoint for the visit; skipped checkpoints stay
+  pending and do not count toward completion. Answering every checkpoint marks
+  the page done. Answered checkpoints are kept only for the current visit.
+  Interactive answer options are shuffled for each visit; the static list and
+  print view keep the authored order.
 - **Chain**: a sequence of two to five steps, such as
   something in the world → recorded → representation. Give the diagram an
   **Accessible label**, then add a **Step label** and optional **Note** for each

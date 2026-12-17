@@ -296,6 +296,61 @@ milos:
           - type: video
             title: "Data Sharing and Management SNAFU by Karen Hanson, Alisa Surkis, and Karen Yacobucci"
             src: "https://video.edu.nl/videos/embed/kHrff1vdGsfu5DriDjHgaQ"
+            checkpoints:
+              - at: 80
+                prompt: "The data are on a USB drive in an unlabelled box among many boxes after a move. What would have been the best solution?"
+                options:
+                  - text: "Deposit the data in a trusted data repository, which preserves the files and makes them findable and citable."
+                    correct: true
+                    feedback: "Yes — a trusted repository provides managed storage, backups, preservation and a persistent identifier, rather than relying on one person's home."
+                  - text: "Label the drive, keep an inventory of where data are stored, and back up the data in a separate location."
+                    feedback: "Good local practice and a big improvement, but it still relies on one person's household setup; a repository handles preservation and access more reliably."
+                  - text: "Password-protect the USB drive and keep it in a locked drawer at home."
+                    feedback: "This improves security but does nothing about findability or the risk of losing the data."
+                  - text: "Copy the files onto a second USB drive and keep both drives in the same box."
+                    feedback: "A second copy in the same box is still unlabelled and would be lost together with the first."
+                  - text: "Give the drive to a colleague to look after, so someone else knows where it is."
+                    feedback: "This shifts responsibility without creating an inventory, labels or a reliable backup arrangement."
+                explanation: "A trusted repository addresses storage, preservation and findability together. Local labelling, an inventory and backups are useful safeguards, but they still leave the data dependent on one person."
+              - at: 152
+                prompt: "The data are stored in a format that requires Cytosynth, software whose company went bankrupt in 2007. What would have been the best solution?"
+                options:
+                  - text: "Export the data to an open, well-documented format and record the software and version used."
+                    correct: true
+                    feedback: "Yes — an open format others can read, plus a note of the software used, avoids dependence on one vanished product."
+                  - text: "Keep a copy of the Cytosynth installer with the data so future users can reinstall it."
+                    feedback: "This still depends on obsolete proprietary software, old operating systems and licence availability."
+                  - text: "Compress the data files into an archive and protect them with a strong password."
+                    feedback: "Compression and passwords protect files but do not make a proprietary format readable in future."
+                  - text: "Print the data and store the paper copy alongside the USB drive."
+                    feedback: "A paper printout is not practical for analysis and still does not make the original files usable."
+                explanation: "Long-term access depends on formats others can open. Prefer open, documented formats, record the software and version, and plan to migrate before tools disappear."
+              - at: 240
+                prompt: "The fields are named SAM1, SAM2 and so on, the article does not explain them, and the owner has forgotten what they mean. What would have been the best solution?"
+                options:
+                  - text: "Create a data dictionary or codebook defining each variable, its units and its allowed values."
+                    correct: true
+                    feedback: "Yes — documentation that travels with the data lets others interpret it without needing to contact the creators."
+                  - text: "Rename the fields to descriptive names once the analysis is finished."
+                    feedback: "Descriptive names help, but they do not record units, allowed values or how each variable was measured."
+                  - text: "List the co-authors in the article so readers can contact them to ask what the fields mean."
+                    feedback: "This relies on people remaining reachable and remembering, which the video shows is unreliable."
+                  - text: "Ask the co-author to email an explanation and keep it in the project inbox."
+                    feedback: "An email is easy to lose and not attached to the dataset; documentation should be stored with the data."
+                explanation: "Cryptic variable names are not self-explanatory. A README or data dictionary should accompany the data so that others can interpret and reuse it."
+              - at: 266
+                prompt: "Dr. Benign finally receives the data but concludes she cannot use them. Which action would best have made the shared data reusable?"
+                options:
+                  - text: "Document the variables, file formats and required software so the files can be understood without contacting the authors."
+                    correct: true
+                    feedback: "Yes — documentation and sustainable formats let someone else understand and use the data independently."
+                  - text: "Send a second copy of the data on another USB drive to a colleague."
+                    feedback: "Duplicating the files protects against loss but does not solve unreadable formats or undocumented fields."
+                  - text: "Attach the raw data files as supplementary material to the published article."
+                    feedback: "Sharing raw files without documentation, context or a suitable format still leaves them hard to reuse."
+                  - text: "Apply an open licence allowing anyone to redistribute the files."
+                    feedback: "An open licence gives legal permission to reuse, but it does not make undocumented or unreadable data understandable."
+                explanation: "Transferring a file is not the same as enabling reuse. Reuse depends on documentation, sustainable formats, metadata and clear context."
           - type: markdown
             content: |
               Research data management is how you **collect, organise, document, store, share and preserve** data during a project and after it ends. The decisions look different at each stage, but they are the same decisions: before you collect, while you work, and when the project closes.
