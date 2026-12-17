@@ -364,7 +364,10 @@ export function VideoBlock({
                       setSelected(optionIndex)
                       setChecked(false)
                     }}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--rdm-purple)]"
+                    className={cn(
+                      'mt-0.5 h-4 w-4 shrink-0 accent-[var(--rdm-purple)]',
+                      checked ? 'cursor-default' : 'cursor-pointer',
+                    )}
                   />
                   <span>{option.text}</span>
                 </label>
@@ -488,6 +491,12 @@ function CheckpointRail({
     return 'not answered'
   }
 
+  const fallbackDuration = Math.max(
+    checkpoints[checkpoints.length - 1]?.at ?? 1,
+    1,
+  )
+  const trackDuration = duration && duration > 0 ? duration : fallbackDuration
+
   return (
     <div className="print-hide border border-t-0 border-rule bg-paper px-3 py-2.5">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
@@ -504,13 +513,12 @@ function CheckpointRail({
         )}
       </div>
 
-      {duration ? (
-        <div className="relative mx-3 mt-3">
-          <div className="relative h-1 w-full bg-rule">
+      <div className="relative mx-3 mt-3">
+        <div className="relative h-1 w-full bg-rule">
             {checkpoints.map((checkpoint, index) => {
               const pct = Math.max(
                 0,
-                Math.min(100, (checkpoint.at / duration) * 100),
+                Math.min(100, (checkpoint.at / trackDuration) * 100),
               )
               const isCurrent = activeIndex === index
               const isAnswered = answered[index]
@@ -523,7 +531,7 @@ function CheckpointRail({
                   aria-current={isCurrent ? 'true' : undefined}
                   title={`Checkpoint ${index + 1} at ${formatTime(checkpoint.at)}`}
                   style={{ left: `${pct}%` }}
-                  className="group absolute top-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                  className="group absolute top-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center"
                 >
                   <span
                     className={cn(
@@ -555,7 +563,7 @@ function CheckpointRail({
             {checkpoints.map((checkpoint, index) => {
               const pct = Math.max(
                 0,
-                Math.min(100, (checkpoint.at / duration) * 100),
+                Math.min(100, (checkpoint.at / trackDuration) * 100),
               )
               const labelAlign =
                 pct > 88
@@ -584,32 +592,6 @@ function CheckpointRail({
             })}
           </div>
         </div>
-      ) : (
-        <div className="mt-2 flex flex-wrap gap-2">
-          {checkpoints.map((checkpoint, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => onJump(index)}
-              aria-label={`Checkpoint ${index + 1} at ${formatTime(checkpoint.at)} — ${stateLabel(index)}`}
-              aria-current={activeIndex === index ? 'true' : undefined}
-              className={cn(
-                'inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-xs transition',
-                answered[index]
-                  ? 'border-brand bg-brand text-paper'
-                  : activeIndex === index
-                    ? 'border-brand bg-wash font-bold text-brand'
-                    : 'border-rule bg-paper text-muted hover:border-brand hover:text-brand',
-              )}
-            >
-              {answered[index] && (
-                <Check className="h-3 w-3" aria-hidden="true" />
-              )}
-              {formatTime(checkpoint.at)}
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   )
 }
