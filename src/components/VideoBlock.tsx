@@ -60,6 +60,7 @@ export function VideoBlock({
   const durationRef = useRef<number | null>(null)
   const lastPositionRef = useRef(0)
   const navigatingRef = useRef(false)
+  const endedRef = useRef(false)
 
   const [apiFailed, setApiFailed] = useState(false)
   const [duration, setDuration] = useState<number | null>(null)
@@ -110,12 +111,20 @@ export function VideoBlock({
         setDuration(parsedDuration)
       }
 
-      const position =
+      const rawPosition =
         typeof status.position === 'number' && Number.isFinite(status.position)
           ? status.position
           : 0
+      const ended = status.playbackState === 'ended'
+      endedRef.current = ended
       const previousPosition = lastPositionRef.current
-      lastPositionRef.current = position
+      lastPositionRef.current = ended
+        ? Math.max(rawPosition, durationRef.current ?? 0)
+        : rawPosition
+      // Treat the ended state as past the final timestamp so a checkpoint at
+      // the video's duration reliably opens even if the last reported position
+      // stops just short of it.
+      const position = ended ? Number.POSITIVE_INFINITY : rawPosition
 
       if (navigatingRef.current) return
 
@@ -180,6 +189,20 @@ export function VideoBlock({
   const answeredCount = answered.filter(Boolean).length
   const complete = hasCheckpoints && answeredCount === checkpoints.length
 
+  function resumePlayback(checkpoint?: VideoCheckpoint): void {
+    const duration = durationRef.current
+    if (
+      endedRef.current ||
+      (duration !== null &&
+        (lastPositionRef.current >= duration - 0.25 ||
+          (checkpoint !== undefined && checkpoint.at >= duration - 0.25)))
+    ) {
+      return
+    }
+    const player = playerRef.current
+    if (player) void player.play().catch(() => {})
+  }
+
   function checkAnswer(): void {
     if (activeIndex === null || selected === null) return
     const question = checkpoints[activeIndex]
@@ -213,8 +236,7 @@ export function VideoBlock({
     setSelected(null)
     setChecked(false)
     setMessage(`Checkpoint ${index + 1} skipped without answering.`)
-    const player = playerRef.current
-    if (player) void player.play().catch(() => {})
+    resumePlayback(checkpoints[index])
   }
 
   function continueVideo(): void {
@@ -241,8 +263,7 @@ export function VideoBlock({
       onComplete?.()
     }
 
-    const player = playerRef.current
-    if (player) void player.play().catch(() => {})
+    resumePlayback(checkpoints[index])
   }
 
   async function jumpToCheckpoint(index: number): Promise<void> {
@@ -256,7 +277,7 @@ export function VideoBlock({
       await player.seek(checkpoint.at)
       lastPositionRef.current = checkpoint.at
       if (isAnswered) {
-        await player.play()
+        resumePlayback(checkpoint)
         setMessage(
           `Jumped to checkpoint ${index + 1} at ${formatTime(checkpoint.at)}.`,
         )

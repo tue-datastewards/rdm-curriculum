@@ -122,7 +122,9 @@ interactive sections.
   pending and do not count toward completion. Answering every checkpoint marks
   the page done. Answered checkpoints are kept only for the current visit.
   Interactive answer options are shuffled for each visit; the static list and
-  print view keep the authored order.
+  print view keep the authored order. A checkpoint placed at the video's
+  duration appears when playback ends, and continuing after it does not replay
+  the video.
 - **Chain**: a sequence of two to five steps, such as
   something in the world → recorded → representation. Give the diagram an
   **Accessible label**, then add a **Step label** and optional **Note** for each
